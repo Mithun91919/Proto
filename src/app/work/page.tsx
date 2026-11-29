@@ -45,6 +45,7 @@ export default function WorkPage() {
   const more = getRangeProjects();
 
   return (
+    <>
     <div className="work-page ds-scope mx-auto w-full max-w-[80rem] px-5 py-16 md:px-8 md:py-24">
       <ChapterProgress chapters={CHAPTERS} />
 
@@ -174,28 +175,23 @@ export default function WorkPage() {
         </div>
       </section>
 
-      {/* Dark closing card — the same treatment used to close the
-          homepage and /about, so the last thing on every main page reads
-          as one consistent sign-off. */}
-      <section id="reflection" className="work-section">
-        <div className="ds-env-dark rounded-sm p-10 md:p-16">
+    </div>
+
+      {/* Dark closing band, run edge to edge like the homepage and /about, so
+          the last thing on every main page reads as one consistent sign-off. */}
+      <section id="reflection" className="ds-pull">
+        <div className="ds-pull-inner" style={{ color: "var(--ds-dark-ink)" }}>
           <SectionHead
             eyebrow="Reflection"
-            title="The interfaces changed. The way I think about the work did too."
+            title="I design how a product works, not only how it looks."
             dark
           />
 
           <Reveal delay={80}>
             <div className="mt-7 md:mt-8">
-              <div className="grid gap-4 md:grid-cols-2 md:gap-10">
-                <p className="body-text" style={{ color: "var(--ds-dark-muted)" }}>
-                  I started closer to the interface — visual design, interaction,
-                  and individual product experiences.
-                </p>
-                <p className="body-text" style={{ color: "var(--ds-dark-muted)" }}>
-                  Over time, my work moved from the screens to what sits underneath them: how information is organised, how steps connect, how a new product replaces the way people already work, and whether the design survives being built.
-                </p>
-              </div>
+              <p className="body-text max-w-[52ch]" style={{ color: "var(--ds-dark-muted)" }}>
+                How information is organised, how steps connect, and whether the design survives being built.
+              </p>
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link href="/about" className="button button-primary">
@@ -209,6 +205,6 @@ export default function WorkPage() {
           </Reveal>
         </div>
       </section>
-    </div>
+    </>
   );
 }

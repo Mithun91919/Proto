@@ -169,6 +169,7 @@ const PARTS: Part[] = [
 
 export default function AboutPage() {
   return (
+    <>
     <div className="mx-auto w-full max-w-[80rem] px-5 pb-16 pt-6 md:px-8 md:pb-24 md:pt-10">
       <div className="page-hero hero-in">
         <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] md:gap-16">
@@ -268,9 +269,13 @@ export default function AboutPage() {
         </Fragment>
       ))}
 
-      <section id="contact" className="mt-24">
+    </div>
+
+      {/* Dark closing band, run edge to edge like the homepage and /work. */}
+      <section id="contact" className="ds-pull">
+        <div className="ds-pull-inner" style={{ color: "var(--ds-dark-ink)" }}>
         <Reveal>
-          <div className="ds-env-dark rounded-sm p-12 md:p-16">
+          <div>
             <h2 className="display-title display-section max-w-[30ch]">
               Say hello.
             </h2>
@@ -308,7 +313,8 @@ export default function AboutPage() {
             </div>
           </div>
         </Reveal>
+        </div>
       </section>
-    </div>
+    </>
   );
 }
