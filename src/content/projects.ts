@@ -145,6 +145,7 @@ export const projects: Project[] = [
     tier: "featured",
     featured: true,
     homeHidden: true,
+    unlisted: true,
     reconstructed: true,
     accent: "#0f766e",
     accentSoft: "#ccfbf1",
