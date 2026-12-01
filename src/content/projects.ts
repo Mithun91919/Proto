@@ -128,14 +128,13 @@ export const projects: Project[] = [
     number: "02",
     label: "AI Studio",
     title:
-      "Studio: taking AI capabilities from an idea towards production.",
+      "Studio: guiding AI towards work that matters.",
     summary:
-      "Studio is the part of Wibey, Walmart\u2019s internal AI platform, where builders find what already exists, build what doesn\u2019t, test it and publish it for others. I co-led Studio\u2019s design with a staff designer, working out of a single repository, and we built a coded prototype together.",
-    outcome: "Discovery, creation, testing and publishing in one workflow",
+      "Studio is part of Wibey, Walmart\u2019s internal AI platform, where builders make things with AI. I designed the layers that guide it: workspaces, the API workbench and tester, and AIPDLC (the AI Product Development Lifecycle), and explored a concept for making prototypes by chat.",
+    outcome: "AI guided to an output: workspaces, an API workbench and AIPDLC",
     metrics: [
-      { value: "6K+", label: "monthly active users on Wibey", short: "monthly users on Wibey", glyph: "field" },
-      { value: "4K+", label: "skills published", short: "skills published", glyph: "modules" },
-      { value: "300+", label: "MCPs published", short: "MCPs published", glyph: "ring" },
+      { value: "PRD in 3 min", label: "expected, was 3 days", short: "expected, was 3 days", glyph: "modules" },
+      { value: "API in 1 day", label: "expected, was 1 week", short: "expected, was 1 week", glyph: "ring" },
     ],
     org: "Walmart Global Tech",
     domain: "Developer tools",
@@ -144,8 +143,6 @@ export const projects: Project[] = [
     role: "Senior UX Designer",
     tier: "featured",
     featured: true,
-    homeHidden: true,
-    unlisted: true,
     reconstructed: true,
     accent: "#0f766e",
     accentSoft: "#ccfbf1",
@@ -154,7 +151,7 @@ export const projects: Project[] = [
       mp4: "/work/ai-studio/card.mp4",
       webm: "/work/ai-studio/card.webm",
       poster: "/work/ai-studio/card-poster.jpg",
-      aspect: 1400 / 804,
+      aspect: 2130 / 1594,
     },
     systemMap: [
       {
@@ -163,11 +160,11 @@ export const projects: Project[] = [
       },
       {
         label: "Intervention",
-        detail: "Discovery, conversational creation, workspaces and publishing in one connected workflow",
+        detail: "Workspaces, an API workbench and AIPDLC in one platform",
       },
       {
         label: "After",
-        detail: "Existing work found first, and a path from an idea towards production",
+        detail: "Existing work found first, and AI guided towards an output",
       },
     ],
     tags: ["AI Platform", "Design in Code", "Developer Tools"],
@@ -192,6 +189,7 @@ export const projects: Project[] = [
     role: "Senior UX Designer",
     tier: "featured",
     featured: true,
+    homeHidden: true,
     reconstructed: true,
     accent: "#0f766e",
     accentSoft: "#ccfbf1",
@@ -200,7 +198,7 @@ export const projects: Project[] = [
       mp4: "/work/design-research/card.mp4",
       webm: "/work/design-research/card.webm",
       poster: "/work/design-research/card-poster.jpg",
-      aspect: 1400 / 950,
+      aspect: 2130 / 1594,
     },
     systemMap: [
       {

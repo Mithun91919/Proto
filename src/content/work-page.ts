@@ -65,7 +65,7 @@ export const careerStages: CareerStage[] = [
 export const currentStage = {
   year: "Today",
   stage: "Designing for AI with AI",
-  body: "I design AI products, such as Studio, where engineers build AI agents. I also use AI coding tools, Cursor and Claude Code, to build what I design, so people can click through something that works.",
+  body: "I design AI products, such as Studio, where builders make things with AI. I also use AI coding tools, Cursor and Claude Code, to build what I design, so people can click through something that works.",
 };
 
 export type Transformation = {

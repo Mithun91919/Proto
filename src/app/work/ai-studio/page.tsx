@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
+import Link from "next/link";
 import { caseStudyRobots } from "@/content/seo";
 import { Reveal } from "@/components/Reveal";
 import { ArchetypeSection } from "@/components/design-system/ArchetypeSection";
 import type { Archetype } from "@/components/design-system/ArchetypeFigure";
 import { ArtboardCarousel, type ArtboardSlide } from "@/components/design-system/ArtboardCarousel";
-import { BrowserMockup } from "@/components/design-system/BrowserMockup";
 import { BeforeAfterModel } from "@/components/design-system/BeforeAfterModel";
-import { EditorialNumberedRows } from "@/components/design-system/EditorialNumberedRow";
+import { BrowserMockup } from "@/components/design-system/BrowserMockup";
 import { ConfidentialNote } from "@/components/design-system/ConfidentialNote";
-import { ProofStrip } from "@/components/design-system/ProofStrip";
+import { EditorialNumberedRows } from "@/components/design-system/EditorialNumberedRow";
 import { PullStatement } from "@/components/design-system/PullStatement";
 import {
   CaseStudyChapter,
@@ -19,54 +19,77 @@ import {
   CaseStudyShell,
 } from "@/components/design-system/CaseStudy";
 import { getProject } from "@/content/projects";
-import { WorkspaceDiagram } from "./WorkspaceDiagram";
+import { DotNodes, DotTrio } from "@/components/design-system/DotNodes";
+import { ToolBlock } from "./ToolBlock";
+import { WorkspaceBoundary } from "./WorkspaceBoundary";
+import { PROTOTYPE_SLIDES } from "../design-research/prototype-slides";
 
 /**
- * Studio, from the new brief: a co-designed experience inside Wibey that takes
- * a builder's AI capability from an idea towards production, with the coded
- * prototype as the deliverable.
- *
- * The prose is the brief's own. Every screen and recording is a stated
- * placeholder until the fresh recordings arrive, and there are no figures yet:
- * the numbers are to come, and the page leaves their place open rather than
- * stating any. It is listed on Home and Work while the recordings are pending.
+ * Studio, rewritten around what Mithun designed on a shared project: the landing
+ * page and workspaces, the API workbench and tester, and AIPDLC, all shipped,
+ * and a prototype concept that stayed a concept. Copy is drafted in
+ * `projects/ai-studio/studio-rewrite-draft.md`. There are no outcome figures:
+ * none exist for these parts. The page is `unlisted` until he decides.
  */
 
 export const metadata: Metadata = {
-  title: "Studio — Taking AI capabilities from an idea towards production",
+  title: "Studio — Guiding AI towards work that matters",
   description:
-    "Studio is the part of Wibey, Walmart’s internal AI platform, where builders find what already exists, build what doesn’t, test it and publish it for others.",
+    "Studio is part of Wibey, Walmart’s internal AI platform, where builders make things with AI. I designed the layers that guide it: workspaces, the API workbench and tester, and AIPDLC, and explored a concept for making prototypes by chat.",
   robots: caseStudyRobots,
 };
 
-const WHO: Archetype[] = [
+const AIPDLC_SLIDES: ArtboardSlide[] = [
   {
-    name: "Engineers",
-    behaviour: "Build AI capabilities for their teams.",
-    wants: [
-      "See what the AI generated, and work with it directly",
-      "Test it and know it is ready before others use it",
-    ],
-    friction: [
-      "Data security and other limits made it hard to take what they built into production",
-      "An open-ended chat did not gather the details a useful artifact needs",
-    ],
+    title: "Point it at your data",
+    route: "Wibey",
+    src: "/work/ai-studio/aipdlc-1-poster.jpg",
+    mp4: "/work/ai-studio/aipdlc-1.mp4",
+    width: 2800,
+    height: 1596,
+    alt: "A chat asking what shoppers are saying about Apple Pay and turning it into a PRD. The reply lists three sources linked to the project, two from Jira and one from Confluence, with the number of signals found in each.",
+    caption:
+      "Point it at a project. It reads the three linked sources, two in Jira and one in Confluence, and shows the signals from each.",
   },
+  {
+    title: "It tells you what’s missing",
+    route: "Wibey",
+    src: "/work/ai-studio/aipdlc-2-poster.jpg",
+    mp4: "/work/ai-studio/aipdlc-2.mp4",
+    width: 2800,
+    height: 1596,
+    alt: "A drafted PRD beside a score of 84 out of 100, broken down by problem clarity, requirements completeness, dependency and risk articulation, and implementation readiness.",
+    caption:
+      "It pulls the signals into a problem, a hypothesis and a solution, then asks a few quick questions about what’s still missing. The draft arrives with a score that shows what’s weak.",
+  },
+  {
+    title: "Then it keeps going",
+    route: "Wibey",
+    src: "/work/ai-studio/aipdlc-4-poster.jpg",
+    mp4: "/work/ai-studio/aipdlc-4.mp4",
+    width: 2400,
+    height: 1814,
+    alt: "The PRD with tabs beside it for a design and a table of Jira tickets, created from the document.",
+    caption:
+      "From the document it creates a design, Jira tickets and a dependency map beside it, all starting from the same context.",
+  },
+];
+
+const WHO: Archetype[] = [
   {
     name: "Builders",
     sparkle: true,
-    behaviour: "Anyone else who can now build with AI, without being an engineer.",
-    roles: ["Designer", "Product manager"],
+    behaviour: "With AI, anyone can build, with or without code. Engineers, designers and product managers all can.",
+    roles: ["Engineer", "Designer", "Product manager", "Everyone else"],
     wants: [
-      "Take an idea to something that works",
-      "Know it is safe and ready before others use it",
-      "Publish it for others to use",
+      "Turn an idea into something that works",
+      "Trust what the AI produces",
+      "Reuse what already exists, not start again",
+      "Keep their context, so they never explain it twice",
     ],
     friction: [
-      "Hard to know whether what they built was safe or ready",
-      "No way to inspect what was built",
-      "No path to publish it for others",
-      "Did not know what already existed",
+      "An open-ended chat did not gather the details a useful artifact needs",
+      "Had to explain the context again each time",
     ],
   },
 ];
@@ -79,9 +102,9 @@ const WORKSPACE_SLIDES: ArtboardSlide[] = [
     mp4: "/work/ai-studio/workspaces-new-1.mp4",
     width: 2800,
     height: 1609,
-    alt: "A person's own workspace listing their artifacts, with filters by type and their chat sessions beside it, then the Recents view gathering work from every workspace.",
+    alt: "A person’s own workspace listing their artifacts, with filters by type and their chat sessions beside it, then the Recents view gathering work from every workspace.",
     caption:
-      "A person's own workspace holds their artifacts, filtered by type, with their chat sessions beside it. Recents and Shared with me gather work from every workspace.",
+      "A builder’s own workspace holds their artifacts, filtered by type, with their chat sessions beside them. Recents and Shared with me gather work from every workspace.",
   },
   {
     title: "A workspace, its people and its work",
@@ -107,13 +130,43 @@ const WORKSPACE_SLIDES: ArtboardSlide[] = [
   },
 ];
 
+const API_SLIDES: ArtboardSlide[] = [
+  {
+    title: "Ask, and it checks what already exists",
+    route: "Wibey",
+    src: "/work/ai-studio/api-1-poster.jpg",
+    mp4: "/work/ai-studio/api-1.mp4",
+    width: 2800,
+    height: 1614,
+    alt: "A chat asking for an API that fetches inventory availability by item and store. Wibey scans the API Catalog and lists three similar APIs to clone or use as a reference, with the choice to clone and modify or create from scratch.",
+    caption:
+      "Ask for an API in chat. Before it creates anything, Wibey scans the API Catalog and lists similar APIs to clone or use as a reference, or offers to start from scratch.",
+  },
+  {
+    title: "The contract beside the chat, and a way to run it",
+    route: "Wibey",
+    src: "/work/ai-studio/api-2-poster.jpg",
+    mp4: "/work/ai-studio/api-2.mp4",
+    width: 2800,
+    height: 1614,
+    alt: "The API workbench: a chat panel on the left, and on the right the API with its endpoints, datatypes and responses in a form that can be saved or submitted for review, and a Run Endpoint panel with its request, cURL and result.",
+    caption:
+      "The workbench opens with the chat on the left and the API on the right: its endpoints, datatypes and responses, ready to save or send for review. Run an endpoint from the same screen.",
+  },
+];
+
+const CONCEPT_SLIDES: ArtboardSlide[] = [PROTOTYPE_SLIDES[1], PROTOTYPE_SLIDES[3]];
+
 const CHAPTERS = [
   { id: "wibey", label: "What is Wibey" },
-  { id: "problem", label: "Why it mattered" },
   { id: "builder", label: "Who it is for" },
-  { id: "approach", label: "The approach" },
+  { id: "problem", label: "The problem" },
+  { id: "hard", label: "The hard part" },
+  { id: "aipdlc", label: "AIPDLC" },
+  { id: "api", label: "API" },
   { id: "workspaces", label: "Workspaces" },
-  { id: "prototype", label: "The prototype" },
+  { id: "concept", label: "The concept" },
+  { id: "prototype", label: "The coded prototype" },
   { id: "learned", label: "What I learned" },
 ];
 
@@ -129,41 +182,40 @@ export default function AiStudioPage() {
           label: "Why it mattered",
           lead: (
             <>
-              Building with AI got easier. Taking it to production, and{" "}
-              <span className="ds-accent-text">reusing it</span>, did not.
+              AI works better when it’s <span className="ds-accent-text">guided</span>.
             </>
           ),
           detail:
-            "Security and other limits made it hard to take what people built into production, or to let other teams use it. Teams also built similar things on their own, so similar capabilities piled up.",
+            "An open chat leaves people hoping the AI understands. Each piece adds a layer that guides it to what’s achievable, and to an output.",
         },
         {
           label: "What we built",
           lead: (
             <>
-              Discovery, creation, testing and publishing in <span className="ds-accent-text">one workflow</span>.
+              A <span className="ds-accent-text">home</span> for what builders make, inside Wibey.
             </>
           ),
           detail:
-            "Studio brings discovery, creation, testing and publishing together inside Wibey’s protection layer. People create by chatting and find existing work in the same conversation.",
+            "Anything a builder makes lives and is managed here, with its context, so it doesn’t stay in the chat. The output is the hero.",
         },
         {
           label: "What I did",
           lead: (
             <>
-              I co-led Studio’s design, working out of a <span className="ds-accent-text">single repo</span>.
+              I <span className="ds-accent-text">co-designed</span> Studio with a staff designer.
             </>
           ),
           detail:
-            "I co-led Studio’s design with a staff designer, working out of a single repository and sharing the responsibilities. I designed its workspaces and the chat conversation that creates an artifact, and we built the coded prototype together. Engineering built the product from it.",
+            "We worked as a pair, in a single repository. I designed the workspaces, the API workbench and tester, and AIPDLC. I also explored a concept for creating prototypes by chat, which stayed a concept.",
         },
       ]}
       hero={{
         standfirst:
-          "In Wibey, Walmart’s internal AI platform, builders find what already exists, build what doesn’t, test it and publish it for others. I co-led Studio’s design with a staff designer, working out of a single repository.",
+          "Studio is part of Wibey, Walmart’s internal AI platform, where builders make things with AI. I designed the layers that guide it: workspaces, the API workbench and tester, and AIPDLC (the AI Product Development Lifecycle), and explored a concept for making prototypes by chat.",
         headline: (
           <>
-            Studio: taking AI capabilities from an <span style={{ color: "var(--ds-mint)" }}>idea</span> towards{" "}
-            <span style={{ color: "var(--ds-mint)" }}>production</span>.
+            Studio: <span style={{ color: "var(--ds-mint)" }}>guiding</span> AI towards work that{" "}
+            <span style={{ color: "var(--ds-mint)" }}>matters</span>.
           </>
         ),
         meta: [
@@ -172,24 +224,24 @@ export default function AiStudioPage() {
           { label: "Year", value: "2026–Present" },
           { label: "Discipline", value: "AI platform · Product design · Design in code" },
         ],
-        alt: "Studio in Wibey: its home, and its workspaces",
-        stackRatio: 1920 / 1104,
+        alt: "Studio in Wibey: a scored PRD from AIPDLC, the API workbench, and a shared workspace",
+        stackRatio: 2800 / 1600,
         stack: [
           {
-            src: "/work/ai-studio/studio-new-220.jpg",
-            width: 2000,
-            height: 1378,
-            name: "Recents across workspaces",
-            alt: "Recents: every artifact across all workspaces, with filters for agents, APIs, MCPs, PDLC items, prototypes and skills",
+            src: "/work/ai-studio/aipdlc-2-poster.jpg",
+            width: 2800,
+            height: 1596,
+            name: "AIPDLC",
+            alt: "A drafted PRD beside a score of 84 out of 100, broken down by problem clarity, requirements completeness, dependency and risk articulation, and implementation readiness",
             route: "Wibey",
             focus: "top",
           },
           {
-            src: "/work/ai-studio/studio-new-219.jpg",
-            width: 2000,
-            height: 1379,
-            name: "a person's workspace",
-            alt: "A person's own workspace listing their artifacts, with their chat sessions beside it",
+            src: "/work/ai-studio/api-2-poster.jpg",
+            width: 2800,
+            height: 1614,
+            name: "the API workbench",
+            alt: "The API workbench: a chat on the left, and on the right an API with its endpoints, datatypes and responses",
             route: "Wibey",
             focus: "top",
           },
@@ -210,18 +262,6 @@ export default function AiStudioPage() {
           : { href: "/work", number: "—", label: "All work", title: "See the rest of the work." }
       }
     >
-      <div className="mt-14 md:mt-20">
-        <Reveal>
-          <PullStatement
-            eyebrow="Where this started"
-            mark="connection"
-            note="Security and other limits kept what people built from reaching production, or from being usable by other teams."
-          >
-            With AI, anyone can start to build. Shipping and publishing are still the hard part.
-          </PullStatement>
-        </Reveal>
-      </div>
-
       <CaseStudyColumn>
         <CaseStudySection id="wibey" boundary={false} className="pt-14 md:pt-20">
           <div className="ds-cs-split" style={{ "--split-copy": "18rem" } as CSSProperties}>
@@ -266,116 +306,212 @@ export default function AiStudioPage() {
           </div>
         </CaseStudySection>
 
+        <CaseStudySection id="builder">
+          <ArchetypeSection
+            heading="Who can build with AI?"
+            intro="Anyone. With AI, you no longer need to write code to build something that works, and Studio walks you through it in conversation."
+            archetypes={WHO}
+            variant="cards"
+          />
+        </CaseStudySection>
+
         <CaseStudySection id="problem">
           <CaseStudyChapter
             layout="stacked"
             eyebrow="The problem"
             fullWidth
-            heading="The problem extended beyond creation"
+            heading="Why couldn’t builders use real data?"
             body={[
-              "Before Studio, builders could use tools available in the market to build these artifacts. Those tools could only work on mock data, because real data sources and APIs stay behind Wibey’s protection layer.",
+              "Guided AI needs real data to work on. But real data sources and APIs stay behind Wibey’s protection layer, and the market tools builders used could only work on mock data.",
             ]}
           />
           <CaseStudyFigure>
             <BeforeAfterModel
               before={{
-                heading: "Two problems after building",
-                body: "First, work was hard to take into production or share, because of data security and other limits. Second, teams built similar things separately, so it was hard to see what already existed and which to use.",
+                heading: "Before Studio",
+                body: "Work was hard to take into production or share, and teams built similar things separately.",
               }}
               after={{
-                heading: "What Studio needed to do",
-                body: "Take work from an idea towards production inside Wibey’s protection layer. Make existing work easy to find and reuse, so not every request became a new build.",
+                heading: "With Studio",
+                body: "Work moves towards production inside Wibey’s protection layer, and existing work is easy to find and reuse.",
               }}
             />
           </CaseStudyFigure>
         </CaseStudySection>
 
-        <CaseStudySection id="builder">
-          <ArchetypeSection
-            heading="Engineers, and now everyone who builds"
-            intro="AI has made building possible for anyone, not only engineers. Studio is for engineers, and for the builders who now work alongside them. Anyone can describe what they want in conversation, and Studio walks them through building it."
-            archetypes={WHO}
-            basisLabel="How these were defined"
-            basis="Drawn from conversations with users."
-            variant="cards"
-          />
-        </CaseStudySection>
-
-        <CaseStudySection id="approach">
-          <CaseStudyChapter
-            layout="stacked"
-            eyebrow="The approach"
-            fullWidth
-            heading="A workspace that brings it all together"
-            body={[
-              "We made the workspace the hero. It holds the agents, skills, MCPs and APIs a builder makes and finds, with the chat sessions that made them, so nothing has to be explained twice.",
-            ]}
-          />
-          <CaseStudyFigure label="A workspace holds the chats, the artifacts and the people">
-            <WorkspaceDiagram />
-            <p className="ds-media-caption">
-              The artifacts can work together. For example, an agent helping with onboarding could use a skill for its
-              instructions and an MCP tool to retrieve information from another system, and that tool may rely on an API.
-              This is one possible composition, not a required recipe.
-            </p>
-          </CaseStudyFigure>
-        </CaseStudySection>
-
-        <CaseStudySection id="workspaces">
-          <ArtboardCarousel
-            layout="split"
-            label="Workspaces: their projects, how one is set up, and who is in it"
-            eyebrow="Workspaces"
-            title="As the work grew, context needed a home"
-            description={[
-              "As builders came back to their artifacts across many conversations, they had to explain the context again each time. Workspaces, which shipped, keep that context with the work.",
-              "They also gave teams a way to share it: who can view the work, who can modify it, and how a team organises the artifacts and conversations it shares.",
-            ]}
-            slides={WORKSPACE_SLIDES}
-          />
-        </CaseStudySection>
-
       </CaseStudyColumn>
 
-      {/* The prototype is a breaker band, not a chapter with a clip: the
-          recordings above are the prototype in use, so another would repeat
-          them. The band has to sit outside the reading column to reach the
-          edges, so the column closes here and reopens for the reflection. */}
-      <div id="prototype" className="mt-16 scroll-mt-28 md:mt-20">
+      {/* The idea behind all three pieces, as a breaker band. It sits outside the
+          reading column to reach the edges, so the column closes before it and
+          reopens for AIPDLC. */}
+      <div id="hard" className="mt-16 scroll-mt-28 md:mt-20">
         <Reveal>
           <PullStatement
-            eyebrow="The prototype"
-            mark="exchange"
-            note="Built over several iterations in Cursor and VS Code, it became a shared source of truth for key decisions."
+            eyebrow="The hard part"
+            mark="connection"
+            note="I first built guided flows with buttons. Studio is conversation-led: a prompt triggers the right skill, which leads you to what’s achievable and to an output."
           >
-            The design delivery was a coded prototype.
+            Breaking away from buttons was the hard part.
           </PullStatement>
         </Reveal>
       </div>
 
       <CaseStudyColumn>
-        <CaseStudySection id="outcomes">
-          <CaseStudyChapter
-            layout="stacked"
-            eyebrow="What changed"
-            heading="What people have built since launch"
-            fullWidth
-            body={[
-              "Wibey has 6K+ monthly active users. These are the artifacts published since Studio launched, and every one is in use.",
+        <CaseStudySection id="aipdlc">
+          <ToolBlock
+            eyebrow="AIPDLC"
+            heading="What if your sources wrote the first draft?"
+            paragraphs={[
+              "They can. AIPDLC, the AI Product Development Lifecycle, reads your sources directly, Jira, Confluence, Slack and more, and gives you workable insight, not abstraction.",
+              "From it you create a product requirements document (PRD), a design, a spec or Jira tickets, each with enough context for whoever works on it.",
             ]}
+            diagram={
+              <DotTrio
+                left={{ label: "Sources", count: 3 }}
+                centre="AIPDLC"
+                right={{ label: "Documents", count: 4 }}
+              />
+            }
+            diagramNote="Jira, Confluence and Slack in. A PRD, a design, a spec and tickets out."
+            generic={{
+              heading: "Any AI chat",
+              body: "A general AI chat gives you abstraction from whatever you paste in. It doesn’t know your sources or Walmart’s guidelines, and tomorrow you explain it all again.",
+            }}
+            ours={{
+              heading: "AIPDLC",
+              body: "AIPDLC reads your sources directly, follows Walmart’s guidelines and scores the draft. Then it keeps the PRD as context, so you never explain it twice.",
+            }}
+            decision="workable insight with enough context for whoever picks it up, not a summary."
+            expect={
+              <>
+                The result? We expect a PRD in <strong style={{ color: "var(--ds-accent)" }}>3 minutes</strong>, down from 3 days.
+              </>
+            }
           />
-          <CaseStudyFigure>
-            <ProofStrip
-              items={[
-                { value: "6K+", label: "monthly active users on Wibey", glyph: "field" },
-                { value: "4K+", label: "skills published", glyph: "modules" },
-                { value: "300+", label: "MCPs published", glyph: "ring" },
-                { value: "100+", label: "agents published", glyph: "layers" },
-              ]}
+          <div style={{ marginTop: "4rem" }}>
+            <ArtboardCarousel
+              layout="split"
+              label="AIPDLC: from raw data to a PRD, a design and tickets"
+              slides={AIPDLC_SLIDES}
             />
-          </CaseStudyFigure>
+          </div>
         </CaseStudySection>
 
+        <CaseStudySection id="api">
+          <ToolBlock
+            eyebrow="API"
+            heading="What if you could just ask for an API?"
+            paragraphs={[
+              "You can. Chat with Wibey, and it checks the API Catalog for what already exists before it builds anything. Then the contract takes shape beside the chat, and you run it on the same screen.",
+              "AI can write your endpoints, simplify a complex one, find and fix an issue, write the spec, and run test cases whose results help you decide. It keeps only the controls agentic workflows need.",
+            ]}
+            diagram={
+              <DotNodes
+                state="connected"
+                active={1}
+                label="An API, powered by AI: a chat goes through AI to become an API"
+                nodes={[{ label: "Chat" }, { label: "AI" }, { label: "API" }]}
+              />
+            }
+            diagramNote="An API, powered by AI."
+            generic={{
+              heading: "Any AI chat",
+              body: "A general AI chat writes a spec from nothing. It doesn’t know which APIs already exist, and you copy the spec elsewhere to review and test it.",
+            }}
+            ours={{
+              heading: "The API workbench",
+              body: "The workbench checks the catalog first, so nobody rebuilds what exists. Then it holds the contract as structure beside the chat, and runs it on the same screen.",
+            }}
+            decision="only the controls an agentic workflow needs, and conversation does the rest."
+            expect={
+              <>
+                The result? We expect a first API contract in <strong style={{ color: "var(--ds-accent)" }}>1 day</strong>, down from 1 week.
+              </>
+            }
+          />
+          <div style={{ marginTop: "4rem" }}>
+            <ArtboardCarousel
+              layout="split"
+              label="The API workbench and tester: a contract built in chat, and a request sent and checked"
+              slides={API_SLIDES}
+            />
+          </div>
+          <p className="ds-note mt-6 max-w-[60ch]">
+            The full API design tool, as a standalone product, is in{" "}
+            <Link href="/work/api-lifecycle" style={{ textDecoration: "underline", textUnderlineOffset: "3px" }}>
+              API Lifecycle
+            </Link>
+            .
+          </p>
+        </CaseStudySection>
+
+        <CaseStudySection id="workspaces">
+          <ToolBlock
+            eyebrow="Workspaces"
+            heading="Where does the context go when the chat ends?"
+            paragraphs={[
+              "Into the workspace. Everything a builder makes, and the chats that made it, in one folder, so the context lives with the artifact and the output is the hero.",
+              "Teams organise, share and track their work in one place.",
+            ]}
+            diagram={<WorkspaceBoundary />}
+            diagramNote="Everything a builder makes, and the chats that made it, in one workspace."
+            generic={{
+              heading: "Without a workspace",
+              body: "Without one, the context stays in the chat and the work it made is somewhere else. Every time you come back, you explain it again.",
+            }}
+            ours={{
+              heading: "A workspace",
+              body: "With one, the context lives with the artifact, and the output is the hero. Pick up where you left off, and share it with a team.",
+            }}
+            decision="the output is the hero, so the context lives with the artifact and not in the chat."
+          />
+          <div style={{ marginTop: "4rem" }}>
+            <ArtboardCarousel
+              layout="split"
+              label="Workspaces: a person's own, a shared one with its people, and finding work across them"
+              slides={WORKSPACE_SLIDES}
+            />
+          </div>
+        </CaseStudySection>
+
+        <CaseStudySection id="concept">
+          <ArtboardCarousel
+            layout="split"
+            label="A concept for making a prototype by chat, built in stages and checked against Living Design"
+            eyebrow="Concept"
+            title="A concept for making a prototype by chat"
+            description={[
+              "A designer describes a workspace in a prompt, and the screens are built in stages from Living Design, Walmart’s design system, then checked against it as they are made, not afterwards.",
+              "It stayed a concept because of priorities, and the data in it is fictional. The goal was the right skills and agents designers could use to build with any tool.",
+            ]}
+            slides={CONCEPT_SLIDES}
+          />
+          <p className="ds-note mt-6 max-w-[60ch]">
+            How the research led to it is in{" "}
+            <Link href="/work/design-research" style={{ textDecoration: "underline", textUnderlineOffset: "3px" }}>
+              Discovery user research
+            </Link>
+            .
+          </p>
+        </CaseStudySection>
+      </CaseStudyColumn>
+
+      {/* The coded prototype is the shared design delivery, a breaker band and not a
+          chapter with a clip. It has to sit outside the reading column to reach the
+          edges, so the column closes before it. */}
+      <div id="prototype" className="mt-16 scroll-mt-28 md:mt-20">
+        <Reveal>
+          <PullStatement
+            eyebrow="The coded prototype"
+            mark="exchange"
+            note="Built over several iterations in Cursor and VS Code, it became a shared source of truth for key decisions."
+          >
+            For Studio, the design delivery was a coded prototype.
+          </PullStatement>
+        </Reveal>
+      </div>
+
+      <CaseStudyColumn>
         <CaseStudySection id="learned">
           <Reveal>
             <div className="[&>h2]:max-w-[26ch]">
@@ -389,22 +525,21 @@ export default function AiStudioPage() {
                 rows={[
                   {
                     number: "01",
-                    title: "Design the whole journey around what AI generates",
+                    title: "Guide the AI",
                     detail:
-                      "Finding related work, providing context, inspecting what was generated, testing it and preparing it for others to use.",
+                      "Don’t make people chat their way to what they need.",
                   },
                   {
                     number: "02",
-                    title: "Prototype in code",
+                    title: "Start from the conversation, not the buttons",
                     detail:
-                      "Working in code let me explore and communicate an evolving interaction, and bring designers, developers and stakeholders into the same experience as we made decisions.",
+                      "Moving from a traditional GUI to conversation design took time.",
                   },
                 ]}
               />
             </Reveal>
           </div>
         </CaseStudySection>
-
       </CaseStudyColumn>
 
       <div className="mt-16 md:mt-20">
