@@ -80,7 +80,7 @@ const WHO: Archetype[] = [
     name: "Builders",
     sparkle: true,
     behaviour: "With AI, anyone can build, with or without code. Engineers, designers and product managers all can.",
-    roles: ["Engineer", "Designer", "Product manager", "Everyone else"],
+    roles: ["Engineer", "Designer", "Product manager"],
     wants: [
       "Turn an idea into something that works",
       "Trust what the AI produces",
@@ -450,7 +450,7 @@ export default function AiStudioPage() {
             eyebrow="Workspaces"
             heading="Where does the context go when the chat ends?"
             paragraphs={[
-              "Into the workspace. Everything a builder makes, and the chats that made it, in one folder, so the context lives with the artifact and the output is the hero.",
+              "Into the workspace. Everything a builder makes, and the chats that made it, in one folder.",
               "Teams organise, share and track their work in one place.",
             ]}
             diagram={<WorkspaceBoundary />}
@@ -461,7 +461,7 @@ export default function AiStudioPage() {
             }}
             ours={{
               heading: "A workspace",
-              body: "With one, the context lives with the artifact, and the output is the hero. Pick up where you left off, and share it with a team.",
+              body: "With one, the work and its chats stay together. Pick up where you left off, and share it with a team.",
             }}
             decision="the output is the hero, so the context lives with the artifact and not in the chat."
           />
