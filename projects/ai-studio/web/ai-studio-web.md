@@ -121,6 +121,10 @@ For Studio, the design delivery was a coded prototype. / Built over several iter
 
 When everyone can build, the workflow around what they build matters most. / This is a glimpse of the work, not all of it. Some detail is confidential. I can talk through the decisions and what changed in an interview. Get in touch.
 
+## Summary view
+
+A four-step scroll story, registered so the "Case study | Summary" switch shows on Studio. The concept is left to the full case study. Opening: the page's own standfirst, with the scored PRD from AIPDLC. Steps: **Why it mattered** (AI works better when it's guided; an open chat leaves people hoping; each piece adds a layer that guides it to what's achievable and to an output; a connected row, AI → A guiding layer → Work that matters, with the middle dot lit), **The hard part** (breaking away from buttons; the API chat clip, a prompt in conversation leading to the result), **What I designed** (AIPDLC reads Jira, Confluence and Slack directly; the API workbench checks the catalog first; the AIPDLC clip), **Where it lives** (a workspace keeps the context with the work; the workspace clip, a person's own workspace with its artifacts and chat sessions). Results: "We expect a PRD in 3 minutes and a first API contract in 1 day." These are estimates, not measured times; a shared project with a staff designer. Figures: 3 min (was 3 days), 1 day (was 1 week).
+
 ## Still open
 
 - Optional: his early button-led exploration video, as a clip under "The hard part".

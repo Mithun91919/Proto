@@ -17,6 +17,7 @@ export const SUMMARY_SLUGS = [
   "store-support",
   "bb-daily",
   "design-research",
+  "ai-studio",
 ] as const;
 
 export function hasSummary(slug: string | null | undefined): boolean {

@@ -20,6 +20,8 @@ import {
 } from "@/components/design-system/CaseStudy";
 import { getProject } from "@/content/projects";
 import { DotNodes, DotTrio } from "@/components/design-system/DotNodes";
+import { STANDFIRST } from "./copy";
+import { StudioSummary } from "./summary";
 import { ToolBlock } from "./ToolBlock";
 import { WorkspaceBoundary } from "./WorkspaceBoundary";
 import { PROTOTYPE_SLIDES } from "../design-research/prototype-slides";
@@ -177,6 +179,12 @@ export default function AiStudioPage() {
     <CaseStudyShell
       slug="ai-studio"
       chapters={CHAPTERS}
+      summary={{
+        title: "Studio",
+        standfirst: STANDFIRST,
+        body: <StudioSummary />,
+        ownOpener: true,
+      }}
       evidence={[
         {
           label: "Why it mattered",
@@ -210,8 +218,7 @@ export default function AiStudioPage() {
         },
       ]}
       hero={{
-        standfirst:
-          "Studio is part of Wibey, Walmart’s internal AI platform, where builders make things with AI. I designed the layers that guide it: workspaces, the API workbench and tester, and AIPDLC (the AI Product Development Lifecycle), and explored a concept for making prototypes by chat.",
+        standfirst: STANDFIRST,
         headline: (
           <>
             Studio: <span style={{ color: "var(--ds-mint)" }}>guiding</span> AI towards work that{" "}

@@ -159,7 +159,7 @@ export function CaseStudyShell({
           closing statement belongs to the full case study and is hidden. */}
       <SummaryCta />
 
-      <div className="ds-cs-column ds-cs-keep mx-auto w-full max-w-[85rem] px-5 md:px-8">
+      <div className="ds-cs-column ds-cs-keep ds-cs-next mx-auto w-full max-w-[85rem] px-5 md:px-8">
         <section className="mt-20 pt-4 md:mt-24 md:pb-24">
           <Reveal>
             <NextProjectNav {...next} />

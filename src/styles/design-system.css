@@ -6045,6 +6045,21 @@ body:has(main > .ds-stage-page) .site-spacer {
   padding: clamp(3rem, 8vh, 6rem) clamp(1.25rem, 2.5vw, 2rem) clamp(4rem, 10vh, 7rem);
 }
 
+/* The summary's closing pair of cards: the same container as the results above it, so
+   its left edge lines up with them. It avoids the rail-padded width class on purpose,
+   because the chapter rail is not on the summary. */
+.ds-cs-summary-cta-inner {
+  max-width: 85rem;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 2.5vw, 2rem) clamp(4rem, 10vh, 7rem);
+}
+
+/* The next project's card belongs to the full case study. In the summary the two cards
+   above are the last thing on the page. */
+html[data-cs-view="summary"] main > .ds-scope > .ds-cs-next {
+  display: none;
+}
+
 .ds-story-end {
   display: flex;
   justify-content: center;
