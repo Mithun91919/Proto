@@ -162,7 +162,7 @@ export default function HomePage() {
           /about, so the last thing on every main page reads as one
           consistent sign-off. */}
       <section id="contact" className="ds-pull">
-        <div className="ds-pull-inner" style={{ color: "var(--ds-dark-ink)" }}>
+        <div className="ds-pull-inner max-w-[80rem]" style={{ maxWidth: "80rem", color: "var(--ds-dark-ink)" }}>
           <Reveal>
             <div className="grid gap-12 md:grid-cols-[1fr_28rem] md:items-stretch md:gap-14">
               <SectionAnchor

@@ -180,7 +180,7 @@ export default function WorkPage() {
       {/* Dark closing band, run edge to edge like the homepage and /about, so
           the last thing on every main page reads as one consistent sign-off. */}
       <section id="reflection" className="ds-pull">
-        <div className="ds-pull-inner" style={{ color: "var(--ds-dark-ink)" }}>
+        <div className="ds-pull-inner max-w-[80rem]" style={{ maxWidth: "80rem", color: "var(--ds-dark-ink)" }}>
           <SectionHead
             eyebrow="Reflection"
             title="I design how a product works, not only how it looks."

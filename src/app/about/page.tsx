@@ -273,7 +273,7 @@ export default function AboutPage() {
 
       {/* Dark closing band, run edge to edge like the homepage and /work. */}
       <section id="contact" className="ds-pull">
-        <div className="ds-pull-inner" style={{ color: "var(--ds-dark-ink)" }}>
+        <div className="ds-pull-inner max-w-[80rem]" style={{ maxWidth: "80rem", color: "var(--ds-dark-ink)" }}>
         <Reveal>
           <div>
             <h2 className="display-title display-section max-w-[30ch]">
