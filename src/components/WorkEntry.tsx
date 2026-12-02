@@ -103,7 +103,7 @@ export function WorkEntry({ project, reverse = false, emphasis = "full" }: WorkE
               {project.title}
             </CaseStudyLink>
           </h3>
-          <p className="body-text mt-3 max-w-[46ch]">{project.workSummary ?? project.summary}</p>
+          <p className="body-text mt-3 max-w-[46ch]">{project.summary}</p>
 
           {emphasis === "full" ? (
             <MetricRow project={project} max={2} className="mt-6" />
