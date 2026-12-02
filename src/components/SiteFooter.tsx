@@ -8,7 +8,7 @@ const mono =
 
 export function SiteFooter() {
   return (
-    <footer className="ds-pull mt-auto">
+    <footer className="site-footer ds-pull mt-auto">
       <div
         className="relative mx-auto grid w-full max-w-[80rem] grid-cols-1 items-center gap-4 px-5 py-9 text-sm md:grid-cols-3 md:px-8"
         style={{ color: "var(--ds-dark-muted)" }}

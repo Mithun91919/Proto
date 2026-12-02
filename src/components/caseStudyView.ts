@@ -9,19 +9,35 @@ import { useSyncExternalStore } from "react";
 export type CaseStudyView = "full" | "summary";
 
 const KEY = "cs-view";
+const PHONE = "(max-width: 767px)";
 const listeners = new Set<() => void>();
 let view: CaseStudyView = "full";
 let loaded = false;
 
-function load() {
-  if (loaded || typeof window === "undefined") return;
-  loaded = true;
+function read(): CaseStudyView {
+  let stored: CaseStudyView = "full";
   try {
-    view = window.localStorage.getItem(KEY) === "summary" ? "summary" : "full";
+    stored = window.localStorage.getItem(KEY) === "summary" ? "summary" : "full";
   } catch {
     // Storage blocked: stay on the full view, and don't remember the choice.
   }
+  // On a phone a case study is its summary: the full case study is built for a
+  // wide screen, and there is no switch to leave the summary.
+  return window.matchMedia(PHONE).matches ? "summary" : stored;
+}
+
+function load() {
+  if (loaded || typeof window === "undefined") return;
+  loaded = true;
+  view = read();
   document.documentElement.dataset.csView = view;
+  // A window resized across the phone width changes which view applies.
+  window.matchMedia(PHONE).addEventListener("change", () => {
+    const next = read();
+    if (next === view) return;
+    view = next;
+    listeners.forEach((l) => l());
+  });
 }
 
 function subscribe(listener: () => void) {

@@ -50,7 +50,7 @@ export default function WorkPage() {
       <ChapterProgress chapters={CHAPTERS} />
 
       <div className="page-hero hero-in">
-        <div style={{ position: "absolute", right: "2rem", top: "35%", transform: "translateY(-50%)", zIndex: 0, transition: "none", width: "180px", height: "180px", animation: "timeline-stage-reveal 0.4s ease-out both" }}>
+        <div className="page-hero-hi" style={{ position: "absolute", right: "2rem", top: "35%", transform: "translateY(-50%)", zIndex: 0, transition: "none", width: "180px", height: "180px", animation: "timeline-stage-reveal 0.4s ease-out both" }}>
           <DotText
             aspect={1}
             pitch={8}

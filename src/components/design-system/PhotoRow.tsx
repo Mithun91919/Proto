@@ -18,7 +18,7 @@ const HEIGHT = 960;
  */
 export function PhotoRow({ items }: { items: PhotoRowItem[] }) {
   return (
-    <ul className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 md:gap-x-5">
+    <ul className="about-photos grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 md:gap-x-5">
       {items.map((item) => (
         <li key={item.kind === "image" ? item.src : item.mp4}>
           {item.kind === "image" ? (

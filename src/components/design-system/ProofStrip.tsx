@@ -23,11 +23,11 @@ type ProofStripProps = {
 /** S2 · Proof strip — a metric row where each figure carries its own semantic glyph. */
 export function ProofStrip({ items }: ProofStripProps) {
   return (
-    <GlassPanel className="ds-stagger grid overflow-hidden rounded-2xl" style={{ gridTemplateColumns: `repeat(${items.length}, 1fr)` }}>
+    <GlassPanel className="proof-strip ds-stagger grid overflow-hidden rounded-2xl" style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}>
       {items.map((item, index) => (
         <div
           key={item.label}
-          className="p-7"
+          className="proof-cell p-7"
           style={index > 0 ? { borderLeft: "1px solid color-mix(in oklab, var(--ds-solid-border) 70%, transparent)" } : undefined}
         >
           <CompactMetricGlyph name={item.glyph} />

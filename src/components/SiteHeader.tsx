@@ -96,7 +96,7 @@ export function SiteHeader() {
         className={`site-dock pointer-events-none fixed inset-x-0 top-3 z-50${hidden ? " is-hidden" : ""}`}
         onFocusCapture={() => setHidden(false)}
       >
-        <div className="mx-auto grid w-full max-w-[80rem] grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 md:px-8">
+        <div className="site-dock-row mx-auto grid w-full max-w-[80rem] grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 md:px-8">
           {slug ? (
             <GlassPanel variant="lift" className="nav-dock nav-brand pointer-events-auto justify-self-start">
               <Link href="/work" className="nav-back" aria-label="Back to Work">
@@ -126,7 +126,7 @@ export function SiteHeader() {
             </div>
           )}
 
-          <GlassPanel variant="lift" as="nav" aria-label="Primary" className="nav-dock pointer-events-auto">
+          <GlassPanel variant="lift" as="nav" aria-label="Primary" className={`nav-dock nav-primary pointer-events-auto${slug ? " is-case-study" : ""}`}>
             <div
               className="nav-switch"
               style={{ "--i": Math.max(activeIndex, 0), "--n": count } as CSSProperties}
@@ -158,7 +158,7 @@ export function SiteHeader() {
             </div>
           </GlassPanel>
 
-          <div className="pointer-events-none flex items-center gap-3 justify-self-end">
+          <div className="nav-actions pointer-events-none flex items-center gap-3 justify-self-end">
             {slug ? <ConfidentialPill /> : null}
             <button
               type="button"

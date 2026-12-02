@@ -26,7 +26,7 @@ export function MetricRow({ project, max = 3, className = "" }: MetricRowProps) 
 
   return (
     <dl
-      className={`grid ${className}`.trim()}
+      className={`metric-row grid ${className}`.trim()}
       style={{ gridTemplateColumns: `repeat(${metrics.length}, 1fr)`, columnGap: "22px", rowGap: "13px" }}
     >
       {metrics.map((m) => (

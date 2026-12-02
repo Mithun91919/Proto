@@ -11,6 +11,20 @@
 export function DesktopNote() {
   return (
     <div className="desktop-note" role="note">
+      <svg
+        className="desktop-note-icon"
+        width="18"
+        height="18"
+        viewBox="0 0 18 18"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        {[3, 9, 15].flatMap((cy) =>
+          [3, 9, 15].map((cx) => (
+            <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={cx === 9 && cy === 9 ? 2 : 1.3} />
+          )),
+        )}
+      </svg>
       <p>This site is best viewed on a desktop.</p>
       <button
         type="button"

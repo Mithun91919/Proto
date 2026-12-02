@@ -6539,3 +6539,37 @@ html[data-cs-view="summary"] main > .ds-scope > .ds-cs-next {
     transition: none;
   }
 }
+
+/* ── Phones: the Summary story stacks. Words above, the picture or diagram
+   below, so neither is squeezed into half a narrow screen. ─────────────── */
+@media (max-width: 767px) {
+  .ds-slide-grid,
+  .ds-story-track .ds-slide-grid.has-shot {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .ds-story-track .ds-slide-lead {
+    font-size: clamp(1.6rem, 7.5vw, 2rem);
+  }
+
+  .ds-story-track .ds-slide-points li {
+    font-size: 1rem;
+  }
+
+  .ds-story-pin {
+    height: 100svh;
+  }
+
+  .ds-story-inner {
+    min-height: 100svh;
+    padding-top: 4.5rem;
+    padding-bottom: 5rem;
+  }
+
+  .ds-story-count {
+    width: auto;
+    max-width: 7.5rem;
+  }
+}

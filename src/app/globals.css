@@ -2183,7 +2183,8 @@ button.nav-switch-link {
     position: fixed;
     left: 0.75rem;
     right: 0.75rem;
-    bottom: 0.75rem;
+    /* Above the Home / Work / About bar at the foot of the screen. */
+    bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
     z-index: 60;
     display: flex;
     align-items: center;
@@ -2199,7 +2200,13 @@ button.nav-switch-link {
     color: var(--ink);
   }
 
+  .desktop-note-icon {
+    flex: none;
+    color: var(--ds-accent);
+  }
+
   .desktop-note p {
+    flex: 1;
     margin: 0;
   }
 
@@ -2504,4 +2511,195 @@ a.say-hi-card:hover .say-hi-card-go {
 #selected[data-filter="research"] [data-group]:not([data-group="research"]),
 #selected[data-filter="research"] .work-earlier:not(:has([data-group="research"])) {
   display: none;
+}
+
+/* ── Phones: one compact row. The name, Home / Work / About and Say Hi share
+   the width. On a case study (which is its summary on a phone, with no switch)
+   the row is the back pill and Say Hi, and the confidentiality pill is an icon. */
+@media (max-width: 767px) {
+  /* The name and Say Hi sit along the top. Home / Work / About is a bar at the
+     foot of the screen, within reach of a thumb, wide and touch-sized. */
+  .site-dock-row {
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem;
+    padding-inline: 0.75rem;
+  }
+
+  /* Scrolling down tucks the top row away, but the bar stays put. */
+  .site-dock.is-hidden {
+    transform: none;
+    opacity: 1;
+  }
+
+  .site-dock .site-dock-row > :not(.nav-primary) {
+    transition:
+      transform 260ms cubic-bezier(0.2, 0.7, 0.3, 1),
+      opacity 200ms ease;
+  }
+
+  .site-dock.is-hidden .site-dock-row > :not(.nav-primary) {
+    transform: translateY(-160%);
+    opacity: 0;
+  }
+
+  .nav-brand {
+    padding: 0.45rem 0.8rem;
+  }
+
+  .nav-brand .display-title {
+    font-size: 0.95rem;
+  }
+
+  .nav-primary {
+    position: fixed;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    z-index: 50;
+  }
+
+  /* Room under the page for the bar, so the footer is not covered. */
+  body {
+    padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  body:has(main > .ds-scope > .ds-cs-hero) {
+    padding-bottom: 0;
+  }
+
+  .nav-switch {
+    width: 100%;
+    grid-template-columns: repeat(var(--n, 3), 1fr);
+  }
+
+  .nav-switch-link {
+    min-height: 2.75rem;
+    display: grid;
+    place-items: center;
+    padding: 0.5rem 0.75rem;
+    font-size: 1rem;
+  }
+
+  .nav-primary.is-case-study {
+    display: none;
+  }
+
+  .nav-title {
+    max-width: 8.5rem;
+  }
+
+  .nav-meta {
+    display: none;
+  }
+
+  .nav-actions {
+    gap: 0.5rem;
+  }
+
+  .nav-actions .nav-pill-button {
+    font-size: 0;
+    gap: 0;
+    padding: 0.5rem 0.65rem;
+  }
+
+  .nav-actions .nav-pill-button svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .confidential-note {
+    position: fixed;
+    top: 4.25rem;
+    left: 0.75rem;
+    right: 0.75rem;
+    width: auto;
+  }
+}
+
+/* Phones: the halftone portrait and lettering are desktop flourishes that take
+   a screen of scrolling for no content, so they are left out. */
+@media (max-width: 767px) {
+  .hero-portrait,
+  .page-hero-hi,
+  .contact-wordmark-slot {
+    display: none;
+  }
+}
+
+/* ── Phones: stacked metrics, the Résumé in one column, touch-sized links. ── */
+@media (max-width: 767px) {
+  /* The proof numbers stay in one row. Each is a column: the dot mark above
+     the figure, the label under it, so three fit the card's width. */
+  .metric-row {
+    column-gap: 12px !important;
+  }
+
+  .metric-row > div {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 8px !important;
+  }
+
+  .metric-row dt {
+    font-size: 1.15rem !important;
+  }
+
+  .resume-cols {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem 0;
+  }
+
+  .site-footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-block: 0;
+    padding-block: 0;
+  }
+
+  /* A phone reads the summary only, so the way back to the full case study
+     is not offered; "Work" is the one card left. */
+  .ds-cs-full-card {
+    display: none;
+  }
+}
+
+/* Phones: the portrait and the photo grid are kept small, so the page is
+   words with a few pictures, not a column of full-width ones. */
+@media (max-width: 767px) {
+  .about-portrait {
+    max-width: 13rem;
+  }
+
+  .about-photos {
+    max-width: 17rem;
+    margin-inline: auto;
+    gap: 1.25rem 0.75rem;
+  }
+
+  .about-photos .ds-media-caption {
+    font-size: 0.72rem;
+    line-height: 1.4;
+  }
+}
+
+/* Phones: proof figures stay in a row, with tighter cells so they fit. */
+@media (max-width: 767px) {
+  .proof-cell {
+    padding: 1rem 0.75rem;
+    min-width: 0;
+  }
+
+  .proof-cell .display-title {
+    margin-top: 0.75rem;
+    font-size: 1.35rem !important;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  .proof-cell .ds-eyebrow {
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+    overflow-wrap: anywhere;
+  }
 }

@@ -199,7 +199,7 @@ export default function AboutPage() {
             </div>
           </Reveal>
           <Reveal delay={120}>
-            <figure className="overflow-hidden rounded-sm border border-[var(--line)]">
+            <figure className="about-portrait overflow-hidden rounded-sm border border-[var(--line)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/mithun-raju.jpg"

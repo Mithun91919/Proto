@@ -84,10 +84,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         className="site-shell font-[family-name:var(--font-sans)]"
         suppressHydrationWarning
       >
-        {/* Applies a remembered Summary choice before the first paint, so a
+        {/* Applies a remembered Summary choice, or Summary on a phone, before the first paint, so a
             case study does not flash in full and then collapse. */}
         <Script id="cs-view" strategy="beforeInteractive">
-          {`try{var m=location.pathname.match(/^\\/work\\/([^\\/?#]+)/);var ok=!m||${JSON.stringify(SUMMARY_SLUGS)}.indexOf(m[1])>-1;if(ok&&localStorage.getItem('cs-view')==='summary')document.documentElement.dataset.csView='summary';if(sessionStorage.getItem('desktop-note')==='dismissed')document.documentElement.dataset.desktopNote='dismissed'}catch(e){}`}
+          {`try{var m=location.pathname.match(/^\\/work\\/([^\\/?#]+)/);var ok=!m||${JSON.stringify(SUMMARY_SLUGS)}.indexOf(m[1])>-1;if(ok&&(window.matchMedia('(max-width: 767px)').matches||localStorage.getItem('cs-view')==='summary'))document.documentElement.dataset.csView='summary';if(sessionStorage.getItem('desktop-note')==='dismissed')document.documentElement.dataset.desktopNote='dismissed'}catch(e){}`}
         </Script>
         <a href="#main-content" className="skip-link">
           Skip to content
