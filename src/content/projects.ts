@@ -82,7 +82,7 @@ export const projects: Project[] = [
     title: "Portfolio Management Platform: from a goal to the work, in one place.",
     internalName: "Clipper",
     summary:
-      "Four external tools and Jira kept the plan and the work apart. I was the only designer, from first idea to release, on the one platform that replaced the four and links a goal to the work behind it, in everyday words.",
+      "The only designer on one platform that replaced four tools and links a goal to the work behind it.",
     outcome:
       "6K+ monthly users · 800+ hrs a week reclaimed · $100K average yearly licence cost saved",
     metrics: [
@@ -130,7 +130,7 @@ export const projects: Project[] = [
     title:
       "Studio: guiding AI towards work that matters.",
     summary:
-      "Studio is part of Wibey, Walmart\u2019s internal AI platform, where builders make things with AI. I designed the layers that guide it: workspaces, the API workbench and tester, and AIPDLC (the AI Product Development Lifecycle), and explored a concept for making prototypes by chat.",
+      "Part of Wibey, Walmart’s internal AI platform. I designed the layers that guide it: workspaces, the API workbench and tester, and AIPDLC.",
     outcome: "AI guided to an output: workspaces, an API workbench and AIPDLC",
     metrics: [
       { value: "PRD in 3 min", label: "expected, was 3 days", short: "expected, was 3 days", glyph: "modules" },
@@ -175,7 +175,7 @@ export const projects: Project[] = [
     label: "Discovery research",
     title: "Discovery user research: how Walmart designers use AI.",
     summary:
-      "I led this study with 54 participants, 16 interviewed and 38 surveyed, across India and the US. Designers trust AI to draft but not to hand off, and leaders decided to build skills and agents for them.",
+      "I led a study with 54 participants across India and the US. Designers trust AI to draft but not to hand off, so leaders decided to build skills and agents for them.",
     outcome: "Leaders chose to build skills and agents for designers",
     metrics: [
       { value: "54", label: "participants, some in both the interviews and the survey", short: "participants", glyph: "field" },
@@ -224,7 +224,7 @@ export const projects: Project[] = [
       "API Lifecycle Platform: one place to discover, design, test, and govern APIs.",
     internalName: "API Lifecycle Manager",
     summary:
-      "Teams used tools from outside the company to find, design and test APIs, with no shared rules between them. I owned the design direction for one platform covering all of it, with the rules built in, and pushed for it to be one product, not three.",
+      "I owned the design direction for one platform to discover, design and test APIs, and pushed for it to be one product, not three.",
     outcome:
       "20K+ APIs onboarded · 10K+ monthly users · 60% less developer time spent defining API contracts",
     metrics: [
@@ -274,7 +274,7 @@ export const projects: Project[] = [
       "Dependency Health Platform: catching outdated libraries before release.",
     internalName: "Dependency Management",
     summary:
-      "The request was a dashboard to monitor library health. I pushed for it to act as well: it generates the pull request that starts an upgrade, and a manager can assign a flag to a person, so teams move onto one approved set of libraries (the Unified BOM) before release.",
+      "A requested dashboard became one that acts: it generates the pull request for an upgrade, and a manager can assign a flag to a person.",
     outcome:
       "3 days to ~2 hrs to migrate a team · 40% fewer library issues during releases · 80% increase in product health",
     metrics: [
@@ -336,7 +336,7 @@ export const projects: Project[] = [
     title:
       "Supply Chain Operations Platform: getting to the right tool faster.",
     summary:
-      "As the platform grew to 139 tools, people struggled to find the one they needed. I co-led the redesign of the landing page, sign-in and navigation, evaluating competing navigation models with users across multiple markets.",
+      "I co-led the redesign of the landing page, sign-in and navigation for a platform of 139 tools, testing navigation models with users across multiple markets.",
     outcome: "~985K monthly unique visitors · 139 modules",
     metrics: [
       { value: "~985K", label: "monthly unique visitors", short: "monthly visitors" },
@@ -387,7 +387,7 @@ export const projects: Project[] = [
     title:
       "Store associate app: try the fix first, raise a ticket only if it fails.",
     summary:
-      "Support used to start at a manager\u2019s desk. I rebuilt it as a phone app that offers the fix before the form, with a ticket only if the steps do not work, and a work order the associate can follow.",
+      "I rebuilt support as a phone app that offers the fix before the form, with a ticket only if the steps do not work.",
     outcome:
       "Tickets closed in 1 day, from 3 · 40% fewer tickets raised · 40 do-it-yourself fixes created",
     metrics: [
@@ -437,7 +437,7 @@ export const projects: Project[] = [
     title: "bb daily: both sides of a recurring delivery service.",
     internalName: "bb daily",
     summary:
-      "bb daily was a recurring delivery service for grocery e-commerce. I designed both the customer subscription experience and the Android operations product managing procurement, inventory, shipments, and early-morning delivery logistics.",
+      "I designed the customer subscription experience and the Android operations product behind a recurring grocery delivery service.",
     outcome:
       "10+ cities · 1.5M+ users · 120K average daily deliveries",
     metrics: [

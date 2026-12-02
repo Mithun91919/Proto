@@ -2703,3 +2703,153 @@ a.say-hi-card:hover .say-hi-card-go {
     overflow-wrap: anywhere;
   }
 }
+
+/* Phones: the Résumé page gives its text the width. */
+@media (max-width: 767px) {
+  .resume-paper {
+    padding: 1.5rem 1.15rem;
+  }
+
+  .resume-name {
+    font-size: 1.75rem;
+  }
+}
+
+
+/* Work page entries: the metric figures sit a step smaller and a little lighter than
+   on the Home cards, so they read as supporting the title, not competing with it. */
+.work-entry .metric-row dt {
+  font-size: 1.1rem !important;
+  font-weight: 500;
+}
+
+/* The Work filter: the chips that are not selected are regular weight, so the
+   selected one is the only bold. */
+.work-filter .button-secondary {
+  font-weight: 400;
+}
+
+/* A filter leaves some entries hidden. The divider sits above every entry but
+   the first in the full list, so with a filter on, the first one still showing
+   would carry a divider (and the space above it) with nothing above it. These
+   take both off the first visible entry, and give them back to the rest. */
+#selected[data-filter="enterprise"] [data-group="enterprise"] .ds-section-boundary {
+  padding-top: 0;
+}
+
+#selected[data-filter="enterprise"] [data-group="enterprise"] .ds-section-boundary::before,
+#selected[data-filter="enterprise"] [data-group="enterprise"] .ds-section-boundary::after {
+  display: none;
+}
+
+#selected[data-filter="enterprise"] [data-group="enterprise"] ~ [data-group="enterprise"] .ds-section-boundary {
+  padding-top: 5rem;
+}
+
+@media (min-width: 768px) {
+  #selected[data-filter="enterprise"] [data-group="enterprise"] ~ [data-group="enterprise"] .ds-section-boundary {
+    padding-top: 7rem;
+  }
+}
+
+#selected[data-filter="enterprise"] [data-group="enterprise"] ~ [data-group="enterprise"] .ds-section-boundary::before,
+#selected[data-filter="enterprise"] [data-group="enterprise"] ~ [data-group="enterprise"] .ds-section-boundary::after {
+  display: block;
+}
+
+#selected[data-filter="developer"] [data-group="developer"] .ds-section-boundary {
+  padding-top: 0;
+}
+
+#selected[data-filter="developer"] [data-group="developer"] .ds-section-boundary::before,
+#selected[data-filter="developer"] [data-group="developer"] .ds-section-boundary::after {
+  display: none;
+}
+
+#selected[data-filter="developer"] [data-group="developer"] ~ [data-group="developer"] .ds-section-boundary {
+  padding-top: 5rem;
+}
+
+@media (min-width: 768px) {
+  #selected[data-filter="developer"] [data-group="developer"] ~ [data-group="developer"] .ds-section-boundary {
+    padding-top: 7rem;
+  }
+}
+
+#selected[data-filter="developer"] [data-group="developer"] ~ [data-group="developer"] .ds-section-boundary::before,
+#selected[data-filter="developer"] [data-group="developer"] ~ [data-group="developer"] .ds-section-boundary::after {
+  display: block;
+}
+
+#selected[data-filter="consumer"] [data-group="consumer"] .ds-section-boundary {
+  padding-top: 0;
+}
+
+#selected[data-filter="consumer"] [data-group="consumer"] .ds-section-boundary::before,
+#selected[data-filter="consumer"] [data-group="consumer"] .ds-section-boundary::after {
+  display: none;
+}
+
+#selected[data-filter="consumer"] [data-group="consumer"] ~ [data-group="consumer"] .ds-section-boundary {
+  padding-top: 5rem;
+}
+
+@media (min-width: 768px) {
+  #selected[data-filter="consumer"] [data-group="consumer"] ~ [data-group="consumer"] .ds-section-boundary {
+    padding-top: 7rem;
+  }
+}
+
+#selected[data-filter="consumer"] [data-group="consumer"] ~ [data-group="consumer"] .ds-section-boundary::before,
+#selected[data-filter="consumer"] [data-group="consumer"] ~ [data-group="consumer"] .ds-section-boundary::after {
+  display: block;
+}
+
+#selected[data-filter="commerce"] [data-group="commerce"] .ds-section-boundary {
+  padding-top: 0;
+}
+
+#selected[data-filter="commerce"] [data-group="commerce"] .ds-section-boundary::before,
+#selected[data-filter="commerce"] [data-group="commerce"] .ds-section-boundary::after {
+  display: none;
+}
+
+#selected[data-filter="commerce"] [data-group="commerce"] ~ [data-group="commerce"] .ds-section-boundary {
+  padding-top: 5rem;
+}
+
+@media (min-width: 768px) {
+  #selected[data-filter="commerce"] [data-group="commerce"] ~ [data-group="commerce"] .ds-section-boundary {
+    padding-top: 7rem;
+  }
+}
+
+#selected[data-filter="commerce"] [data-group="commerce"] ~ [data-group="commerce"] .ds-section-boundary::before,
+#selected[data-filter="commerce"] [data-group="commerce"] ~ [data-group="commerce"] .ds-section-boundary::after {
+  display: block;
+}
+
+#selected[data-filter="research"] [data-group="research"] .ds-section-boundary {
+  padding-top: 0;
+}
+
+#selected[data-filter="research"] [data-group="research"] .ds-section-boundary::before,
+#selected[data-filter="research"] [data-group="research"] .ds-section-boundary::after {
+  display: none;
+}
+
+#selected[data-filter="research"] [data-group="research"] ~ [data-group="research"] .ds-section-boundary {
+  padding-top: 5rem;
+}
+
+@media (min-width: 768px) {
+  #selected[data-filter="research"] [data-group="research"] ~ [data-group="research"] .ds-section-boundary {
+    padding-top: 7rem;
+  }
+}
+
+#selected[data-filter="research"] [data-group="research"] ~ [data-group="research"] .ds-section-boundary::before,
+#selected[data-filter="research"] [data-group="research"] ~ [data-group="research"] .ds-section-boundary::after {
+  display: block;
+}
+

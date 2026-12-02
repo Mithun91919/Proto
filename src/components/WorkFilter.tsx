@@ -28,7 +28,7 @@ export function WorkFilter({ targetId }: { targetId: string }) {
   };
 
   return (
-    <div className="mt-8 flex flex-wrap items-center gap-2" role="group" aria-label="Filter the work by sector">
+    <div className="work-filter mt-8 flex flex-wrap items-center gap-2" role="group" aria-label="Filter the work by sector">
       {OPTIONS.map((option) => (
         <button
           key={option.value}

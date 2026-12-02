@@ -1,9 +1,11 @@
-import Link from "next/link";
 import type { CSSProperties } from "react";
+import { CaseStudyLink } from "@/components/CaseStudyLink";
 import { ProjectMedia } from "@/components/ProjectMedia";
 import { Chip } from "@/components/design-system/primitives/Chip";
 import { MetricRow } from "@/components/design-system/MetricRow";
 import { projectPlatforms } from "@/content/work-filters";
+import { readTime } from "@/content/read-time";
+import { hasSummary } from "@/content/summaries";
 import { orgLogo } from "@/content/work-page";
 import type { Project } from "@/content/projects";
 
@@ -41,11 +43,11 @@ export function WorkEntry({ project, reverse = false, emphasis = "full" }: WorkE
   // artwork, the way the home cards carry theirs.
   const contextFacets = [project.domain, ...projectPlatforms(project.slug)];
   const logo = orgLogo(project.org);
+  const minutes = (view: "full" | "summary") => readTime(project.slug, view)?.replace(" read", "") ?? "";
 
   return (
-    <Link
-      href={`/work/${project.slug}`}
-      className="work-entry group block no-underline"
+    <div
+      className="work-entry group relative"
       style={
         {
           "--card-accent": project.accent,
@@ -65,10 +67,10 @@ export function WorkEntry({ project, reverse = false, emphasis = "full" }: WorkE
            eye had to find the start again on every one. Aligned to the top
            they all begin on one horizon; the ragged bottom that leaves is
            far less noticeable than a jumping top. */
-        className={`grid grid-cols-1 items-start gap-8 md:gap-14 ${
+        className={`grid grid-cols-1 items-start gap-6 max-md:[&>*:last-child]:order-first md:gap-14 ${
           reverse
-            ? "md:grid-cols-[1.2fr_1fr] md:[&>*:first-child]:order-2"
-            : "md:grid-cols-[1fr_1.2fr]"
+            ? "md:grid-cols-[1.3fr_1fr] md:[&>*:first-child]:order-2"
+            : "md:grid-cols-[1fr_1.3fr]"
         }`}
       >
         <div className="ds-stagger">
@@ -78,7 +80,7 @@ export function WorkEntry({ project, reverse = false, emphasis = "full" }: WorkE
               the only mark here and not fine once the logo arrived to do the
               same job better. It also communicated identity, which is not
               one of the five things C1 lets a dot say. */}
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
             <span className="flex items-center gap-2.5">
               {logo ? (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -91,14 +93,20 @@ export function WorkEntry({ project, reverse = false, emphasis = "full" }: WorkE
           </div>
           <h3
             className="display-title mt-5 text-[var(--ink)] transition-colors duration-300 group-hover:text-[var(--accent-deep)]"
-            style={{ fontSize: "1.9rem" }}
+            style={{ fontSize: "1.8rem" }}
           >
-            {project.title}
+            <CaseStudyLink
+              slug={project.slug}
+              view="full"
+              className="no-underline after:absolute after:inset-0 after:z-[1] after:content-['']"
+            >
+              {project.title}
+            </CaseStudyLink>
           </h3>
           <p className="body-text mt-3 max-w-[46ch]">{project.summary}</p>
 
           {emphasis === "full" ? (
-            <MetricRow project={project} className="mt-6" />
+            <MetricRow project={project} max={2} className="mt-6" />
           ) : (
             project.metrics.length > 0 ? (
               <p className="metric-line mt-6">
@@ -106,6 +114,27 @@ export function WorkEntry({ project, reverse = false, emphasis = "full" }: WorkE
               </p>
             ) : null
           )}
+
+          {/* The whole entry opens the full case study (the title's link is
+              stretched over it). The summary is the second way in, an outlined
+              button above that. An entry with no summary shows only the
+              read time, so it still reads as something to open. A phone reads
+              the summary only. */}
+          <div className="mt-6 flex items-center">
+            {hasSummary(project.slug) ? (
+              <CaseStudyLink
+                slug={project.slug}
+                view="summary"
+                className="button button-sm button-secondary relative z-[2]"
+              >
+                Read the summary · {minutes("summary")} <span aria-hidden="true" className="ml-2">→</span>
+              </CaseStudyLink>
+            ) : (
+              <span className="text-[0.98rem]" style={{ color: "var(--ink-soft)" }} aria-hidden="true">
+                {minutes("full")} read
+              </span>
+            )}
+          </div>
         </div>
         {/* One aspect for every row. Left to their own, the media ran 1.097
             (store-support is nearly square) to 1.728, so heights went 302 to
@@ -114,7 +143,9 @@ export function WorkEntry({ project, reverse = false, emphasis = "full" }: WorkE
             cards already force this same ratio on the same assets, so
             nothing is cropped here that is not cropped there. */}
         <div className="ds-card-media relative">
-          <ProjectMedia project={project} aspect={16 / 10} hoverScope=".work-entry" />
+          <CaseStudyLink slug={project.slug} view="full" className="block" tabIndex={-1} aria-hidden="true">
+            <ProjectMedia project={project} aspect={16 / 10} hoverScope=".work-entry" />
+          </CaseStudyLink>
           {/* Context on the left, years on the right, on the same chip surface
               as the home cards. */}
           <div className="absolute inset-x-4 bottom-4 flex flex-wrap items-center justify-between gap-2">
@@ -129,6 +160,6 @@ export function WorkEntry({ project, reverse = false, emphasis = "full" }: WorkE
           </div>
         </div>
       </div>
-    </Link>
+    </div>
   );
 }

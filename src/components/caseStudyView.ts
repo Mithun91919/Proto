@@ -53,6 +53,25 @@ function getSnapshot(): CaseStudyView {
   return view;
 }
 
+/**
+ * Remembers the view a reader picked on a card, so the case study they are
+ * about to open starts in it. Unlike `setCaseStudyView` it changes nothing on
+ * the page it is called from: no transition, no scroll.
+ */
+export function chooseCaseStudyView(next: CaseStudyView) {
+  load();
+  // A phone reads the summary whatever was picked.
+  if (window.matchMedia(PHONE).matches) return;
+  if (next === view) return;
+  view = next;
+  try {
+    window.localStorage.setItem(KEY, next);
+  } catch {
+    // Not remembered; the case study opens in whatever view it had.
+  }
+  listeners.forEach((l) => l());
+}
+
 export function setCaseStudyView(next: CaseStudyView) {
   if (next === view) return;
   const apply = () => {
