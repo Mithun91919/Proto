@@ -750,66 +750,48 @@ export default function ComponentsPage() {
         </div>
 
         <div className="ds-rule py-11">
-          <SubLabel code="C8b · Metric glyphs" />
+          <SubLabel code="C8b · Metric icons" />
           <p className="mb-2 max-w-[68ch] text-[0.95rem] leading-7" style={{ color: "var(--ink-soft)" }}>
-            Eight glyphs on the same dot unit, one per thing a number can measure. Both sizes are
-            authored together in <code className="font-mono text-[0.85em]">dotPatterns</code> as art
-            you can read in source — drifting apart is exactly what happened when they were a bitmap
-            string and an opacity array in separate objects, and twice nobody noticed.
+            Nine 5×5 icons, one per thing a number can measure, taken from the Compact dot icons library. Each is
+            named for what it stands for rather than how it looks, and a metric picks its icon by meaning, so the
+            same measure carries the same icon across every project. They are authored as art in{" "}
+            <code className="font-mono text-[0.85em]">dotPatterns</code>, where a dev-only guard throws if two
+            meanings ever land on the same picture.
           </p>
           <p className="mb-7 max-w-[68ch] text-[0.95rem] leading-7" style={{ color: "var(--ink-soft)" }}>
-            An unlit cell is drawn small and faded rather than given a tone of its own, so the
-            grid shows as a grid and the opacity scale stays free to mean something. Size is the
-            difference that does the work — the fade only stops a small dot still reading as
-            &ldquo;on, but small&rdquo; — which is what keeps an unlit cell clear of{" "}
-            <code className="font-mono text-[0.85em]">layers</code>, the one glyph that does use
-            tone, for receding depth.
+            An unlit cell is drawn small and faint rather than given a tone of its own, so the grid shows as a grid.
+            Where a page knows the meaning, it sets <code className="font-mono text-[0.85em]">glyph</code> on the
+            metric; otherwise the label picks one, and a label that names none of these falls back to{" "}
+            <code className="font-mono text-[0.85em]">modules</code>.
           </p>
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
             {(Object.keys(METRIC_MARK_MEANINGS) as MetricMarkName[]).map((name) => (
               <MetricGlyph key={name} name={name} labelled />
             ))}
           </div>
-          <p className="mt-8 max-w-[68ch] text-[0.85rem] leading-6" style={{ color: "var(--muted)" }}>
-            Where the number itself is small enough to count, the glyph can be the number instead:
-            &ldquo;6 connected modules&rdquo; draws six lit cells against three empty ones. C1&apos;s
-            first clause is quantity, and a count a reader can verify beats a category they have to
-            learn. It is opt-in and falls back above nine, because a partial fill standing in for
-            139 would be a lie.
-          </p>
         </div>
 
         <div className="ds-rule py-11">
           <SubLabel code="C9 · Compact dot marks" />
           <h3 className="display-title max-w-[34ch]" style={{ fontSize: "1.7rem" }}>
-            Eight shapes, never shown without the number they belong to.
+            Nine icons, shown beside the number they belong to.
           </h3>
           <p className="mt-3 max-w-[68ch] text-[0.95rem] leading-7" style={{ color: "var(--ink-soft)" }}>
-            The first version of this set tried to make nine unlabelled cells legible on their own, and
-            collapsed twice — eight shapes down to four, then down to two arrows plus one honest &ldquo;no
-            claim&rdquo; ring for everything else. Both collapses were solving the wrong problem.{" "}
-            <code className="font-mono text-[0.85em]">CompactMetricGlyph</code> never actually renders alone —
-            it always sits directly beside the metric&apos;s own value and label in{" "}
-            <code className="font-mono text-[0.85em]">MetricRow</code>, so &ldquo;20K+ APIs onboarded&rdquo; is
-            already sitting in text a few pixels away. The glyph doesn&apos;t have to identify the metric by
-            itself; it has to not look identical to a different metric&apos;s glyph, and it has to look like it
-            belongs to the same family as its 5×5 sibling above.
-          </p>
-          <p className="mt-3 max-w-[68ch] text-[0.95rem] leading-7" style={{ color: "var(--ink-soft)" }}>
-            That&apos;s a lower bar than stand-alone legibility, and it&apos;s why the full eight-way
-            distinction can run at both sizes instead of thinning out to three at the smaller one. Most of what
-            renders in practice is the count-bearing override anyway — a metric small enough to count draws
-            that many lit cells instead of any of this.
+            <code className="font-mono text-[0.85em]">CompactMetricGlyph</code> is the same art as C8b at the size
+            that sits beside a figure: 4px dots on a 5px pitch, about 24px square. It always has the metric&apos;s own
+            value and label a few pixels away, so the icon names the kind of measure and the text says the rest.
+            There is no separate small drawing and no count-the-dots variant: a shape that is meant to mean something
+            is not swapped for a tally.
           </p>
 
           <div className="mt-8 max-w-[68ch] border-l-2 pl-5" style={{ borderColor: "var(--ds-accent)" }}>
             <p className="ds-eyebrow" style={{ color: "var(--ds-accent)" }}>Rule</p>
             <p className="mt-2 text-[0.95rem] leading-7">
-              Use the 3×3 <code className="font-mono text-[0.85em]">CompactMetricGlyph</code> for every metric, wherever
-              it appears: beside a figure in a row, above one in a tile, in a proof strip, in a results grid, in the
-              evidence card. Do not use the 5×5 <code className="font-mono text-[0.85em]">MetricGlyph</code> in a page;
-              it is kept for the reference grid in C8b only. One glyph size across the site keeps the figures, not the
-              marks, as the thing the eye lands on.
+              Use <code className="font-mono text-[0.85em]">CompactMetricGlyph</code> for every metric, wherever it
+              appears: beside a figure in a row, above one in a tile, in a proof strip, in a results grid, in the
+              evidence card. Pick the icon by what the number measures, and use the same icon for the same measure
+              everywhere. Do not use the large <code className="font-mono text-[0.85em]">MetricGlyph</code> in a
+              page; it is kept for the reference grid in C8b only.
             </p>
           </div>
 
@@ -830,9 +812,8 @@ export default function ComponentsPage() {
           </div>
 
           <p className="mt-8 max-w-[68ch] text-[0.85rem] leading-6" style={{ color: "var(--muted)" }}>
-            Checked, not just documented: the same dev-only guard that keeps every 5×5 shape distinct runs
-            the identical check at 3×3 — two meanings landing on the same silhouette throws immediately,
-            rather than drifting unnoticed the way it did before either guard existed.
+            Checked, not just documented: a dev-only guard throws if two meanings land on the same silhouette,
+            rather than drifting unnoticed.
           </p>
 
           <div className="mt-10 flex flex-wrap items-end gap-8">
@@ -861,7 +842,7 @@ export default function ComponentsPage() {
             <dl className="grid min-w-[480px] grid-cols-[150px_1fr] gap-x-6 gap-y-0">
               {[
                 { prop: "size, gap (px)", detail: "Whole pixels only. A fractional value on a circular dot rounds inconsistently per dot when the browser rasterizes, which reads as uneven dot sizes even though the CSS value is identical for all of them." },
-                { prop: "CompactMetricGlyph defaults", detail: "size 6, gap 4 — tuned to sit beside a ~1.3rem value/0.75rem label pair without towering over it." },
+                { prop: "CompactMetricGlyph defaults", detail: "size 4, gap 1 — about 24px square, tuned to sit beside a ~1.1rem value/0.75rem label pair without towering over it." },
                 { prop: "CompactNumeral defaults", detail: "size 5 (3×5 font) — a lead-in mark, deliberately smaller than the title that follows it." },
                 { prop: "--dot-i", detail: "Set once per dot by DotGrid itself. Unused unless a wrapper opts in — .ds-compact-mark is what turns it into the entrance stagger." },
                 { prop: "--group-offset", detail: "Inherited custom property. Lets a multi-part mark (CompactNumeral's digits) continue one cascade across parts instead of each digit restarting at zero." },
@@ -1156,8 +1137,8 @@ export default function ComponentsPage() {
           <SubLabel code="S2 · Proof strip" />
           <ProofStrip
             items={[
-              { value: "6K+", label: "monthly users", glyph: "field" },
-              { value: "5 → 1", label: "platform consolidation", glyph: "funnel" },
+              { value: "6K+", label: "monthly users", glyph: "people" },
+              { value: "5 → 1", label: "platform consolidation", glyph: "integrations" },
               { value: "6", label: "connected modules", glyph: "modules" },
             ]}
           />
@@ -1186,12 +1167,12 @@ export default function ComponentsPage() {
         </div>
 
         <div className="ds-rule py-11">
-          <SubLabel code="S6 · Editorial numbered rows" />
+          <SubLabel code="S6 · Editorial icon rows" />
           <EditorialNumberedRows
             rows={[
-              { number: "01", title: "Audit the catalogue", detail: "Group every existing module by the task it supports, not by the team that built it." },
-              { number: "02", title: "Model the hierarchy", detail: "Test two and three-level structures against real search logs before committing to depth." },
-              { number: "03", title: "Migrate without a cliff", detail: "Keep old entry points redirecting for a full quarter while usage shifts to the new structure." },
+              { glyph: "modules", title: "Audit the catalogue", detail: "Group every existing module by the task it supports, not by the team that built it." },
+              { glyph: "workflow", title: "Model the hierarchy", detail: "Test two and three-level structures against real search logs before committing to depth." },
+              { glyph: "time", title: "Migrate without a cliff", detail: "Keep old entry points redirecting for a full quarter while usage shifts to the new structure." },
             ]}
           />
         </div>
@@ -1224,7 +1205,7 @@ export default function ComponentsPage() {
             boundary and let the boundary be the only line: the row draws none of its own. The glyph is chosen
             from the dot library for what it means, never for how it looks.
           </p>
-          <GlyphSectionRow glyph="field" heading="I didn’t learn design alone.">
+          <GlyphSectionRow glyph="people" heading="I didn’t learn design alone.">
             <p className="text-[1.08rem] leading-8" style={{ color: "var(--ink-soft)" }}>
               I’ve been fortunate to work with mentors and talented people who challenged my thinking, shared what they knew, and helped me see things differently.
             </p>
@@ -2434,8 +2415,8 @@ export default function ComponentsPage() {
               clusters apart, share and choice, each with a replay specimen and a line in the motion inventory.
             </li>
             <li>
-              <strong style={{ color: "var(--ink)" }}>Metric glyph.</strong> One size everywhere, the 3×3; the 5×5 stays
-              as reference only.
+              <strong style={{ color: "var(--ink)" }}>Metric glyph.</strong> Nine 5×5 icons from the Compact dot icons library, drawn small
+              beside every metric; the large drawing stays as reference only.
             </li>
             <li>
               <strong style={{ color: "var(--ink)" }}>Chapter bar.</strong> A reading-progress line on long case studies,

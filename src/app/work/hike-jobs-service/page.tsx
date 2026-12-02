@@ -3,6 +3,7 @@ import { caseStudyRobots } from "@/content/seo";
 import { JobDiscoverySummary } from "./summary";
 import { ArtboardFigure } from "@/components/design-system/ArtboardFigure";
 import { DotFlow } from "@/components/design-system/DotFlow";
+import { Reveal } from "@/components/Reveal";
 import { PullStatement } from "@/components/design-system/PullStatement";
 import {
   CaseStudyChapter,
@@ -280,9 +281,11 @@ export default function HikeJobsServicePage() {
       </CaseStudyColumn>
 
       <div className="mt-16 md:mt-20">
-        <PullStatement eyebrow="What it came down to" mark="seam">
-          A good suggestion did not help someone with no resume to send.
-        </PullStatement>
+        <Reveal>
+          <PullStatement eyebrow="What it came down to" mark="seam">
+            A good suggestion did not help someone with no resume to send.
+          </PullStatement>
+        </Reveal>
       </div>
     </CaseStudyShell>
   );

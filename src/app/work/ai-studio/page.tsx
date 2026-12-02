@@ -531,13 +531,13 @@ export default function AiStudioPage() {
               <EditorialNumberedRows
                 rows={[
                   {
-                    number: "01",
+                    glyph: "workflow",
                     title: "Guide the AI",
                     detail:
                       "Don’t make people chat their way to what they need.",
                   },
                   {
-                    number: "02",
+                    glyph: "people",
                     title: "Start from the conversation, not the buttons",
                     detail:
                       "Moving from a traditional GUI to conversation design took time.",

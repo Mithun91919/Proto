@@ -297,10 +297,10 @@ export function ScrollStorySpec() {
           <ReplayFrame label="Four result tiles rising in, each figure counting up">
             <ResultsGrid
               items={[
-                { value: "800+ hrs", label: "saved every week, across the platform", glyph: "field" },
-                { value: "3,500+ days", label: "of manual effort eliminated in 2025, across the platform", glyph: "layers" },
-                { value: "$100K", label: "saved each year on software licences, on average", glyph: "drop" },
-                { value: "50%", label: "fewer support requests", glyph: "bars" },
+                { value: "800+ hrs", label: "saved every week, across the platform", glyph: "time" },
+                { value: "3,500+ days", label: "of manual effort eliminated in 2025, across the platform", glyph: "time" },
+                { value: "$100K", label: "saved each year on software licences, on average", glyph: "savings" },
+                { value: "50%", label: "fewer support requests", glyph: "decrease" },
               ]}
             />
           </ReplayFrame>

@@ -4,6 +4,7 @@ import { TotalOsSummary } from "./summary";
 import { ArtboardFigure } from "@/components/design-system/ArtboardFigure";
 import { DotFlow } from "@/components/design-system/DotFlow";
 import { ProofStrip } from "@/components/design-system/ProofStrip";
+import { Reveal } from "@/components/Reveal";
 import { PullStatement } from "@/components/design-system/PullStatement";
 import {
   CaseStudyChapter,
@@ -121,9 +122,11 @@ export default function TotalOsLocalizationPage() {
       </CaseStudyColumn>
 
       <div className="mt-16 md:mt-20">
-        <PullStatement eyebrow="What I was after" mark="exchange">
-          To communicate the same intent, not just the same words.
-        </PullStatement>
+        <Reveal>
+          <PullStatement eyebrow="What I was after" mark="exchange">
+            To communicate the same intent, not just the same words.
+          </PullStatement>
+        </Reveal>
       </div>
 
       <CaseStudyColumn>
@@ -154,9 +157,9 @@ export default function TotalOsLocalizationPage() {
           <CaseStudyFigure>
             <ProofStrip
               items={[
-                { value: "23+", label: "participants, across age groups and languages", glyph: "field" },
-                { value: "8", label: "Indian languages", glyph: "layers" },
-                { value: "5", label: "stages from English copy to a device build", glyph: "ramp" },
+                { value: "23+", label: "participants, across age groups and languages", glyph: "people" },
+                { value: "8", label: "Indian languages", glyph: "reach" },
+                { value: "5", label: "stages from English copy to a device build", glyph: "workflow" },
               ]}
             />
           </CaseStudyFigure>
@@ -195,9 +198,11 @@ export default function TotalOsLocalizationPage() {
       </CaseStudyColumn>
 
       <div className="mt-16 md:mt-20">
-        <PullStatement eyebrow="What it came down to" mark="connection">
-          A string was only finished once someone had read it on a real phone.
-        </PullStatement>
+        <Reveal>
+          <PullStatement eyebrow="What it came down to" mark="connection">
+            A string was only finished once someone had read it on a real phone.
+          </PullStatement>
+        </Reveal>
       </div>
     </CaseStudyShell>
   );

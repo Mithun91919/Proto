@@ -178,9 +178,9 @@ export function StoreSupportSummary() {
           "The two in five is a share of the tickets that existed before the redesign, not an effect of it.",
         ],
         items: [
-          { value: "1 day", label: "to close a ticket, down from 3 days", glyph: "ring" },
-          { value: "40%", label: "fewer tickets raised", glyph: "drop" },
-          { value: "40", label: "do-it-yourself fixes created, from none", glyph: "ramp" },
+          { value: "1 day", label: "to close a ticket, down from 3 days", glyph: "time" },
+          { value: "40%", label: "fewer tickets raised", glyph: "decrease" },
+          { value: "40", label: "do-it-yourself fixes created, from none", glyph: "increase" },
         ],
       }}
     />

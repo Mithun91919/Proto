@@ -241,9 +241,9 @@ export function ApiLifecycleSummary() {
           "The other two figures are scale.",
         ],
         items: [
-          { value: "20K+", label: "APIs onboarded", glyph: "modules" },
-          { value: "10K+", label: "monthly users", glyph: "field" },
-          { value: "60%", label: "less developer time spent defining API contracts", glyph: "drop" },
+          { value: "20K+", label: "APIs onboarded", glyph: "integrations" },
+          { value: "10K+", label: "monthly users", glyph: "people" },
+          { value: "60%", label: "less developer time spent defining API contracts", glyph: "time" },
         ],
       }}
     />

@@ -29,6 +29,10 @@ type DotGridProps = {
    * at, which is fragile for no gain over a smaller dot.
    */
   offStyle?: "hidden" | "small";
+  /** Diameter of an unlit cell, in px, when `offStyle` is `small`. */
+  offSize?: number;
+  /** Opacity of an unlit cell, when `offStyle` is `small`. */
+  offOpacity?: number;
   className?: string;
 };
 
@@ -53,6 +57,8 @@ export function DotGrid({
   gap = 5,
   variant = "default",
   offStyle = "hidden",
+  offSize: offSizeProp,
+  offOpacity,
   className,
 }: DotGridProps) {
   return (
@@ -73,12 +79,12 @@ export function DotGrid({
         const off = offStyle !== "hidden" && opacity === 0;
         // A third of the diameter, floored at 2px: below that it stops
         // rendering as a round dot and starts looking like grit.
-        const offSize = Math.max(2, Math.round(size / 3));
+        const offSize = offSizeProp ?? Math.max(2, Math.round(size / 3));
         // Size alone still reads as "on, but small". Dropped to just under
         // half it reads as ground. Size stays the primary difference, which
         // is what keeps this clear of `layers` — those are full-size dots at
         // 0.32, and a third-size dot at 0.45 cannot be mistaken for one.
-        const OFF_OPACITY = 0.45;
+        const OFF_OPACITY = offOpacity ?? 0.45;
         return (
         <span
           key={index}

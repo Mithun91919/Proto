@@ -634,13 +634,13 @@ export default function ApiLifecyclePage() {
           <CaseStudyFigure rule label="The intervention">
             <BeforeAfterModel
               before={{
-                glyph: "field",
+                glyph: "time",
                 figure: { value: "3", label: "months of low adoption" },
                 heading: "Set in their ways",
                 body: "Teams waited for every piece, then still assumed it was unfinished. They kept to the tools they had.",
               }}
               after={{
-                glyph: "ramp",
+                glyph: "people",
                 figure: { value: "100+", label: "brown-bag sessions, 60+ people on average" },
                 heading: "Shown what they were missing",
                 body: "Seeing the product working is what moved teams, and adoption grew.",
@@ -662,9 +662,9 @@ export default function ApiLifecyclePage() {
           <CaseStudyFigure>
             <ProofStrip
               items={[
-                { from: "0", value: "20K+", label: "APIs onboarded", glyph: "modules" },
-                { from: "600", value: "10K+", label: "monthly users", glyph: "field" },
-                { value: "60%", label: "less developer time spent defining API contracts", glyph: "drop" },
+                { from: "0", value: "20K+", label: "APIs onboarded", glyph: "integrations" },
+                { from: "600", value: "10K+", label: "monthly users", glyph: "people" },
+                { value: "60%", label: "less developer time spent defining API contracts", glyph: "time" },
               ]}
             />
           </CaseStudyFigure>

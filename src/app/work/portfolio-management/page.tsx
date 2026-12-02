@@ -624,9 +624,9 @@ export default function PortfolioManagementPage() {
           <CaseStudyFigure>
             <ProofStrip
               items={[
-                { value: "1", label: "designer, from inception to release", glyph: "field" },
-                { value: "3", label: "product managers, with one head", glyph: "field" },
-                { value: "3", label: "engineering teams", glyph: "modules" },
+                { value: "1", label: "designer, from inception to release", glyph: "people" },
+                { value: "3", label: "product managers, with one head", glyph: "people" },
+                { value: "3", label: "engineering teams", glyph: "people" },
               ]}
             />
           </CaseStudyFigure>
@@ -645,10 +645,10 @@ export default function PortfolioManagementPage() {
           <CaseStudyFigure>
             <ProofStrip
               items={[
-                { value: "800+ hrs", label: "reclaimed every week, across the platform", glyph: "field" },
-                { value: "3,500+ days", label: "of manual effort eliminated in 2025, across the platform", glyph: "layers" },
-                { value: "$100K", label: "average yearly licence cost saved", glyph: "drop" },
-                { value: "50%", label: "fewer support tickets", glyph: "bars" },
+                { value: "800+ hrs", label: "reclaimed every week, across the platform", glyph: "time" },
+                { value: "3,500+ days", label: "of manual effort eliminated in 2025, across the platform", glyph: "time" },
+                { value: "$100K", label: "average yearly licence cost saved", glyph: "savings" },
+                { value: "50%", label: "fewer support tickets", glyph: "decrease" },
               ]}
             />
           </CaseStudyFigure>

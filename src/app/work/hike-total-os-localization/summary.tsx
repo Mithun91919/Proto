@@ -36,9 +36,9 @@ export function TotalOsSummary() {
             />
       }
       results={[
-                { value: "23+", label: "participants, across age groups and languages", glyph: "field" },
-                { value: "8", label: "Indian languages", glyph: "layers" },
-                { value: "5", label: "stages from English copy to a device build", glyph: "ramp" },
+                { value: "23+", label: "participants, across age groups and languages", glyph: "people" },
+                { value: "8", label: "Indian languages", glyph: "reach" },
+                { value: "5", label: "stages from English copy to a device build", glyph: "workflow" },
               ]}
       caveat="Hike’s own figures from 2017 press, not audited. They describe the platform at the time, not results caused by the design."
     />

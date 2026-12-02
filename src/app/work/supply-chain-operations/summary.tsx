@@ -179,9 +179,9 @@ export function SupplyChainSummary() {
           "The 62% compares time spent on it before the redesign with the time spent after it.",
         ],
         items: [
-          { value: "62%", label: "less time spent on the landing page", glyph: "drop" },
-          { value: "10–30 min", label: "a visit to it used to take", glyph: "ring" },
-          { value: "~39%", label: "of platform visits now route through it", glyph: "funnel" },
+          { value: "62%", label: "less time spent on the landing page", glyph: "time" },
+          { value: "10–30 min", label: "a visit to it used to take", glyph: "time" },
+          { value: "~39%", label: "of platform visits now route through it", glyph: "workflow" },
         ],
       }}
     />

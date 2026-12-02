@@ -104,7 +104,7 @@ const EDUCATION = [
 const PARTS: Part[] = [
   {
     heading: "Curiosity drove me into design.",
-    glyph: "ramp",
+    glyph: "increase",
     paragraphs: [
       {
         text: "In college, I was the person designing posters for events and putting together the monthly magazine.",
@@ -119,7 +119,7 @@ const PARTS: Part[] = [
   },
   {
     heading: "I didn’t learn design alone.",
-    glyph: "field",
+    glyph: "people",
     paragraphs: [
       { text: "I don’t consider myself self-taught.", lead: true },
       {
@@ -132,7 +132,7 @@ const PARTS: Part[] = [
   },
   {
     heading: "I think out loud.",
-    glyph: "modules",
+    glyph: "workflow",
     paragraphs: [
       {
         text: "I enjoy talking through ideas, exploring possibilities with others, and sharing work before it feels finished.",
@@ -151,7 +151,7 @@ const PARTS: Part[] = [
   },
   {
     heading: "Away from work, I’m usually exploring something.",
-    glyph: "ring",
+    glyph: "reach",
     paragraphs: [
       {
         text: "I love discovering places through their food, culture, architecture, and people.",
@@ -261,7 +261,7 @@ export default function AboutPage() {
         {/* The qualifications sit just before the part about life outside work: a quiet note, not a turn in the story. */}
         {part.heading === "I think out loud." ? (
           <section className="mt-16 ds-section-boundary pt-12 md:mt-20 md:pt-14">
-            <GlyphSectionRow glyph="layers" heading="Where I studied.">
+            <GlyphSectionRow glyph="time" heading="Where I studied.">
               <SpecList facts={EDUCATION} valueFirst accentLabel />
             </GlyphSectionRow>
           </section>

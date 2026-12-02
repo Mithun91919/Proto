@@ -3,6 +3,7 @@ import { caseStudyRobots } from "@/content/seo";
 import { CreoMark1Summary } from "./summary";
 import { BrowserMockup } from "@/components/design-system/BrowserMockup";
 import { ArtboardCarousel } from "@/components/design-system/ArtboardCarousel";
+import { Reveal } from "@/components/Reveal";
 import { PullStatement } from "@/components/design-system/PullStatement";
 import {
   CaseStudyChapter,
@@ -235,9 +236,11 @@ export default function CreoMark1Page() {
       </CaseStudyColumn>
 
       <div className="mt-16 md:mt-20">
-        <PullStatement eyebrow="What it came down to" mark="rhythm">
-          The phone, the type and the supporting elements stayed fixed. Only the message changed.
-        </PullStatement>
+        <Reveal>
+          <PullStatement eyebrow="What it came down to" mark="rhythm">
+            The phone, the type and the supporting elements stayed fixed. Only the message changed.
+          </PullStatement>
+        </Reveal>
       </div>
     </CaseStudyShell>
   );

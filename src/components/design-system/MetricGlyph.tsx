@@ -1,7 +1,5 @@
 import { DotGrid } from "./primitives/DotGrid";
 import {
-  COMPACT_METRIC_MARKS,
-  countDots,
   markDots,
   METRIC_MARK_MEANINGS,
   type MetricMarkName,
@@ -22,9 +20,8 @@ type MetricGlyphProps = {
 };
 
 /**
- * Reference only. New work, and every metric on the site, uses the 3×3
- * `CompactMetricGlyph` below (see C9). The 5×5 stays so the reference grid can
- * show the full shapes the compact set is drawn from.
+ * The large drawing of the icon, for the reference grid. A metric on a page
+ * uses `CompactMetricGlyph` below, which is the same art at a small size (see C9).
  *
  * C8b · One semantic 5×5 glyph per metric meaning — never decorative, never
  * more than one per stat. Use `labelled` in a reference grid; drop it when
@@ -54,10 +51,11 @@ export function MetricGlyph({ name, labelled = false, size = 6, gap = 4 }: Metri
 }
 
 /**
- * The compact 3×3 variant, for a metric shown at icon scale beside a small
- * value/label rather than alone above a display-scale number. Shrinking
- * `MetricGlyph`'s own 5×5 bitmap collapsed it into noise — this is a
- * separate, purpose-drawn shape at a resolution that stays legible small.
+ * The same icon drawn small, for a metric shown beside its own value and
+ * label rather than alone above a display-scale number. It is the one art at
+ * a size that sits next to a ~1.3rem figure without towering over it: 5px
+ * dots on a 7px pitch, about 33px square, which is the height of the figure
+ * and label beside it. The quiet grid dots are 2px and faint.
  *
  * Self-contained: `.ds-compact-mark` and `aria-hidden` are baked in here
  * rather than left for every call site to add, so the micro-animation
@@ -70,28 +68,16 @@ export function MetricGlyph({ name, labelled = false, size = 6, gap = 4 }: Metri
  */
 export function CompactMetricGlyph({
   name,
-  value,
-  size = 6,
-  gap = 4,
+  size = 5,
+  gap = 2,
 }: {
   name: MetricMarkName;
-  /**
-   * The metric's own value. Given one that counts — a plain integer the grid
-   * can hold — the glyph draws that many lit cells instead of the family
-   * shape, because a number a reader can verify beats a category they have
-   * to learn. Anything larger falls back to the family shape.
-   */
-  value?: string;
   size?: number;
   gap?: number;
 }) {
-  const counted = value ? countDots(value, 9) : null;
   return (
-    // `data-mark` is "count" rather than `name` once the literal number
-    // takes over the shape — the dot-in motion for a family shouldn't
-    // imply a claim (rising, converging) that the count isn't making.
-    <span className="ds-compact-mark" data-mark={counted ? "count" : name} aria-hidden>
-      <DotGrid cols={3} size={size} gap={gap} dots={counted ?? COMPACT_METRIC_MARKS[name]} offStyle="small" />
+    <span className="ds-compact-mark" data-mark={name} aria-hidden>
+      <DotGrid cols={5} size={size} gap={gap} dots={markDots(name)} offStyle="small" offSize={2} offOpacity={0.3} />
     </span>
   );
 }

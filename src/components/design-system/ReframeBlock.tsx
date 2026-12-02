@@ -1,3 +1,5 @@
+import { Reveal } from "@/components/Reveal";
+
 type ReframeBlockProps = {
   heading: string;
   /** Supporting context. Optional in `bleed` mode, where a terse statement
@@ -110,8 +112,22 @@ function ReframeMark({ variant }: { variant: "group" | "distribute" | "rebase" }
   );
 }
 
-/** E1 · Tension / reframe — use once, when the project argument itself changes. */
-export function ReframeBlock({
+/**
+ * E1 · Tension / reframe — use once, when the project argument itself changes.
+ *
+ * Wrapped in `Reveal` here rather than at each call site: the mark's loop is
+ * keyed on the wrapper's `is-visible`, the same as the pull-statement marks,
+ * so a caller that forgot the wrapper would leave it playing off-screen.
+ */
+export function ReframeBlock(props: ReframeBlockProps) {
+  return (
+    <Reveal>
+      <ReframeBlockBody {...props} />
+    </Reveal>
+  );
+}
+
+function ReframeBlockBody({
   heading,
   body,
   eyebrow = "The reframe",

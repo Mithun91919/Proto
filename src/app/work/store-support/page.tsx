@@ -4,6 +4,7 @@ import { caseStudyRobots } from "@/content/seo";
 import { AlternatingTextMedia } from "@/components/design-system/AlternatingTextMedia";
 import { ClipFigure } from "@/components/design-system/ClipFigure";
 import { BeforeAfterModel } from "@/components/design-system/BeforeAfterModel";
+import { Reveal } from "@/components/Reveal";
 import { PullStatement } from "@/components/design-system/PullStatement";
 import { ConfidentialNote } from "@/components/design-system/ConfidentialNote";
 import { ProofStrip } from "@/components/design-system/ProofStrip";
@@ -381,9 +382,9 @@ export default function StoreSupportPage() {
           <CaseStudyFigure>
             <ProofStrip
               items={[
-                { from: "3 days", value: "1 day", label: "to close a ticket", glyph: "ring" },
-                { value: "40%", label: "fewer tickets raised", glyph: "drop" },
-                { from: "0", value: "40", label: "do-it-yourself fixes created", glyph: "ramp" },
+                { from: "3 days", value: "1 day", label: "to close a ticket", glyph: "time" },
+                { value: "40%", label: "fewer tickets raised", glyph: "decrease" },
+                { from: "0", value: "40", label: "do-it-yourself fixes created", glyph: "increase" },
               ]}
             />
           </CaseStudyFigure>
@@ -391,10 +392,12 @@ export default function StoreSupportPage() {
       </CaseStudyColumn>
 
       <div className="mt-16 md:mt-20">
-        <PullStatement eyebrow="What I believe now" mark="exchange" note={<ConfidentialNote />}>
-          Sometimes the most useful thing a product can do is help someone avoid entering the support system at
-          all.
-        </PullStatement>
+        <Reveal>
+          <PullStatement eyebrow="What I believe now" mark="exchange" note={<ConfidentialNote />}>
+            Sometimes the most useful thing a product can do is help someone avoid entering the support system at
+            all.
+          </PullStatement>
+        </Reveal>
       </div>
     </CaseStudyShell>
   );

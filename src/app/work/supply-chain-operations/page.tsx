@@ -8,6 +8,7 @@ import { ProofStrip } from "@/components/design-system/ProofStrip";
 import { ReframeBlock } from "@/components/design-system/ReframeBlock";
 import { ArchetypeSection } from "@/components/design-system/ArchetypeSection";
 import type { Archetype } from "@/components/design-system/ArchetypeFigure";
+import { Reveal } from "@/components/Reveal";
 import { PullStatement } from "@/components/design-system/PullStatement";
 import { ConfidentialNote } from "@/components/design-system/ConfidentialNote";
 import {
@@ -358,9 +359,9 @@ export default function SupplyChainOperationsPage() {
           <CaseStudyFigure>
             <ProofStrip
               items={[
-                { value: "62%", label: "less time spent on the landing page", glyph: "drop" },
-                { value: "10–30 min", label: "a visit to it used to take", glyph: "ring" },
-                { value: "~39%", label: "of platform visits now route through it", glyph: "funnel" },
+                { value: "62%", label: "less time spent on the landing page", glyph: "time" },
+                { value: "10–30 min", label: "a visit to it used to take", glyph: "time" },
+                { value: "~39%", label: "of platform visits now route through it", glyph: "workflow" },
               ]}
             />
           </CaseStudyFigure>
@@ -388,9 +389,11 @@ export default function SupplyChainOperationsPage() {
       </CaseStudyColumn>
 
       <div className="mt-16 md:mt-20">
-        <PullStatement eyebrow="What I believe now" mark="rhythm" note={<ConfidentialNote />}>
-          Sometimes lower engagement is the better experience.
-        </PullStatement>
+        <Reveal>
+          <PullStatement eyebrow="What I believe now" mark="rhythm" note={<ConfidentialNote />}>
+            Sometimes lower engagement is the better experience.
+          </PullStatement>
+        </Reveal>
       </div>
     </CaseStudyShell>
   );

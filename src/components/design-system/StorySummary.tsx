@@ -17,7 +17,7 @@ import { WhenActive } from "./SlideDeck";
  */
 
 /** A short list under a step's title, each point led by a dot. */
-export function StoryPoints({ items }: { items: string[] }) {
+function StoryPoints({ items }: { items: string[] }) {
   return (
     <ul className="ds-slide-points">
       {items.map((item) => (

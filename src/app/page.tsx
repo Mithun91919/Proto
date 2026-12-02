@@ -132,9 +132,9 @@ export default function HomePage() {
           <Reveal delay={100} className="h-full">
             <Link href="/about" className="group block h-full no-underline">
               <GlassPanel variant="lift" hoverLift className="ds-stagger flex h-full flex-col rounded-2xl p-8">
-                {/* `ramp` — a rising stair: a path built up over time. */}
+                {/* `time` — the years the About page covers. */}
                 <div className="mb-5">
-                  <CompactMetricGlyph name="ramp" />
+                  <CompactMetricGlyph name="time" />
                 </div>
                 <p className="eyebrow">About</p>
                 <h3

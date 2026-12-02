@@ -87,8 +87,8 @@ export const projects: Project[] = [
       "6K+ monthly users · 800+ hrs a week reclaimed · $100K average yearly licence cost saved",
     metrics: [
       { value: "6K+", label: "monthly users" },
-      { value: "800+ hrs", label: "reclaimed every week", short: "a week reclaimed", glyph: "field" },
-      { value: "$100K*", label: "average yearly licence cost saved", short: "avg licence saving", glyph: "drop" },
+      { value: "800+ hrs", label: "reclaimed every week", short: "a week reclaimed", glyph: "time" },
+      { value: "$100K*", label: "average yearly licence cost saved", short: "avg licence saving", glyph: "savings" },
     ],
     org: "Walmart Global Tech",
     domain: "Enterprise",
@@ -133,8 +133,8 @@ export const projects: Project[] = [
       "Part of Wibey, Walmart’s internal AI platform. I designed the layers that guide it: workspaces, the API workbench and tester, and AIPDLC.",
     outcome: "AI guided to an output: workspaces, an API workbench and AIPDLC",
     metrics: [
-      { value: "PRD in 3 min", label: "expected, was 3 days", short: "expected, was 3 days", glyph: "modules" },
-      { value: "API in 1 day", label: "expected, was 1 week", short: "expected, was 1 week", glyph: "ring" },
+      { value: "PRD in 3 min", label: "expected, was 3 days", short: "expected, was 3 days", glyph: "time" },
+      { value: "API in 1 day", label: "expected, was 1 week", short: "expected, was 1 week", glyph: "time" },
     ],
     org: "Walmart Global Tech",
     domain: "Developer tools",
@@ -178,9 +178,9 @@ export const projects: Project[] = [
       "I led a study with 54 participants across India and the US. Designers trust AI to draft but not to hand off, so leaders decided to build skills and agents for them.",
     outcome: "Leaders chose to build skills and agents for designers",
     metrics: [
-      { value: "54", label: "participants, some in both the interviews and the survey", short: "participants", glyph: "field" },
-      { value: "16", label: "interviewees, in India and the US", short: "interviewees", glyph: "ring" },
-      { value: "38", label: "survey responses", short: "survey responses", glyph: "modules" },
+      { value: "54", label: "participants, some in both the interviews and the survey", short: "participants", glyph: "people" },
+      { value: "16", label: "interviewees, in India and the US", short: "interviewees", glyph: "people" },
+      { value: "38", label: "survey responses", short: "survey responses", glyph: "people" },
     ],
     org: "Walmart Global Tech",
     domain: "Research",
@@ -282,7 +282,7 @@ export const projects: Project[] = [
         value: "~2 hrs",
         label: "for a team to migrate its libraries, from 3 days",
         short: "per team, from 3 days",
-        glyph: "ring",
+        glyph: "time",
       },
       {
         value: "40%",
@@ -391,9 +391,9 @@ export const projects: Project[] = [
     outcome:
       "Tickets closed in 1 day, from 3 · 40% fewer tickets raised · 40 do-it-yourself fixes created",
     metrics: [
-      { value: "1 day", label: "to close a ticket, from 3 days", short: "to close a ticket", glyph: "ring" },
-      { value: "40%", label: "fewer tickets raised", short: "fewer tickets", glyph: "drop" },
-      { value: "40", label: "do-it-yourself fixes created, from none", short: "self-serve fixes", glyph: "ramp" },
+      { value: "1 day", label: "to close a ticket, from 3 days", short: "to close a ticket", glyph: "time" },
+      { value: "40%", label: "fewer tickets raised", short: "fewer tickets", glyph: "decrease" },
+      { value: "40", label: "do-it-yourself fixes created, from none", short: "self-serve fixes", glyph: "increase" },
     ],
     org: "Walmart Global Tech",
     domain: "Frontline ops",

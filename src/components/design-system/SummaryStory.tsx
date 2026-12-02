@@ -26,7 +26,7 @@ export type SummaryCarousel = {
 };
 
 /** The three marks, in the order the beats come: the problem, what was built, what I did. */
-const BEAT_GLYPHS: MetricMarkName[] = ["field", "funnel", "modules"];
+const BEAT_GLYPHS: MetricMarkName[] = ["people", "modules", "workflow"];
 
 const SECTION = "mt-16 ds-section-boundary pt-12 md:mt-20 md:pt-14";
 

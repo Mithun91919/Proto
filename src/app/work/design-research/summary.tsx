@@ -147,9 +147,9 @@ export function DesignResearchSummary() {
           "I recruited by direct message, and some people took part in both the interviews and the survey. The skill sorted quotes into themes using AI, so the counts reflect its assignments.",
         ],
         items: [
-          { value: "54", label: "participants, interviewed and surveyed", glyph: "field" },
-          { value: "16", label: "interviewees, in India and the US", glyph: "ring" },
-          { value: "38", label: "survey responses", glyph: "modules" },
+          { value: "54", label: "participants, interviewed and surveyed", glyph: "people" },
+          { value: "16", label: "interviewees, in India and the US", glyph: "people" },
+          { value: "38", label: "survey responses", glyph: "people" },
         ],
       }}
     />

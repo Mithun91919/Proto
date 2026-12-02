@@ -238,9 +238,9 @@ export function DependencyHealthSummary() {
           "The 40% and 80% are measured against the six months before.",
         ],
         items: [
-          { value: "~2 hrs", label: "for a team to migrate its libraries, down from 3 days", glyph: "ring" },
-          { value: "40%", label: "fewer library issues during releases, against the six months before", glyph: "bars" },
-          { value: "80%", label: "increase in product health score, against the six months before", glyph: "ramp" },
+          { value: "~2 hrs", label: "for a team to migrate its libraries, down from 3 days", glyph: "time" },
+          { value: "40%", label: "fewer library issues during releases, against the six months before", glyph: "decrease" },
+          { value: "80%", label: "increase in product health score, against the six months before", glyph: "increase" },
         ],
       }}
     />

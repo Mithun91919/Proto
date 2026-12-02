@@ -217,50 +217,6 @@ a {
   box-shadow: var(--glass-shadow-hover), var(--glass-inset);
 }
 
-.portrait-frame {
-  margin: 0;
-  width: 100%;
-  max-width: 15rem;
-}
-
-@media (min-width: 768px) {
-  .portrait-frame {
-    max-width: none;
-  }
-}
-
-.portrait-image {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  border-radius: var(--glass-radius);
-  border: 1px solid var(--glass-border);
-  background: var(--glass-bg-strong);
-  box-shadow:
-    var(--glass-shadow),
-    0 0 0 6px color-mix(in oklab, var(--accent) 12%, transparent);
-  transition:
-    transform var(--duration-med) var(--ease-out),
-    box-shadow var(--duration-med) var(--ease-out);
-}
-
-.portrait-image:hover {
-  transform: translateY(-3px);
-  box-shadow:
-    var(--glass-shadow-hover),
-    0 0 0 6px color-mix(in oklab, var(--accent) 20%, transparent);
-}
-
-.portrait-avatar {
-  border-radius: 999px;
-  border: 1px solid var(--glass-border);
-  object-fit: cover;
-  box-shadow:
-    var(--glass-inset),
-    0 0 0 4px color-mix(in oklab, var(--accent) 14%, transparent);
-}
-
 .hero-stage {
   position: relative;
   overflow: hidden;
@@ -331,62 +287,9 @@ a {
 }
 
 /* Copy sits above the backdrop; the backdrop itself stays hit-testable. */
-.page-hero > *:not(.page-hero-backdrop) {
+.page-hero > * {
   position: relative;
   z-index: 1;
-}
-
-.page-hero-backdrop {
-  position: absolute;
-  z-index: 0;
-  top: 35%;
-  right: 2rem;
-  transform: translateY(-50%);
-  width: 45rem;
-  opacity: 0.16;
-  mask-image: radial-gradient(
-    circle at 50% 50%,
-    var(--neutral-0) 40%,
-    transparent 70%
-  );
-  transition: opacity var(--duration-slow) var(--ease-out);
-}
-
-/* Circular board as well as a circular mask — the square canvas corners
-   would otherwise surface as the photograph fades in. */
-.page-hero-backdrop .hero-portrait-board {
-  border-radius: 999px;
-}
-
-/* Hovering anywhere in the intro resolves the halftone into the photograph,
-   which stays well under the copy rather than coming up to full strength. */
-.page-hero:hover .page-hero-backdrop,
-.page-hero:focus-within .page-hero-backdrop {
-  opacity: 0.3;
-}
-
-@media (min-width: 768px) {
-  /* Fills the intro block's height; the square canvas makes it a circle
-     that diameter wide, so it stays inside the container on the right. */
-  .page-hero-backdrop {
-    top: 0;
-    bottom: 0;
-    right: 0;
-    width: auto;
-    /* The base rule centres it with translateY(-50%); with top and bottom both
-       set that pushed the whole portrait half its height up, behind the header. */
-    transform: none;
-    opacity: 0.22;
-  }
-
-  .page-hero-backdrop .hero-portrait-board {
-    height: 100%;
-  }
-
-  .page-hero-backdrop .hero-portrait-canvas {
-    width: auto;
-    height: 100%;
-  }
 }
 
 /* A divider drawn in the page's own dot language instead of a solid rule.
@@ -408,11 +311,6 @@ a {
   );
   background-size: var(--rule-dot-gap) 100%;
   background-repeat: repeat-x;
-}
-
-/* Anchor the dots to the bottom edge instead of the top. */
-.dot-rule-bottom::before {
-  inset: auto 0 0 0;
 }
 
 /* Lighter dots for rules inside a block, so hierarchy survives. */
@@ -808,54 +706,6 @@ a {
   list-style: none;
 }
 
-/* `.tag` is gone. It was a second tag treatment — sans, 12px, 6.4px
-   radius, cyan-tinted — sitting a few hundred pixels from the mono pill
-   chips, so the same idea had two looks depending on which component
-   happened to render it. Everything now goes through
-   `primitives/Chip`; `.tag-list` stays because it only does layout. */
-
-/* The /work filter chips — a real toggle
-   control rather than a label, so it needs a hover/active/focus state a
-   static tag never does. */
-.work-filter-chip {
-  display: inline-flex;
-  align-items: center;
-  border-radius: 0.4rem;
-  border: 1px solid color-mix(in oklab, var(--cyan-800) 16%, transparent);
-  background: color-mix(in oklab, var(--paper) 86%, var(--cyan-50));
-  padding: 0.35rem 0.75rem;
-  font-size: 0.8rem;
-  line-height: 1.35;
-  color: var(--ink-soft);
-  cursor: pointer;
-  transition:
-    border-color 150ms ease,
-    background-color 150ms ease,
-    color 150ms ease;
-}
-
-.work-filter-chip:hover {
-  border-color: color-mix(in oklab, var(--accent-deep) 40%, transparent);
-  color: var(--ink);
-}
-
-.work-filter-chip:focus-visible {
-  outline: 2px solid var(--accent-deep);
-  outline-offset: 2px;
-}
-
-.work-filter-chip.is-active {
-  border-color: var(--accent-deep);
-  background: var(--accent-deep);
-  color: var(--paper);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .work-filter-chip {
-    transition: none;
-  }
-}
-
 /* Proof points on one line, for the quieter supporting projects. */
 .metric-line {
   font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
@@ -868,33 +718,11 @@ a {
   text-wrap: pretty;
 }
 
-/* The recurring transformations, drawn like the timeline: read down a column
-   and the before-state resolves into the after-state. The before sits back in
-   muted ink so the after reads as the resolution. */
-.shift-grid {
-  --rule-dot-gap: calc(var(--dot-gap) / 2);
-  --rule-dot-size: 1.6px;
-  --rule-dot-color: color-mix(in oklab, var(--cyan-800) 40%, transparent);
-  display: grid;
-  gap: 2.25rem;
-  /* Owned here for the same reason as `.timeline` — the list reset is
-     unlayered and would otherwise beat a Tailwind `mt-*`. */
-  margin: 2.25rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
 .shift-from,
 .shift-to {
   font-size: inherit;
   line-height: inherit;
   text-wrap: normal;
-}
-
-.shift-statement {
-  font-size: clamp(1.25rem, 1.7vw, 1.45rem);
-  line-height: 1.25;
-  text-wrap: nowrap;
 }
 
 .shift-from {
@@ -919,36 +747,7 @@ a {
   color: var(--accent-deep);
 }
 
-.shift-body {
-  margin-top: 0.65rem;
-  max-width: 44ch;
-  font-size: 0.95rem;
-  line-height: 1.55;
-  color: var(--ink-soft);
-  text-wrap: pretty;
-}
-
-/* Stacked, so the repeated "Platform" in each label can't wrap into a block. */
-.shift-projects {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  margin-top: 0.9rem;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
 @media (min-width: 768px) {
-  /* Two per row, three subgrid rows each: statement, body, projects. */
-  .shift-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: repeat(6, auto);
-    gap: 0 4rem;
-    margin-top: 3rem;
-  }
 
   .shift {
     display: grid;
@@ -959,20 +758,6 @@ a {
   .shift:nth-child(n + 3) {
     margin-top: 3rem;
   }
-}
-
-.shift-project {
-  color: var(--muted);
-  transition: color 350ms ease;
-}
-
-.shift:hover .shift-project {
-  color: var(--accent-deep);
-}
-
-.shift-project:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.28em;
 }
 
 /* Every section on the Work page opens the same way — one dotted rule, an
@@ -994,8 +779,7 @@ a {
   line-height: 1.18;
 }
 
-.work-page .display-statement,
-.work-page .shift-statement {
+.work-page .display-statement {
   font-size: clamp(1.25rem, 1.7vw, 1.45rem);
   line-height: 1.25;
 }
@@ -1020,7 +804,6 @@ a {
   font-size: 1.0625rem;
 }
 
-.work-page .shift-projects,
 .work-page .timeline-year,
 .work-page .eyebrow {
   font-size: 0.6875rem;
@@ -1093,51 +876,6 @@ a {
   .featured-card:hover .project-hero-video {
     scale: 1;
   }
-}
-
-/* A reserved band rather than a fake screenshot, until real UI is cleared. */
-.media-slot {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.55rem;
-  min-height: 9rem;
-  padding: 2rem 1.5rem;
-  border: 1px dashed color-mix(in oklab, var(--cyan-800) 20%, transparent);
-  border-radius: var(--radius-lg);
-  background: color-mix(in oklab, var(--paper) 90%, var(--card-soft, var(--cyan-50)));
-  text-align: center;
-}
-
-.media-slot-note {
-  max-width: 32ch;
-  font-size: 0.9rem;
-  line-height: 1.5;
-  color: var(--muted);
-}
-
-.nav-link {
-  position: relative;
-}
-
-.nav-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -0.3rem;
-  width: 100%;
-  height: 2px;
-  border-radius: 999px;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 220ms ease;
-}
-
-.nav-link:hover::after,
-.nav-link[aria-current="page"]::after {
-  transform: scaleX(1);
 }
 
 .mark-pulse {
@@ -1466,37 +1204,6 @@ a {
   text-wrap: pretty;
 }
 
-/* The "sometimes it's…" cadence reads as a set, not four paragraphs. */
-.editorial-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--line);
-}
-
-.editorial-list > li {
-  padding: 1.1rem 0;
-  border-bottom: 1px solid var(--line);
-  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
-  line-height: 1.55;
-  color: var(--ink-soft);
-  text-wrap: pretty;
-}
-
-.principle-index {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
-  color: var(--accent-deep);
-}
-
-.prose-case > :first-child {
-  margin-top: 0;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1527,8 +1234,7 @@ a {
   }
 
   .nav-switch-thumb::after,
-  .button::after,
-  .nav-link::after {
+  .button::after {
     display: none;
   }
 }
@@ -1957,12 +1663,6 @@ a {
   margin: 0.2rem 0;
 }
 
-.resume-foot {
-  margin: 1.2rem 0 0;
-  font-size: 0.74rem;
-  color: var(--ink-soft);
-}
-
 @media print {
   @page {
     size: A4;
@@ -2017,11 +1717,6 @@ a {
   .resume-cols {
     grid-template-columns: 1fr 1fr 1fr;
     gap: 0 1.4rem;
-  }
-
-  .resume-foot {
-    margin-top: 0.45rem;
-    font-size: 7.6pt;
   }
 
   .resume-summary {

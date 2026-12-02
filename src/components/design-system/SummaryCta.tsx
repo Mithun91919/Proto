@@ -30,7 +30,7 @@ export function SummaryCta() {
             >
               <GlassPanel variant="lift" hoverLift className="ds-stagger flex h-full flex-col rounded-2xl p-8">
                 <div className="mb-5">
-                  <CompactMetricGlyph name="layers" />
+                  <CompactMetricGlyph name="workflow" />
                 </div>
                 <p className="eyebrow">Full case study</p>
                 <h3

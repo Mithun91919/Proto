@@ -136,8 +136,8 @@ export function StudioSummary() {
           "Studio was a shared project with a staff designer. I designed the workspaces, the API workbench and tester, and AIPDLC.",
         ],
         items: [
-          { value: "3 min", label: "expected for a PRD, was 3 days", glyph: "modules" },
-          { value: "1 day", label: "expected for a first API contract, was 1 week", glyph: "ring" },
+          { value: "3 min", label: "expected for a PRD, was 3 days", glyph: "time" },
+          { value: "1 day", label: "expected for a first API contract, was 1 week", glyph: "time" },
         ],
       }}
     />

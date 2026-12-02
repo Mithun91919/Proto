@@ -458,22 +458,6 @@
 
 /* ── Phone chrome (F2 mobile sequence) ───────────────────────────────── */
 
-.ds-phone {
-  border: 1px solid var(--ds-solid-border);
-  border-radius: 22px;
-  padding: 7px;
-  background: var(--ds-solid-bg);
-  box-shadow: var(--ds-solid-shadow);
-}
-
-.ds-phone-screen {
-  aspect-ratio: 9 / 18;
-  border-radius: 16px;
-  background: linear-gradient(180deg, var(--color-paper-deep), color-mix(in oklab, var(--ds-accent) 10%, var(--color-paper-deep)));
-  padding: 14px 10px;
-  overflow: hidden;
-}
-
 /* ── Chapter progress rail (J2) ──────────────────────────────────────── */
 
 .ds-scroll-rail {
@@ -1655,6 +1639,8 @@
   .ds-pull-body {
     grid-template-columns: 1fr auto;
     gap: 4rem;
+    /* The figure sat on the container edge; this lets it rest inside it. */
+    padding-right: 3.5rem;
   }
 }
 
@@ -2119,25 +2105,33 @@ main > .ds-scope > .ds-cs-hero > .ds-pull-inner {
   }
 }
 
-.ds-reframe-group {
-  animation: ds-reframe-settle 4.4s ease-in-out 2;
+/* On the same clock as the pull-statement marks: it starts once the band is
+   in view (the `Reveal` wrapper's `is-visible`), runs on the shared cycle,
+   and travels its three parts in order the way their loop travels dots. */
+.reveal.is-visible .ds-reframe-group {
+  animation: ds-reframe-settle var(--ds-mark-cycle) ease-in-out 2;
+  animation-delay: calc(
+    var(--ds-mark-lead) + var(--ds-mark-settle) + var(--group-i, 0) * var(--ds-mark-cycle) *
+      var(--ds-mark-travel) / 3
+  );
 }
 
 .ds-reframe-group:nth-child(2) {
-  animation-delay: 0.4s;
+  --group-i: 1;
 }
 
 .ds-reframe-group:nth-child(3) {
-  animation-delay: 0.8s;
+  --group-i: 2;
 }
 
-.ds-reframe-arrow {
-  animation: ds-reframe-arrow-cycle 4.4s ease-in-out 2;
+.reveal.is-visible .ds-reframe-arrow {
+  animation: ds-reframe-arrow-cycle var(--ds-mark-cycle) ease-in-out 2;
+  animation-delay: calc(var(--ds-mark-lead) + var(--ds-mark-settle));
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ds-reframe-group,
-  .ds-reframe-arrow {
+  .reveal.is-visible .ds-reframe-group,
+  .reveal.is-visible .ds-reframe-arrow {
     animation: none;
   }
 }
@@ -2608,37 +2602,36 @@ main > .ds-scope > .ds-cs-hero > .ds-pull-inner {
   --mark-ease: cubic-bezier(0.2, 0.7, 0.3, 1);
 }
 
-[data-mark="ramp"] {
+[data-mark="increase"] {
   /* UP: dots rise the last few pixels into place. */
   --mark-from-y: 5px;
 }
 
-[data-mark="funnel"],
-[data-mark="drop"] {
-  /* DOWN: dots settle in from above, the mirror of `ramp`. */
+[data-mark="decrease"] {
+  /* DOWN: dots settle in from above, the mirror of `increase`. */
   --mark-from-y: -5px;
 }
 
 [data-mark="modules"],
-[data-mark="ring"] {
-  /* Hub and ring both read as one piece assembling, not a sweep — a
-     small overshoot on the way in rather than a directional approach. */
+[data-mark="integrations"],
+[data-mark="reach"] {
+  /* Parts, connections and coverage each read as one piece assembling,
+     not a sweep: a small overshoot on the way in. */
   --mark-from-scale: 0.2;
   --mark-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-[data-mark="bars"],
-[data-mark="layers"] {
-  /* Both are a shape you fill, not a shape that arrives — a slower
-     per-dot cadence reads as building up rather than snapping on. */
+[data-mark="time"],
+[data-mark="savings"],
+[data-mark="workflow"] {
+  /* Shapes you build up rather than ones that arrive: a slower per-dot
+     cadence reads as accumulating, not snapping on. */
   --mark-stagger: 26ms;
 }
 
-[data-mark="field"] {
-  /* Population has no direction to imply, so the pop is looser instead:
-     a slight rotation in on top of the same scale everything else uses,
-     rather than a rotation-free arrival that would read as too composed
-     for a plain scatter of individuals. */
+[data-mark="people"] {
+  /* Population has no direction to imply, so the pop is looser: a slight
+     rotation in on top of the same scale everything else uses. */
   --mark-from-scale: 0.15;
   --mark-from-rotate: -10deg;
 }
@@ -3275,15 +3268,6 @@ a:hover .ds-compact-mark .ds-dot {
   padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1.5rem, 4vw, 3rem);
 }
 
-.ds-scene-banner-back {
-  color: var(--ds-dark-ink);
-  text-shadow: 0 1px 12px rgb(6 17 21 / 0.55);
-}
-
-.ds-scene-banner-back:hover {
-  color: var(--ds-mint);
-}
-
 /* Copy and back link share the page's own column, so the hero title lines up
    with the paragraphs below it instead of sitting against the raw viewport
    edge. */
@@ -3524,18 +3508,6 @@ a:hover .ds-compact-mark .ds-dot {
 
 /* ── Responsive: grids collapse to one column on narrow viewports ───── */
 
-@media (max-width: 820px) {
-  .ds-grid-2,
-  .ds-grid-3,
-  .ds-grid-4,
-  .ds-a11y-grid,
-  .ds-environment-grid,
-  .ds-interaction-grid,
-  .ds-antipattern-grid {
-    grid-template-columns: 1fr !important;
-  }
-}
-
 
 /* A quieter second line under a pull statement — an analogy, a limit, a
    source. Sized well under `.ds-pull-text` so the claim stays the thing
@@ -3596,6 +3568,36 @@ a:hover .ds-compact-mark .ds-dot {
   transform-origin: left center;
 }
 
+/* The seam's joins start their loop after its nodes have filled, with the
+   nodes, so the highlight travels node, join, node as one pass. */
+.reveal.is-visible .ds-pull-mark .ds-pull-seam-join {
+  animation-delay:
+    calc(var(--ds-mark-lead) + var(--dot-i, 0) * 34ms),
+    calc(
+      var(--ds-mark-lead) + var(--ds-mark-settle) + 1.45s + var(--dot-i, 0) * var(--ds-mark-cycle) *
+        var(--ds-mark-travel) / var(--mark-n, 10)
+    );
+}
+
+/* The rhythm's last beat is an open ring, so its loop lifts the ring's own
+   line rather than relying on a brightness change over nothing. */
+@keyframes ds-pull-cycle-open {
+  0%,
+  11%,
+  100% {
+    transform: scale(1);
+    border-color: color-mix(in oklab, var(--ds-mint) 70%, transparent);
+  }
+  4.5% {
+    transform: scale(1.28);
+    border-color: var(--ds-mint);
+  }
+}
+
+.reveal.is-visible .ds-pull-mark .ds-pull-beat.is-open {
+  animation-name: ds-pull-mark-in, ds-pull-cycle-open;
+}
+
 /* The bridge is the one element whose loop is not a lift. It is a dotted
    line standing for a gap being crossed, so the highlight fills it solid
    and drains again — the crossing itself, not a dot getting brighter. */
@@ -3611,9 +3613,11 @@ a:hover .ds-compact-mark .ds-dot {
 }
 
 /* ── Standing loop ───────────────────────────────────────────────────────
-   Once a mark has drawn itself it keeps restating its claim: one highlight
-   travels it in `--dot-i` order, then the mark rests for the remainder of
-   the cycle.
+   Once a mark has drawn itself it restates its claim twice: one highlight
+   travels it in `--dot-i` order, the mark rests for the remainder of the
+   cycle, and after the second pass it stays still. Every mark runs this,
+   the seam after its nodes have filled and the reframe mark on the same
+   cycle.
 
    There is no per-mark choreography here and there does not need to be.
    `--dot-i` was already authored as the meaning order — cluster, bridge,
@@ -3685,14 +3689,20 @@ a:hover .ds-compact-mark .ds-dot {
 }
 
 .reveal.is-visible .ds-pull-mark .ds-pull-seam-node {
-  animation-name: ds-pull-mark-in, ds-pull-seam-fill;
-  animation-duration: 460ms, 520ms;
-  animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1), ease-out;
-  animation-iteration-count: 1, 1;
-  animation-fill-mode: backwards, backwards;
+  animation-name: ds-pull-mark-in, ds-pull-seam-fill, ds-pull-cycle-dot;
+  animation-duration: 460ms, 520ms, var(--ds-mark-cycle);
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1), ease-out, ease-in-out;
+  animation-iteration-count: 1, 1, 2;
+  animation-fill-mode: backwards, backwards, none;
   animation-delay:
     calc(var(--ds-mark-lead) + var(--dot-i, 0) * 34ms),
-    calc(var(--ds-mark-lead) + var(--ds-mark-settle) + var(--dot-i, 0) * 110ms);
+    calc(var(--ds-mark-lead) + var(--ds-mark-settle) + var(--dot-i, 0) * 110ms),
+    /* The shared loop begins once the last node has filled (the fills end
+       about 1.4s after the settle), so the two never lift a node at once. */
+    calc(
+      var(--ds-mark-lead) + var(--ds-mark-settle) + 1.45s + var(--dot-i, 0) * var(--ds-mark-cycle) *
+        var(--ds-mark-travel) / var(--mark-n, 10)
+    );
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -5278,14 +5288,6 @@ html.cs-view-changing .site-dock {
   color: var(--ds-accent-deep);
 }
 
-/* The stage runs up under the floating header, as the case-study hero does:
-   the header's spacer gives its height back and the band's own top padding
-   takes it up. Written out here, not shared with `.ds-cs-hero`, because that
-   class is also what the case study's summary toggle hides. */
-body:has(main > .ds-stage-page) .site-spacer {
-  height: 0;
-}
-
 .ds-stage > .ds-pull-inner {
   padding-top: calc(clamp(1.25rem, 2.2vw, 2rem) + 4.5rem);
 }
@@ -5347,38 +5349,6 @@ body:has(main > .ds-stage-page) .site-spacer {
 /* ── Full-bleed deck ───────────────────────────────────────────────────────
    The deck takes the whole band: no card, no title block, the slide centred in
    the height that is left and the controls pinned under it. */
-.ds-stage-full {
-  min-height: 100vh;
-  display: flex;
-}
-
-.ds-stage-full > .ds-pull-inner {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  max-width: none;
-  width: 100%;
-  padding: 5.5rem clamp(1.5rem, 4.5vw, 5rem) 1.5rem;
-}
-
-.ds-stage-full .ds-slidedeck {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.ds-stage-full .ds-slidedeck-frame {
-  flex: 1;
-  min-height: 0;
-  padding: 0;
-  background: none;
-  border: 0;
-  box-shadow: none;
-}
-
-.ds-stage-full .ds-slidedeck-frame > div {
-  height: 100%;
-}
 
 .ds-slide-video {
   display: block;
@@ -5393,44 +5363,6 @@ body:has(main > .ds-stage-page) .site-spacer {
   box-shadow: 0 18px 50px rgb(0 0 0 / 0.28);
 }
 
-.ds-stage-full .ds-slide {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.ds-stage-full .ds-slide-lead {
-  font-size: clamp(2rem, 3.4vw, 3.1rem);
-}
-
-.ds-stage-full .ds-slide-detail {
-  font-size: 1.12rem;
-  max-width: 34rem;
-}
-
-.ds-stage-full .ds-slide-grid.has-shot {
-  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.5fr);
-}
-
-/* The screen is as tall as the height allows, not a fixed ratio, so it grows
-   with the window instead of leaving the slide short. */
-.ds-stage-full .ds-slide-shot {
-  aspect-ratio: auto;
-  height: clamp(18rem, calc(100vh - 21rem), 42rem);
-}
-
-.ds-stage-full .ds-artboard-dots {
-  margin-top: 0.5rem;
-}
-
-
-/* The opening slide's title is the project's name, so it runs larger than the
-   statements on the slides after it, and carries role, years and place. */
-.ds-stage-full .ds-slide-title {
-  font-size: clamp(2.4rem, 4.4vw, 4rem);
-  line-height: 1.04;
-}
-
 .ds-slide-meta {
   display: flex;
   flex-wrap: wrap;
@@ -5442,22 +5374,6 @@ body:has(main > .ds-stage-page) .site-spacer {
   margin: 0.35rem 0 0;
   font-size: 0.98rem;
   color: var(--ink);
-}
-
-/* A composite that is already composed (the hero poster) is shown whole, at
-   its own proportions, not cropped to the screen frame. */
-.ds-stage-full .ds-slide-shot.ds-slide-poster {
-  height: auto;
-  aspect-ratio: 1600 / 1046;
-  max-height: calc(100vh - 13rem);
-  width: auto;
-  max-width: 100%;
-  margin-inline: auto;
-  object-fit: contain;
-  object-position: center;
-  border: 0;
-  box-shadow: none;
-  background: none;
 }
 
 
@@ -5819,28 +5735,6 @@ body:has(main > .ds-stage-page) .site-spacer {
   }
 }
 
-/* Two fixed lines: every slide's title starts on the same top line, and the
-   controls sit on the same bottom line, left-aligned with the text column. So
-   neither moves as you page, and the cursor does not have to follow them. The
-   picture beside the text is centred in the same height. */
-.ds-stage-full .ds-slidedeck-bar {
-  margin-top: 1.75rem;
-}
-
-.ds-stage-full .ds-slidedeck-bar .ds-artboard-dots {
-  justify-content: flex-start;
-  margin-top: 0;
-}
-
-.ds-stage-full .ds-slide-grid {
-  flex: 1;
-}
-
-.ds-stage-full .ds-slide-grid > :first-child {
-  align-self: start;
-  padding-top: clamp(1rem, 5vh, 3rem);
-}
-
 
 /* ── Results tiles ─────────────────────────────────────────────────────────
    Two by two on the right of the slide. They rise in one after another; the
@@ -5883,20 +5777,6 @@ body:has(main > .ds-stage-page) .site-spacer {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-}
-
-/* A light button on the dark band, in the band's own ink. */
-.ds-stage-button {
-  background: var(--ds-dark-ink);
-  color: var(--ds-dark);
-  border-color: transparent;
-  box-shadow: none;
-}
-
-.ds-stage-button:hover {
-  background: #fff;
-  color: var(--ds-dark);
-  transform: translateY(-2px);
 }
 
 /* Points under a slide's title. Each is led by a small lit dot, the same mark
@@ -5948,13 +5828,6 @@ body:has(main > .ds-stage-page) .site-spacer {
   /* Room under the clip for the scroll cue, so it sits inside the first screen
      with space around it rather than on the fold. */
   padding-bottom: 7.5rem;
-}
-
-.ds-story-intro-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.25fr);
-  gap: clamp(2rem, 5vw, 4.5rem);
-  align-items: center;
 }
 
 .ds-story-intro .ds-slide-detail {
@@ -6058,12 +5931,6 @@ body:has(main > .ds-stage-page) .site-spacer {
    above are the last thing on the page. */
 html[data-cs-view="summary"] main > .ds-scope > .ds-cs-next {
   display: none;
-}
-
-.ds-story-end {
-  display: flex;
-  justify-content: center;
-  margin-top: clamp(3rem, 7vh, 5rem);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -261,9 +261,9 @@ export function BbDailySummary() {
         title: "The service at the time I worked on it.",
         points: ["These figures describe the product when I worked on it, not results caused by the design."],
         items: [
-          { value: "10+", label: "cities", glyph: "ring" },
-          { value: "1.5M+", label: "service users", glyph: "field" },
-          { value: "120K", label: "average daily deliveries across the service", glyph: "layers" },
+          { value: "10+", label: "cities", glyph: "reach" },
+          { value: "1.5M+", label: "service users", glyph: "people" },
+          { value: "120K", label: "average daily deliveries across the service", glyph: "workflow" },
         ],
       }}
     />

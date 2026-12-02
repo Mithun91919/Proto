@@ -33,7 +33,7 @@ export const PROJECT_SHAPE: Record<string, SystemShape> = {
  * for a project gaining a metric nobody had added an entry for.
  */
 export function metricGlyph(metric: Pick<ProjectMetric, "label" | "value" | "glyph"> | undefined): MetricMarkName {
-  if (!metric) return "field";
+  if (!metric) return "modules";
   return metric.glyph ?? glyphForMetric(metric.label, metric.value);
 }
 

@@ -247,7 +247,7 @@ export default function DependencyHealthPage() {
                 body: "Teams upgraded libraries one at a time, by hand.",
               }}
               after={{
-                glyph: "funnel",
+                glyph: "modules",
                 heading: "One package, already checked",
                 body: "The Unified BOM is a single package covering the libraries and Java and Spring Boot, with security and governance checked, so a team onboards to it and tests it.",
               }}
@@ -473,9 +473,9 @@ export default function DependencyHealthPage() {
           <CaseStudyFigure>
             <ProofStrip
               items={[
-                { from: "3 days", value: "~2 hrs", label: "for a team to migrate its libraries", glyph: "ring" },
-                { value: "40%", label: "fewer library issues during releases, against the six months before", glyph: "bars" },
-                { value: "80%", label: "increase in product health score, against the six months before", glyph: "ramp" },
+                { from: "3 days", value: "~2 hrs", label: "for a team to migrate its libraries", glyph: "time" },
+                { value: "40%", label: "fewer library issues during releases, against the six months before", glyph: "decrease" },
+                { value: "80%", label: "increase in product health score, against the six months before", glyph: "increase" },
               ]}
             />
           </CaseStudyFigure>
