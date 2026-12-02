@@ -47,6 +47,13 @@ const AIPDLC_SLIDES: ArtboardSlide[] = [
     route: "Wibey",
     src: "/work/ai-studio/aipdlc-1-poster.jpg",
     mp4: "/work/ai-studio/aipdlc-1.mp4",
+    // Where the recording is making its point: the sources it read, then the
+    // sources panel, then the questions and the problem it drew from them.
+    focus: [
+      { from: 1.9, to: 4.3, x: 0.48, y: 0.38, zoom: 1.7 },
+      { from: 5.0, to: 5.9, x: 0.78, y: 0.34, zoom: 1.6 },
+      { from: 6.7, to: 8.5, x: 0.5, y: 0.55, zoom: 1.8 },
+    ],
     width: 2800,
     height: 1596,
     alt: "A chat asking what shoppers are saying about Apple Pay and turning it into a PRD. The reply lists three sources linked to the project, two from Jira and one from Confluence, with the number of signals found in each.",

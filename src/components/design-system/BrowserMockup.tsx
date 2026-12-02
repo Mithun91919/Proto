@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { AnnotationToggle } from "./AnnotationToggle";
-import { ClipVideo } from "./ClipFigure";
+import { ClipVideo, type ClipFocus } from "./ClipFigure";
 import { DotSkeleton } from "./DotSkeleton";
 import { ImageHotspots, type Hotspot } from "./ImageHotspots";
 import { ScrollFrame } from "./ScrollFrame";
@@ -25,6 +25,8 @@ type BrowserMockupProps = {
    * desktop recording gets the same chrome as a desktop screenshot.
    */
   mp4?: string;
+  /** Moments in the recording to zoom in on. See `ClipFocus`. */
+  focus?: ClipFocus[];
   /** Rendered below the frame in page type, never overlaid on the screenshot. */
   caption?: string;
   /**
@@ -100,6 +102,7 @@ export function BrowserMockup({
   height,
   alt,
   mp4,
+  focus,
   caption,
   scrollable = false,
   crop = false,
@@ -138,6 +141,7 @@ export function BrowserMockup({
             {mp4 ? (
               <ClipVideo
                 mp4={mp4}
+                focus={focus}
                 poster={src}
                 alt={alt}
                 width={width}

@@ -6,6 +6,7 @@ import { BrowserMockup } from "./BrowserMockup";
 import { CompactNumeral } from "./CompactNumeral";
 import type { Hotspot } from "./ImageHotspots";
 import { PagingArrows } from "./PagingArrows";
+import type { ClipFocus } from "./ClipFigure";
 
 export type ArtboardSlide = {
   src: string;
@@ -17,6 +18,8 @@ export type ArtboardSlide = {
    * starts from its beginning when it is paged back to.
    */
   mp4?: string;
+  /** Moments in the recording to zoom in on. See `ClipFocus`. */
+  focus?: ClipFocus[];
   width: number;
   height: number;
   alt: string;
@@ -224,6 +227,7 @@ export function ArtboardCarousel({
           route={current.route ?? label}
           src={current.src}
           mp4={current.mp4}
+          focus={current.focus}
           width={current.width}
           height={current.height}
           alt={current.alt}
