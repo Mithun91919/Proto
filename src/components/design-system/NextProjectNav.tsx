@@ -74,12 +74,12 @@ function PagerCard({ direction, href, number, label, title }: Link & { direction
   const back = direction === "previous";
   return (
     <Link href={href} className={`block h-full w-full max-w-[28rem] no-underline ${back ? "justify-self-start" : "justify-self-end"}`}>
-      <GlassPanel variant="lift" hoverLift className="flex h-full flex-col rounded-2xl p-8">
+      <GlassPanel variant="lift" hoverLift className="flex h-full flex-col rounded-2xl p-6 md:p-8">
         <div className="ds-stagger flex-1">
           <p className="ds-eyebrow" style={{ color: "var(--ds-accent)" }}>
             {back ? "Previous" : "Next"} · {number} / {label}
           </p>
-          <h3 className="display-title mt-3 max-w-[24ch]" style={{ fontSize: "1.55rem", lineHeight: 1.2 }}>
+          <h3 className="display-title mt-3 max-w-[24ch]" style={{ fontSize: "clamp(1.3rem, 2.2vw + 0.6rem, 1.55rem)", lineHeight: 1.2 }}>
             {title}
           </h3>
         </div>
