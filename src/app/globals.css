@@ -2716,9 +2716,10 @@ a.say-hi-card:hover .say-hi-card-go {
 }
 
 
-/* Work page entries: the metric figures sit a step smaller and a little lighter than
-   on the Home cards, so they read as supporting the title, not competing with it. */
-.work-entry .metric-row dt {
+/* Work entries and Home cards: the metric figures sit a step smaller and a little
+   lighter, so they read as supporting the title, not competing with it. */
+.work-entry .metric-row dt,
+.featured-card .metric-row dt {
   font-size: 1.1rem !important;
   font-weight: 500;
 }

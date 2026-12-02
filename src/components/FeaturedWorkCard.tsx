@@ -102,9 +102,7 @@ export function FeaturedWorkCard({ project }: { project: Project }) {
             {project.title}
           </h3>
           <p className="body-sm mt-2.5 max-w-[46ch] flex-1 text-[var(--ink-soft)]">{project.summary}</p>
-          <div className="mt-6 border-t pt-5" style={{ borderColor: "var(--line)" }}>
-            <MetricRow project={project} />
-          </div>
+          <MetricRow project={project} max={2} className="mt-6" />
           {/* Tags moved up onto the artwork, so this row carries the
               affordance alone. */}
           <div className="mt-5 flex items-center justify-end">
