@@ -5927,6 +5927,58 @@ html.cs-view-changing .site-dock {
   padding: 0 clamp(1.25rem, 2.5vw, 2rem) clamp(4rem, 10vh, 7rem);
 }
 
+/* The closing pair of cards sits on the dark ground, with the page's dot field
+   carried through as in the pull band, so a statement above and the footer below
+   read as one dark strip with the cards in it. */
+.ds-pager-band {
+  position: relative;
+  overflow: hidden;
+  background: var(--ds-dark);
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+}
+
+/* Straight after a closing statement the band above already carries its own
+   bottom padding, so this one starts close to it rather than doubling the gap. */
+.ds-scope > div:has(> .reveal > .ds-pull) + .ds-cs-summary-cta + .ds-pager-band {
+  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.ds-pager-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--ds-mint) 12%, transparent) 1.15px,
+    transparent 1.15px
+  );
+  background-size: 22px 22px;
+  pointer-events: none;
+}
+
+.ds-pager-band > * {
+  position: relative;
+}
+
+.ds-pager-band .ds-glass-lift {
+  background: color-mix(in oklab, var(--ds-mint) 7%, var(--ds-dark));
+  border-color: color-mix(in oklab, var(--ds-mint) 20%, transparent);
+  box-shadow: none;
+}
+
+.ds-pager-band .ds-eyebrow {
+  color: var(--ds-mint) !important;
+}
+
+.ds-pager-band h2,
+.ds-pager-band h3 {
+  color: var(--ds-dark-ink);
+}
+
+.ds-pager-band span.rounded-full {
+  color: var(--ds-mint) !important;
+  border-color: color-mix(in oklab, var(--ds-mint) 40%, transparent) !important;
+}
+
 /* The next project's card belongs to the full case study. In the summary the two cards
    above are the last thing on the page. */
 html[data-cs-view="summary"] main > .ds-scope > .ds-cs-next {

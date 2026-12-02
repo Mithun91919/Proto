@@ -106,7 +106,7 @@ export default function HikeJobsServicePage() {
       }}
       next={{
         href: "/work/hike-movie-tickets",
-        number: "09",
+        number: "10",
         label: "Hike",
         title: "Movie Ticket Booking: turning intent into one continuous transaction.",
       }}

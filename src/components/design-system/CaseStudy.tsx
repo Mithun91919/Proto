@@ -10,6 +10,7 @@ import {
 import { CaseStudyHero } from "./CaseStudyHero";
 import { CaseStudyEvidence, type EvidenceBeat } from "./CaseStudyEvidence";
 import { NextProjectNav } from "./NextProjectNav";
+import { getPreviousLink } from "@/content/case-study-pager";
 import { SummaryHero } from "./SummaryHero";
 import { SummaryBlocks } from "./SummaryBlocks";
 import { SummaryCta } from "./SummaryCta";
@@ -159,12 +160,25 @@ export function CaseStudyShell({
           closing statement belongs to the full case study and is hidden. */}
       <SummaryCta />
 
-      <div className="ds-cs-column ds-cs-keep ds-cs-next mx-auto w-full max-w-[85rem] px-5 md:px-8">
-        <section className="mt-20 pt-4 md:mt-24 md:pb-24">
-          <Reveal>
-            <NextProjectNav {...next} />
-          </Reveal>
-        </section>
+      {/* On the dark ground, so the pair joins the closing statement above it
+          and the footer below as one dark strip, not a pale gap between them. */}
+      <div className="ds-pager-band ds-cs-keep ds-cs-next">
+        <div className="ds-cs-column mx-auto w-full max-w-[85rem] px-5 md:px-8">
+          <section aria-labelledby="keep-reading">
+            <Reveal>
+              <span className="ds-pull-dots" aria-hidden />
+              <p className="ds-eyebrow ds-pull-eyebrow">More work</p>
+              <h2
+                id="keep-reading"
+                className="display-title mb-10 md:mb-12"
+                style={{ fontSize: "clamp(1.8rem, 3vw, 2.4rem)", lineHeight: 1.15 }}
+              >
+                Keep reading
+              </h2>
+              <NextProjectNav {...next} previous={slug ? getPreviousLink(slug) : undefined} />
+            </Reveal>
+          </section>
+        </div>
       </div>
     </article>
   );

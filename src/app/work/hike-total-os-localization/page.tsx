@@ -102,7 +102,7 @@ export default function TotalOsLocalizationPage() {
       }}
       next={{
         href: "/work/hike-jobs-service",
-        number: "08",
+        number: "09",
         label: "Hike",
         title: "Job Discovery & Resume Builder: from finding a job to being ready to apply.",
       }}

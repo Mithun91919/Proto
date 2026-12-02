@@ -101,7 +101,7 @@ export default function CreoMark1Page() {
       }}
       next={{
         href: "/work/hike-total-os-localization",
-        number: "10",
+        number: "11",
         label: "Hike",
         title: "Multilingual Mobile Experience: one localisation system across 8 Indian languages.",
       }}
