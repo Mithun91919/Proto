@@ -10,6 +10,7 @@ import { DotCadence } from "@/components/design-system/DotCadence";
 import { DotFlow } from "@/components/design-system/DotFlow";
 import { HeroThumbnailRail } from "@/components/design-system/HeroThumbnailRail";
 import { PullStatement } from "@/components/design-system/PullStatement";
+import { EditorialNumberedRows } from "@/components/design-system/EditorialNumberedRow";
 import { SceneBanner } from "@/components/design-system/SceneBanner";
 import { ArchetypeSection } from "@/components/design-system/ArchetypeSection";
 import type { Archetype } from "@/components/design-system/ArchetypeFigure";
@@ -86,6 +87,7 @@ const CHAPTERS = [
   { id: "operations-app", label: "The operations app" },
   { id: "delivery-work", label: "In the dark stores" },
   { id: "changed", label: "What changed" },
+  { id: "learned", label: "What I learned" },
 ];
 
 export default function BbDailyPage() {
@@ -228,7 +230,7 @@ export default function BbDailyPage() {
             eyebrow="What customers said"
             heading="Reviews of the existing app named where ordering broke down"
             body={[
-              "Reviews of the existing app described where ordering broke down. Modifying an order was hard, and there was no way to review the goods ordered before editing. A low wallet balance changed an order with no notification. And after a failed order there was no way back to the items already selected.",
+              "Modifying an order was hard. A low wallet balance changed an order with no notification. After a failed order there was no way back to the items already selected.",
             ]}
           />
           <CaseStudyFigure>
@@ -263,7 +265,7 @@ export default function BbDailyPage() {
                 rows={[
                   {
                     title: "The home experience",
-                    body: "A first-time customer needed help creating a recurring order. A returning customer was more likely to be managing an existing routine, or adding something to a delivery already on its way. The home experience reflected those different states rather than giving everyone the same starting point — offers and categories for someone still browsing, and the running subscription close to hand for someone who had already committed to one.",
+                    body: "A first-time customer needed help creating a recurring order. A returning customer was more likely to be managing an existing routine, or adding something to a delivery already on its way. The home experience reflected those different states rather than giving everyone the same starting point.",
                     media: (
                       <ClipFigure
                         variant="beside"
@@ -278,7 +280,7 @@ export default function BbDailyPage() {
                   },
                   {
                     title: "Starting a recurring order",
-                    body: "The product page offers two different commitments side by side: subscribe, or buy once. Choosing to subscribe opens a schedule rather than a checkout — daily, alternate days, weekly, or days picked by hand — and sets the first delivery date before anything is confirmed. A customer sees exactly what they are agreeing to while they are still deciding whether to agree to it.",
+                    body: "The product page offers two different commitments side by side: subscribe, or buy once. Choosing to subscribe opens a schedule rather than a checkout — daily, alternate days, weekly, or days picked by hand — and sets the first delivery date before anything is confirmed.",
                     media: (
                       <ClipFigure
                         variant="beside"
@@ -293,7 +295,7 @@ export default function BbDailyPage() {
                   },
                   {
                     title: "Upcoming deliveries by date",
-                    body: "Deliveries are grouped by the day they arrive, each showing what is coming and what it costs. That grouping matters for a subscription: a customer rarely wants to change the arrangement, they want to change Tuesday. Adding an item to one delivery leaves the recurring order untouched, so a one-off stays a one-off instead of becoming a renegotiation of the routine.",
+                    body: "Deliveries are grouped by the day they arrive. That grouping matters for a subscription: a customer rarely wants to change the arrangement, they want to change Tuesday. Adding an item to one delivery leaves the recurring order untouched.",
                     media: (
                       <ClipFigure
                         variant="beside"
@@ -320,7 +322,7 @@ export default function BbDailyPage() {
             eyebrow="Where it could reach"
             heading="The delivery model decided who was allowed to subscribe"
             body={[
-              "bb daily ran on batch delivery. A society or gated community with twenty to thirty subscriptions could be served on a single round. An individual household could only be reached if a van was already going somewhere nearby.",
+              "bb daily ran on batch delivery. A society or gated community with twenty to thirty subscriptions could be served on a single round.",
               "The constraint is operational, but it lands on the first screen a customer sees. If someone builds a subscription and only then learns bb daily cannot reach their address, it has spent the one moment they were willing to commit.",
               "So I put eligibility at the start instead of at checkout. An address outside the rounds gets a request form, which records demand somewhere the vans do not reach yet.",
             ]}
@@ -337,7 +339,7 @@ export default function BbDailyPage() {
                 mp4="/work/bbdaily/serviceability.mp4"
                 poster="/work/bbdaily/serviceability-poster.jpg"
                 alt="Choosing a serviceable address in the bb daily app: a list of nearby societies, an apartment or individual house choice, then a request form for an unsupported address"
-                caption="Nearby societies come first, then apartment or individual house — the batch model showing through the address step. An address outside the rounds gets a request form, not a refusal."
+                caption="Nearby societies come first, then apartment or individual house. An address outside the rounds gets a request form, not a refusal."
               />
             </div>
           </Reveal>
@@ -362,17 +364,10 @@ export default function BbDailyPage() {
           {/* The breaker above already carries "the customer experience was
               only one half of the product", so it isn't repeated here. */}
           <Reveal>
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-16">
-              <p className="body-text">
-                Behind every recurring order, six operational roles coordinated goods arriving from vendors,
-                inventory being sorted and packed, shipments moving to delivery locations, and delivery staff completing doorstep deliveries within a narrow morning window.
-              </p>
-              <p className="body-text">
-                Field visits showed how much of that process depended on paperwork and manual handoffs. When
-                inventory moved between people and locations, it was difficult to maintain an accurate picture
-                of what had arrived, what had been packed, and what still needed to move.
-              </p>
-            </div>
+            <p className="body-text max-w-[62ch]">
+              Behind every recurring order, six operational roles coordinated goods arriving from vendors,
+              inventory being sorted and packed, shipments moving to delivery locations, and delivery staff completing doorstep deliveries within a narrow morning window.
+            </p>
           </Reveal>
           <CaseStudyFigure rule label="One subscription, five stages of work">
             <DotFlow stages={FLOW} />
@@ -386,7 +381,6 @@ export default function BbDailyPage() {
             body={[
               "The operational product brought those workflows into one Android application \u2014 but not into one interface.",
               "The alternative was a common experience with everything in it, navigated differently by each role. I argued against it. After login the app resolved to the person’s own work, so someone receiving stock and someone completing doorstep deliveries used the same operational record and almost none of the same screens.",
-              "Each flow was built around the activity that person actually performs, in the terms they already use for it, rather than a shared vocabulary none of them would have chosen.",
             ]}
           />
           {/* One slot, paged by dots — a shift in the order it actually runs. */}
@@ -470,43 +464,6 @@ export default function BbDailyPage() {
                     ],
                   },
                   {
-                    src: "/work/bbdaily/BB_Daily_Milk_Basket%20Copy%2013.jpg",
-                    width: 4581,
-                    height: 2340,
-                    alt: "Operations app payments: today's earnings, monthly earnings, and a per-day breakdown table",
-                    caption: "Payments — earnings a delivery executive can check against their own record",
-                    hotspots: [
-                      {
-                        x: 18.3,
-                        y: 36.5,
-                        title: "Today and this month, same shape",
-                        detail:
-                          "Both timeframes use one layout, so checking a day and checking a month read the same way.",
-                      },
-                      {
-                        x: 22.5,
-                        y: 55.8,
-                        title: "Quality sits beside the count",
-                        detail:
-                          "On-time delivery and exception counts appear next to the order totals, so earnings are never shown without the record behind them.",
-                      },
-                      {
-                        x: 54,
-                        y: 46.7,
-                        title: "The month is a total, not a new model",
-                        detail:
-                          "Monthly earnings reuse the daily structure, so nothing has to be re-learned to read a longer period.",
-                      },
-                      {
-                        x: 81,
-                        y: 48.9,
-                        title: "A day-by-day record to check against",
-                        detail:
-                          "The breakdown is per date and totalled at the foot, so a delivery executive can check the figure against their own count of the work.",
-                      },
-                    ],
-                  },
-                  {
                     src: "/work/bbdaily/BB_Daily_Milk_Basket%20Copy%2010.jpg",
                     width: 4581,
                     height: 2340,
@@ -555,7 +512,6 @@ export default function BbDailyPage() {
             heading="I designed the role flows after standing in them"
             body={[
               "None of that split was obvious from a process diagram. I spent time in the dark stores (the warehouses that fill online orders) and went out on deliveries with the agents before designing any of it.",
-              "A diagram gave me the order of the steps. Standing there showed me what someone was carrying while they took them, and how little attention they had to spare. Delivery staff worked a narrow morning window and moved through buildings without stopping; a route drawn on a screen accounts for neither.",
               "I tested by putting the prototype in the hands of the people who would use it and watching what they did with it, then building around what came back rather than around the flow I had drawn.",
             ]}
             footnote="My own photographs from the field visits. Faces are out of frame — the people in them were at work, not presenting."
@@ -626,6 +582,35 @@ export default function BbDailyPage() {
               { label: "bbdaily on Google Play", href: "https://play.google.com/store/apps/details?id=com.raincan.android.hybrid" },
             ]}
           />
+        </CaseStudySection>
+
+        <CaseStudySection id="learned">
+          <Reveal>
+            <div className="[&>h2]:max-w-[26ch]">
+              <p className="eyebrow">Reflection</p>
+              <h2 className="display-title display-section mt-3 text-[var(--ink)]">What I learned</h2>
+            </div>
+          </Reveal>
+          <div className="mt-6">
+            <Reveal delay={80}>
+              <EditorialNumberedRows
+                rows={[
+                  {
+                    glyph: "reach",
+                    title: "Live the delivery life",
+                    detail:
+                      "I went to the dark stores and out on delivery rounds before designing anything. The paper slips and manual handoffs I saw there weren’t in any brief.",
+                  },
+                  {
+                    glyph: "workflow",
+                    title: "Understanding the back end defines the front",
+                    detail:
+                      "A customer’s tap creates work for several people in the physical world. Knowing how the operation ran shaped what the customer app could promise.",
+                  },
+                ]}
+              />
+            </Reveal>
+          </div>
         </CaseStudySection>
       </CaseStudyColumn>
 

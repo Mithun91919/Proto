@@ -706,12 +706,6 @@ export default function ApiLifecyclePage() {
                       "Launch wasn’t the end. When almost nobody turned up, I ran over a hundred sessions to get teams onto it, and each one showed me something to change. I stayed with it from my first year to my fourth.",
                   },
                   {
-                    glyph: "workflow",
-                    title: "Low adoption is a research question",
-                    detail:
-                      "When usage stayed low for three months, I didn’t add features. I asked teams why, and the answers shaped what we fixed and how we taught it.",
-                  },
-                  {
                     glyph: "integrations",
                     title: "Start anywhere, finish in one place",
                     detail:

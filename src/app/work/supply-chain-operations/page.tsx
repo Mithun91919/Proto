@@ -10,6 +10,7 @@ import { ArchetypeSection } from "@/components/design-system/ArchetypeSection";
 import type { Archetype } from "@/components/design-system/ArchetypeFigure";
 import { Reveal } from "@/components/Reveal";
 import { PullStatement } from "@/components/design-system/PullStatement";
+import { EditorialNumberedRows } from "@/components/design-system/EditorialNumberedRow";
 import { ConfidentialNote } from "@/components/design-system/ConfidentialNote";
 import {
   CaseStudyChapter,
@@ -64,6 +65,7 @@ const CHAPTERS = [
   { id: "navigation", label: "Navigation" },
   { id: "front-door", label: "The front door" },
   { id: "outcomes", label: "What changed" },
+  { id: "learned", label: "What I learned" },
 ];
 
 export default function SupplyChainOperationsPage() {
@@ -385,6 +387,35 @@ export default function SupplyChainOperationsPage() {
               Drag the divider to compare.
             </p>
           </CaseStudyFigure>
+        </CaseStudySection>
+
+        <CaseStudySection id="learned">
+          <Reveal>
+            <div className="[&>h2]:max-w-[26ch]">
+              <p className="eyebrow">Reflection</p>
+              <h2 className="display-title display-section mt-3 text-[var(--ink)]">What I learned</h2>
+            </div>
+          </Reveal>
+          <div className="mt-6">
+            <Reveal delay={80}>
+              <EditorialNumberedRows
+                rows={[
+                  {
+                    glyph: "people",
+                    title: "The front door sets the tone for everything behind it",
+                    detail:
+                      "Sign-in and navigation are the only parts every user touches. If they are confusing, the whole platform feels confusing, however good the tools behind them are.",
+                  },
+                  {
+                    glyph: "workflow",
+                    title: "Navigation should follow what people came to do",
+                    detail:
+                      "A large platform is easier to move through when it is arranged around tasks, not around how the teams that built it are organised.",
+                  },
+                ]}
+              />
+            </Reveal>
+          </div>
         </CaseStudySection>
       </CaseStudyColumn>
 
