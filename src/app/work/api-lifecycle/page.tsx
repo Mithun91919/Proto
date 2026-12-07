@@ -711,6 +711,12 @@ export default function ApiLifecyclePage() {
                     detail:
                       "When usage stayed low for three months, I didn’t add features. I asked teams why, and the answers shaped what we fixed and how we taught it.",
                   },
+                  {
+                    glyph: "integrations",
+                    title: "Start anywhere, finish in one place",
+                    detail:
+                      "Engineers used to keep three tools open to get one API done. With one integrated platform, they can start at any stage, whether that’s finding, designing or testing, and finish everything the API needs without leaving it.",
+                  },
                 ]}
               />
             </Reveal>
