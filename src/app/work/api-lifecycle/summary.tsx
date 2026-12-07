@@ -35,6 +35,11 @@ const HERO_SCREENS: HeroStackScreen[] = [
  * a stage here, because the case study says it is built into each one: it
  * appears as a point inside the steps it belongs to.
  * See the design system, section N, for the conditions.
+ *
+ * Five slides, then the results: Find and Start share a slide, and Design,
+ * Test and Publish share one around the editor. Each
+ * slide takes 70% of a screen of scroll, and the page settles on a slide
+ * when a scroll ends near one.
  */
 
 const STAGES: DotNode[] = ["Find", "Start", "Design", "Test", "Publish"].map((label) => ({ label }));
@@ -94,15 +99,15 @@ const STEPS: StoryStep[] = [
     ),
   },
   {
-    label: "Find",
+    label: "Find and start",
     text: (
       <StoryWords
-        eyebrow="Find"
+        eyebrow="Find and start"
         title="Search shows what a service is before anyone opens it."
         points={[
-          "Typing narrows the results in place, with no category pages.",
           "Each result shows the stages a service runs in and how widely it is used.",
-          "Its documentation sits on the service itself, not in a separate wiki.",
+          "Register a new API, or import one that already exists.",
+          "A contract can come in from a URL, source control, the clipboard, a file or Azure.",
         ]}
       />
     ),
@@ -115,36 +120,15 @@ const STEPS: StoryStep[] = [
     ),
   },
   {
-    label: "Start",
+    label: "Design, test, publish",
     text: (
       <StoryWords
-        eyebrow="Start"
-        title="Each contract starts by registering a new API or importing one."
-        points={[
-          "A provider’s own list of services is where a contract starts.",
-          "Register a new API, or import one that already exists.",
-          "A contract can come in from a URL, source control, the clipboard, a file or Azure.",
-        ]}
-      />
-    ),
-    visual: stageVisual(
-      1,
-      "/work/api-lifecycle/my-apis.png",
-      "My APIs: a searchable, filterable registry of a provider's services with status, tags and consumer counts, and Register New API and Import API actions at the top",
-      2890,
-      2712,
-    ),
-  },
-  {
-    label: "Design",
-    text: (
-      <StoryWords
-        eyebrow="Design"
+        eyebrow="Design, test, publish"
         title="Two connected editors serve beginners and experts on one contract."
         points={[
           "Basic is the contract as a guided form. Advanced is the specification itself.",
-          "Switching between them carries unsaved work and unsupported changes across without losing either.",
-          "A contract with flagged errors cannot be pushed to Git.",
+          "Testing happens in the same product, beside the contract.",
+          "One overview shows who is subscribing, who has been editing, and an audit trail of what changed.",
         ]}
       />
     ),
@@ -154,47 +138,6 @@ const STEPS: StoryStep[] = [
       "The guided editor with the Basic Editor toggle on: URL paths, data types, responses and security on the left, and collapsible sections for operation details, parameters and servers on the right",
       2890,
       2712,
-    ),
-  },
-  {
-    label: "Test",
-    text: (
-      <StoryWords
-        eyebrow="Test"
-        title="Testing happens in the same product, beside the contract."
-        points={[
-          "Saved collections sit beside the request, so a saved call is one click from its contract.",
-          "A collection can run once or on a schedule, and the team is told when it fails.",
-          "The result appears where the request was made.",
-        ]}
-      />
-    ),
-    visual: stageVisual(
-      3,
-      "/work/api-lifecycle/api-testing-2.png",
-      "A completed run showing the response and its result state",
-      2892,
-      2052,
-    ),
-  },
-  {
-    label: "Publish",
-    text: (
-      <StoryWords
-        eyebrow="Publish"
-        title="A published service has one overview and a record of every change."
-        points={[
-          "One overview shows who is subscribing, who has been editing, and an audit trail of what changed.",
-          "A push to production needs a manager’s approval.",
-        ]}
-      />
-    ),
-    visual: stageVisual(
-      4,
-      "/work/api-lifecycle/api-overview.png",
-      "A service's Overview: description, tags, environments and key details, then subscription requests, top contributors and an audit history of every change",
-      2890,
-      3306,
     ),
   },
   {
@@ -232,8 +175,10 @@ export function ApiLifecycleSummary() {
       heroScreens={HERO_SCREENS}
       heroRatio={1.39}
       introAlt="Screens from the platform"
-      storyLabel="API Lifecycle Platform, told step by step"
+      storyLabel="API Lifecycle Platform, told in five slides"
       steps={STEPS}
+      stepVh={70}
+      snap
       results={{
         title: "Engineers carried context between tools less often.",
         points: [

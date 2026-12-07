@@ -78,7 +78,7 @@ export default function TotalOsLocalizationPage() {
             </>
           ),
           detail:
-            "I established the path each string took and checked it on device, so the intent survived the trip rather than only the words.",
+            "I established the path each string took and checked it on device, so the intent survived the trip rather than only the words. It covered 8 languages, checked with 23+ participants.",
         },
       ]}
       chapters={CHAPTERS}
@@ -102,7 +102,7 @@ export default function TotalOsLocalizationPage() {
       }}
       next={{
         href: "/work/hike-jobs-service",
-        number: "09",
+        number: "10",
         label: "Hike",
         title: "Job Discovery & Resume Builder: from finding a job to being ready to apply.",
       }}

@@ -5,7 +5,8 @@ import { resume } from "@/content/resume";
 
 export const metadata: Metadata = {
   title: "Résumé",
-  description: "Mithun Raju’s résumé: Senior UX Designer, Bengaluru.",
+  description:
+    "Mithun Raju’s résumé: Senior UX Designer in Bengaluru with 11 years across consumer apps, commerce and enterprise platforms, at Walmart Global Tech, bigbasket, Hike and CREO.",
 };
 
 export default function ResumePage() {

@@ -66,9 +66,8 @@ export function FeaturedWorkCard({ project }: { project: Project }) {
       <GlassPanel variant="lift" hoverLift className="flex h-full flex-col overflow-hidden rounded-2xl">
         <div className="ds-card-media relative">
           <ProjectMedia project={project} aspect={16 / 10} flush hoverScope=".featured-card" />
-          <Chip size="lead" className="absolute left-4 top-4">
-            {project.number} · {project.label}
-          </Chip>
+          {/* No name chip: the title sits right under the artwork, and Home
+              shows the top four, not a numbered sequence. */}
           {/* Tags and timeframe share the foot of the artwork: tags left,
               years right, on the same chip surface as the number above. */}
           <div className="absolute inset-x-4 bottom-4 flex flex-wrap items-center justify-between gap-2">

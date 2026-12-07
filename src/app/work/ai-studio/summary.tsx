@@ -129,6 +129,8 @@ export function StudioSummary() {
       introAlt="The scored PRD from AIPDLC"
       storyLabel="Studio, told step by step"
       steps={STEPS}
+      stepVh={70}
+      snap
       results={{
         title: "We expect a PRD in 3 minutes and a first API contract in 1 day.",
         points: [
@@ -136,8 +138,8 @@ export function StudioSummary() {
           "Studio was a shared project with a staff designer. I designed the workspaces, the API workbench and tester, and AIPDLC.",
         ],
         items: [
-          { value: "3 min", label: "expected for a PRD, was 3 days", glyph: "time" },
-          { value: "1 day", label: "expected for a first API contract, was 1 week", glyph: "time" },
+          { value: "3 min", label: "target for a PRD, was 3 days", glyph: "time" },
+          { value: "1 day", label: "target for a first API contract, was 1 week", glyph: "time" },
         ],
       }}
     />

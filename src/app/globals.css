@@ -871,6 +871,12 @@ a {
   transition: scale 500ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* A subtle outline on the Home cards. The glass border is near-white, so on
+   the pale ground the card edge disappeared into the page. */
+.featured-card > .ds-glass-lift {
+  border-color: color-mix(in oklab, var(--ink) 10%, transparent);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .work-entry:hover .project-hero-video,
   .featured-card:hover .project-hero-video {
@@ -1673,6 +1679,7 @@ a {
   footer,
   .skip-link,
   .no-print,
+  .desktop-note,
   canvas,
   .route-progress {
     display: none !important;
@@ -1873,7 +1880,7 @@ button.nav-switch-link {
   display: none;
 }
 
-@media (max-width: 767px) {
+@media screen and (max-width: 767px) {
   .desktop-note {
     position: fixed;
     left: 0.75rem;
@@ -2211,7 +2218,7 @@ a.say-hi-card:hover .say-hi-card-go {
 /* ── Phones: one compact row. The name, Home / Work / About and Say Hi share
    the width. On a case study (which is its summary on a phone, with no switch)
    the row is the back pill and Say Hi, and the confidentiality pill is an icon. */
-@media (max-width: 767px) {
+@media screen and (max-width: 767px) {
   /* The name and Say Hi sit along the top. Home / Work / About is a bar at the
      foot of the screen, within reach of a thumb, wide and touch-sized. */
   .site-dock-row {
@@ -2313,7 +2320,7 @@ a.say-hi-card:hover .say-hi-card-go {
 
 /* Phones: the halftone portrait and lettering are desktop flourishes that take
    a screen of scrolling for no content, so they are left out. */
-@media (max-width: 767px) {
+@media screen and (max-width: 767px) {
   .hero-portrait,
   .page-hero-hi,
   .contact-wordmark-slot {
@@ -2322,7 +2329,7 @@ a.say-hi-card:hover .say-hi-card-go {
 }
 
 /* ── Phones: stacked metrics, the Résumé in one column, touch-sized links. ── */
-@media (max-width: 767px) {
+@media screen and (max-width: 767px) {
   /* The proof numbers stay in one row. Each is a column: the dot mark above
      the figure, the label under it, so three fit the card's width. */
   .metric-row {
@@ -2361,7 +2368,7 @@ a.say-hi-card:hover .say-hi-card-go {
 
 /* Phones: the portrait and the photo grid are kept small, so the page is
    words with a few pictures, not a column of full-width ones. */
-@media (max-width: 767px) {
+@media screen and (max-width: 767px) {
   .about-portrait {
     max-width: 13rem;
   }
@@ -2379,7 +2386,7 @@ a.say-hi-card:hover .say-hi-card-go {
 }
 
 /* Phones: proof figures stay in a row, with tighter cells so they fit. */
-@media (max-width: 767px) {
+@media screen and (max-width: 767px) {
   .proof-cell {
     padding: 1rem 0.75rem;
     min-width: 0;
@@ -2400,7 +2407,7 @@ a.say-hi-card:hover .say-hi-card-go {
 }
 
 /* Phones: the Résumé page gives its text the width. */
-@media (max-width: 767px) {
+@media screen and (max-width: 767px) {
   .resume-paper {
     padding: 1.5rem 1.15rem;
   }

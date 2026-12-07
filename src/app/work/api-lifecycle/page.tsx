@@ -8,6 +8,7 @@ import { BeforeAfterModel } from "@/components/design-system/BeforeAfterModel";
 import { ArtboardCarousel } from "@/components/design-system/ArtboardCarousel";
 import { BrowserMockup } from "@/components/design-system/BrowserMockup";
 import { PullStatement } from "@/components/design-system/PullStatement";
+import { EditorialNumberedRows } from "@/components/design-system/EditorialNumberedRow";
 import { ConfidentialNote } from "@/components/design-system/ConfidentialNote";
 import { ArchetypeSection } from "@/components/design-system/ArchetypeSection";
 import type { Archetype } from "@/components/design-system/ArchetypeFigure";
@@ -95,6 +96,7 @@ const CHAPTERS = [
   { id: "adoption", label: "Adoption" },
   { id: "outcomes", label: "What changed" },
   { id: "infrastructure", label: "Where it went" },
+  { id: "learned", label: "What I learned" },
 ];
 
 export default function ApiLifecyclePage() {
@@ -684,6 +686,35 @@ export default function ApiLifecyclePage() {
               sparkle
             />
           </Reveal>
+        </CaseStudySection>
+
+        <CaseStudySection id="learned">
+          <Reveal>
+            <div className="[&>h2]:max-w-[26ch]">
+              <p className="eyebrow">Reflection</p>
+              <h2 className="display-title display-section mt-3 text-[var(--ink)]">What I learned</h2>
+            </div>
+          </Reveal>
+          <div className="mt-6">
+            <Reveal delay={80}>
+              <EditorialNumberedRows
+                rows={[
+                  {
+                    glyph: "people",
+                    title: "Ownership doesn’t stop at delivery",
+                    detail:
+                      "Launch wasn’t the end. When almost nobody turned up, I ran over a hundred sessions to get teams onto it, and each one showed me something to change. I stayed with it from my first year to my fourth.",
+                  },
+                  {
+                    glyph: "workflow",
+                    title: "Low adoption is a research question",
+                    detail:
+                      "When usage stayed low for three months, I didn’t add features. I asked teams why, and the answers shaped what we fixed and how we taught it.",
+                  },
+                ]}
+              />
+            </Reveal>
+          </div>
         </CaseStudySection>
       </CaseStudyColumn>
 

@@ -105,7 +105,7 @@ export const transformations: Transformation[] = [
 
 export type EarlierWorkEntry = {
   /** Sequential index shown in the card badge, matching the numbering the
-      Project records use. bb daily keeps its real Project number (06)
+      Project records use. bb daily keeps its real Project number (08)
       rather than a fabricated one, since it is the same project. */
   number: string;
   org: string;
@@ -118,16 +118,16 @@ export type EarlierWorkEntry = {
 
 /**
  * bb daily is deliberately absent here even though it predates the
- * enterprise work chronologically — it's a full `Project` (number 06,
+ * enterprise work chronologically — it's a full `Project` (number 08,
  * real metrics, its own case study) already shown once in "Additional
  * work" above. Listing it again here as a bare card duplicated the same
  * project back to back with less information the second time. Numbering
- * below starts at 07 rather than 06 for that reason — 06 stays bb daily's,
+ * below starts at 09 rather than 08 for that reason — 08 stays bb daily's,
  * just shown in the richer spot.
  */
 export const earlierWork: EarlierWorkEntry[] = [
   {
-    number: "08",
+    number: "09",
     org: "Ratings & Reviews",
     body: "One feedback system across mobile and web.",
     tags: ["BIGBASKET", "Mobile", "Product Design"],
@@ -135,7 +135,7 @@ export const earlierWork: EarlierWorkEntry[] = [
     slug: "bigbasket-ratings-reviews",
   },
   {
-    number: "09",
+    number: "10",
     org: "Job Discovery & Resume Builder",
     body: "An end-to-end jobs app, built on Hike Messenger.",
     tags: ["HIKE", "Mobile", "Product Design"],
@@ -143,7 +143,7 @@ export const earlierWork: EarlierWorkEntry[] = [
     slug: "hike-jobs-service",
   },
   {
-    number: "10",
+    number: "11",
     org: "Movie Ticket Booking",
     body: "An end-to-end booking app, built on Hike Messenger.",
     tags: ["HIKE", "Mobile", "Product Design"],
@@ -151,7 +151,7 @@ export const earlierWork: EarlierWorkEntry[] = [
     slug: "hike-movie-tickets",
   },
   {
-    number: "11",
+    number: "12",
     org: "Multilingual Mobile Experience",
     body: "One localisation system across 8 Indian languages.",
     tags: ["HIKE", "Mobile", "Localisation"],
@@ -159,7 +159,7 @@ export const earlierWork: EarlierWorkEntry[] = [
     slug: "hike-total-os-localization",
   },
   {
-    number: "12",
+    number: "13",
     org: "Smartphone Brand & Digital Experience",
     body: "A visual language for a smartphone that changed every month.",
     tags: ["CREO", "Visual Design", "Web"],

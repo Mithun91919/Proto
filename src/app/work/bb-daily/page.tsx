@@ -119,14 +119,14 @@ export default function BbDailyPage() {
             "The customer promise was simple: choose what you need and have it arrive. Behind it, buying, stock, packing, shipments and an early-morning delivery window all had to stay coordinated.",
         },
         {
-          label: "What we built",
+          label: "What I designed",
           lead: (
             <>
               The customer&apos;s subscription, and <span className="ds-accent-text">the operations behind it</span>.
             </>
           ),
           detail:
-            "We covered both halves: the customer app on Android and iOS, and an Android app the operations teams used to coordinate each delivery.",
+            "I designed both halves: the customer app on Android and iOS, and an Android app the operations teams used to coordinate each delivery.",
         },
         {
           label: "What I did",
@@ -176,8 +176,8 @@ export default function BbDailyPage() {
             heading="A standing schedule, not a one-off basket"
             body={[
               "Most grocery experiences are designed around a single order. bb daily needed to support a relationship that continued across days and weeks.",
-              "bigbasket and bb daily were not the same product for the same person. One is a grocery run. The other is a standing arrangement for a household that has already decided what it needs each week. We looked at three placements: a separate app, an integrated experience, or a subscription feature inside bigbasket.",
-              "We built it as a separate app, with an integration on bigbasket. People who want only a subscription can install bb daily, and people who shop on bigbasket can subscribe to essentials from there. Each app can then keep innovating in its own area.",
+              "bigbasket and bb daily were not the same product for the same person. One is a grocery run. The other is a standing arrangement for a household that has already decided what it needs each week. I compared three placements: a separate app, an integrated experience, or a subscription feature inside bigbasket.",
+              "It shipped as a separate app, with an integration on bigbasket. People who want only a subscription can install bb daily, and people who shop on bigbasket can subscribe to essentials from there. Each app can then keep innovating in its own area.",
             ]}
           />
           <Reveal delay={80}>
@@ -250,7 +250,7 @@ export default function BbDailyPage() {
           <Reveal>
             <p className="eyebrow">The customer side</p>
             <h2 className="display-title display-section mt-3 max-w-[26ch] text-[var(--ink)]">
-              On the customer side, we designed around the routine
+              On the customer side, I designed around the routine
             </h2>
           </Reveal>
 
@@ -321,7 +321,7 @@ export default function BbDailyPage() {
             heading="The delivery model decided who was allowed to subscribe"
             body={[
               "bb daily ran on batch delivery. A society or gated community with twenty to thirty subscriptions could be served on a single round. An individual household could only be reached if a van was already going somewhere nearby.",
-              "The constraint is operational, but it lands on the first screen a customer sees. If someone builds a subscription and only then learns we cannot reach their address, we have spent the one moment they were willing to commit.",
+              "The constraint is operational, but it lands on the first screen a customer sees. If someone builds a subscription and only then learns bb daily cannot reach their address, it has spent the one moment they were willing to commit.",
               "So I put eligibility at the start instead of at checkout. An address outside the rounds gets a request form, which records demand somewhere the vans do not reach yet.",
             ]}
           />
@@ -556,7 +556,7 @@ export default function BbDailyPage() {
             body={[
               "None of that split was obvious from a process diagram. I spent time in the dark stores (the warehouses that fill online orders) and went out on deliveries with the agents before designing any of it.",
               "A diagram gave me the order of the steps. Standing there showed me what someone was carrying while they took them, and how little attention they had to spare. Delivery staff worked a narrow morning window and moved through buildings without stopping; a route drawn on a screen accounts for neither.",
-              "We tested by putting the prototype in the hands of the people who would use it and watching what they did with it, then building around what came back rather than around the flow we had drawn.",
+              "I tested by putting the prototype in the hands of the people who would use it and watching what they did with it, then building around what came back rather than around the flow I had drawn.",
             ]}
             footnote="My own photographs from the field visits. Faces are out of frame — the people in them were at work, not presenting."
           />

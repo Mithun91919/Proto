@@ -139,6 +139,8 @@ export function DesignResearchSummary() {
       introAlt="The interview guide’s first question"
       storyLabel="Discovery user research, told step by step"
       steps={STEPS}
+      stepVh={70}
+      snap
       results={{
         title: "Leaders chose to invest in AI skills and agents for designers.",
         points: [

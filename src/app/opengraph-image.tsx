@@ -59,7 +59,6 @@ export default async function Image() {
           </div>
         </div>
         <div style={{ display: "flex", width: 520, height: 630, overflow: "hidden" }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={src} width={714} height={630} alt="" style={{ marginLeft: -96 }} />
         </div>
       </div>

@@ -6,7 +6,7 @@ import type { StoryStep } from "@/components/design-system/ScrollStory";
  * The bb daily summary: the case study told by scrolling, down the five stages
  * of a delivery the case study itself draws, from a customer's subscription to
  * the doorstep. The first two steps are the research (the field visits and the
- * prototype testing, then the customers' own reviews). The customer app is shown in phone recordings, the
+ * prototype testing, and the customers' own reviews). The customer app is shown in phone recordings, the
  * operations app in its own screens. Every line is the case study's own wording;
  * the only new words are the notes under the pictures. See the design system,
  * section N, for the conditions.
@@ -26,15 +26,15 @@ function flowVisual(active: number, children: React.ReactNode) {
 
 const STEPS: StoryStep[] = [
   {
-    label: "How we found it",
+    label: "How I found it",
     text: (
       <StoryWords
-        eyebrow="How we found it"
+        eyebrow="How I found it"
         title="Field visits showed a service that ran on paper and handoffs."
         points={[
           "I spent time in the dark stores (warehouses that fill online orders) and went out on deliveries with the agents before designing.",
           "Field visits showed how much of the process depended on paperwork and manual handoffs.",
-          "We tested by putting the prototype in the hands of the people who would use it and watching what they did with it.",
+          "Customers found it hard to modify an order, or to review the goods they had ordered before editing.",
         ]}
       />
     ),
@@ -51,38 +51,13 @@ const STEPS: StoryStep[] = [
     ),
   },
   {
-    label: "What customers said",
+    label: "What I designed",
     text: (
       <StoryWords
-        eyebrow="What customers said"
-        title="Customers’ own reviews named the friction in the existing app."
-        points={[
-          "Customers found it hard to modify an order, or to review the goods they had ordered before editing.",
-          "One said there was no notification when the wallet balance ran low, so the order was changed automatically.",
-          "Another said that after a failed order there was no way back to the items already selected.",
-        ]}
-      />
-    ),
-    visual: (
-      <div className="ds-slide-visual">
-        <StoryScreen
-          src="/work/bbdaily/BB_Daily_Milk_Basket%20Copy%204%20(1).jpg"
-          alt="A collage of four user reviews of the existing app, each giving one or two stars and describing friction in ordering"
-          width={5034}
-          height={2481}
-        />
-        <p className="ds-slide-dots-note">Documented user feedback from the period.</p>
-      </div>
-    ),
-  },
-  {
-    label: "What we built",
-    text: (
-      <StoryWords
-        eyebrow="What we built"
+        eyebrow="What I designed"
         title="One service, built as a customer app and an operations app."
         points={[
-          "We covered both halves: the customer app on Android and iOS, and an Android app the operations teams used.",
+          "I designed both halves: the customer app on Android and iOS, and an Android app the operations teams used.",
           "A customer action on one screen could create work for several people in the physical world.",
           "It is a separate app with an integration on bigbasket, so each can keep innovating in its own area.",
         ]}
@@ -106,7 +81,7 @@ const STEPS: StoryStep[] = [
         points={[
           "The product page offers two commitments side by side: subscribe, or buy once.",
           "Subscribing opens a schedule: daily, alternate days, weekly, or days picked by hand.",
-          "The first delivery date is set before anything is confirmed.",
+          "Delivery was available only to supported apartments and gated communities. An address outside the rounds gets a request form, not a refusal.",
         ]}
       />
     ),
@@ -123,40 +98,15 @@ const STEPS: StoryStep[] = [
     ),
   },
   {
-    label: "Reach",
+    label: "Receive and deliver",
     text: (
       <StoryWords
-        eyebrow="Reach"
-        title="Eligibility comes first, so no one builds a subscription they cannot have."
-        points={[
-          "Delivery was available only to supported apartments and gated communities.",
-          "Nearby societies come first, then apartment or individual house.",
-          "An address outside the rounds gets a request form, not a refusal.",
-        ]}
-      />
-    ),
-    visual: flowVisual(
-      0,
-      <StoryClip
-        mp4="/work/bbdaily/serviceability.mp4"
-        poster="/work/bbdaily/serviceability-poster.jpg"
-        alt="Choosing a serviceable address in the bb daily app: a list of nearby societies, an apartment or individual house choice, then a request form for an unsupported address"
-        width={982}
-        height={1698}
-        portrait
-      />,
-    ),
-  },
-  {
-    label: "Receive",
-    text: (
-      <StoryWords
-        eyebrow="Receive"
+        eyebrow="Receive and deliver"
         title="Receiving puts what was expected beside what arrived."
         points={[
           "Each line carries what was expected next to what actually arrived, so a shortfall shows while someone is still counting.",
           "A discrepancy is raised at the item, at the moment the count is made.",
-          "The handoff carries the count, so the next person inherits an accurate picture.",
+          "On the round, each drop point carries its own bag count, and floor and flat lead the order screen.",
         ]}
       />
     ),
@@ -165,29 +115,6 @@ const STEPS: StoryStep[] = [
       <StoryScreen
         src="/work/bbdaily/BB_Daily_Milk_Basket%20Copy%2011.jpg"
         alt="Operations app shipment receiving: milk shipment intake, reconciliation against expected crates, and completion"
-        width={4581}
-        height={2340}
-      />,
-    ),
-  },
-  {
-    label: "Deliver",
-    text: (
-      <StoryWords
-        eyebrow="Deliver"
-        title="Delivery works down a drop point, flat by flat."
-        points={[
-          "The round has three modes: counting what is loaded, running the delivery, and reviewing what was completed.",
-          "Bag ID search and a scanner sit above the list.",
-          "Each drop point carries its own bag count, and floor and flat lead the order screen.",
-        ]}
-      />
-    ),
-    visual: flowVisual(
-      4,
-      <StoryScreen
-        src="/work/bbdaily/BB_Daily_Milk_Basket%20Copy%2012.jpg"
-        alt="Operations app deliveries: delivery count, bag-ID search by drop point, and per-flat order detail"
         width={4581}
         height={2340}
       />,
@@ -257,6 +184,8 @@ export function BbDailySummary() {
       introAlt="bb daily: the customer app and the operations app, two sides of one service"
       storyLabel="bb daily, told step by step"
       steps={STEPS}
+      stepVh={70}
+      snap
       results={{
         title: "The service at the time I worked on it.",
         points: ["These figures describe the product when I worked on it, not results caused by the design."],

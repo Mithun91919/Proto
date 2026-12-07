@@ -4,6 +4,7 @@ import { Reveal } from "@/components/Reveal";
 import { ArtboardCarousel } from "@/components/design-system/ArtboardCarousel";
 import { GlassPanel } from "@/components/design-system/primitives/GlassPanel";
 import { PullStatement } from "@/components/design-system/PullStatement";
+import { EditorialNumberedRows } from "@/components/design-system/EditorialNumberedRow";
 import {
   CaseStudyChapter,
   CaseStudyColumn,
@@ -171,6 +172,7 @@ const CHAPTERS = [
   { id: "f4", label: "Finding 4" },
   { id: "direction", label: "Presenting it" },
   { id: "prototype", label: "The prototype" },
+  { id: "learned", label: "What I learned" },
   { id: "limits", label: "Limits" },
 ];
 
@@ -374,6 +376,35 @@ export default function DesignResearchLandingPage() {
             ]}
             slides={PROTOTYPE_SLIDES}
           />
+        </CaseStudySection>
+
+        <CaseStudySection id="learned">
+          <Reveal>
+            <div className="[&>h2]:max-w-[26ch]">
+              <p className="eyebrow">Reflection</p>
+              <h2 className="display-title display-section mt-3 text-[var(--ink)]">What I learned</h2>
+            </div>
+          </Reveal>
+          <div className="mt-6">
+            <Reveal delay={80}>
+              <EditorialNumberedRows
+                rows={[
+                  {
+                    glyph: "modules",
+                    title: "No single workflow fits every designer",
+                    detail:
+                      "Every designer worked differently. There was no one rule or one workflow a tool could follow, so a tool that forced one path would only suit a few of them.",
+                  },
+                  {
+                    glyph: "workflow",
+                    title: "Build the guardrails, not one product",
+                    detail:
+                      "There was no scope to build one product for designers. Skills and agents they can run in whichever IDE they choose, with the guardrails built in, fit how they already work.",
+                  },
+                ]}
+              />
+            </Reveal>
+          </div>
         </CaseStudySection>
 
       </CaseStudyColumn>

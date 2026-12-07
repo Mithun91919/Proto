@@ -149,11 +149,11 @@ const STEPS: StoryStep[] = [
     text: (
       <StoryWords
         eyebrow="What I did"
-        title="I co-led the redesign of the landing page, sign-in and navigation."
+        title="I designed the landing page, sign-in and navigation."
         points={[
           "Other designers owned the categories inside the platform.",
           "With users and platform teams we regrouped everything, then added pins, recent modules and search.",
-          "I co-led this with another designer.",
+          "Someone else owned the project. These are the parts I designed.",
         ]}
       />
     ),
@@ -166,12 +166,14 @@ export function SupplyChainSummary() {
     <StorySummary
       slug="supply-chain-operations"
       title="Supply Chain Operations Platform"
-      standfirst="I co-led the redesign of the entry point to 139 operational tools used across Walmart.com, Online Grocery and international markets. Time spent on its landing page fell by 62%."
+      standfirst="I designed the landing page, sign-in and navigation for the entry point to 139 operational tools used across Walmart.com, Online Grocery and international markets. Time spent on its landing page fell by 62%."
       heroScreens={HERO_SCREENS}
       heroRatio={undefined}
       introAlt="Screens from the platform"
       storyLabel="Supply Chain Operations Platform, told step by step"
       steps={STEPS}
+      stepVh={70}
+      snap
       results={{
         title: "People left the landing page faster, which was the goal.",
         points: [

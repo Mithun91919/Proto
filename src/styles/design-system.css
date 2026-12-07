@@ -6049,6 +6049,22 @@ html[data-cs-view="summary"] main > .ds-scope > .ds-cs-next {
   position: relative;
 }
 
+/* Deck trial (/work/api-lifecycle/deck): one snap point in the middle of each
+   step's share of the track. Proximity, not mandatory, so the page is never
+   held when the reader scrolls past the story or stops between two steps. */
+:root:has(.ds-story-track.is-snap) {
+  scroll-snap-type: y proximity;
+}
+
+.ds-story-snap {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  scroll-snap-align: start;
+  pointer-events: none;
+}
+
 .ds-story-pin {
   position: sticky;
   top: 0;

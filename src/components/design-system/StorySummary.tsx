@@ -173,6 +173,8 @@ export function StorySummary({
   steps,
   storyLabel,
   results,
+  stepVh,
+  snap,
 }: {
   slug: string;
   title: string;
@@ -197,6 +199,10 @@ export function StorySummary({
   steps: StoryStep[];
   storyLabel: string;
   results: { title: string; points: string[]; items: ResultItem[] };
+  /** Passed to `ScrollStory`: scroll per step, in screen heights. */
+  stepVh?: number;
+  /** Passed to `ScrollStory`: settle on each step. */
+  snap?: boolean;
 }) {
   const project = getProject(slug);
 
@@ -292,7 +298,7 @@ export function StorySummary({
         </div>
 
         <section id="story" className="ds-story-section">
-          <ScrollStory steps={steps} label={storyLabel} />
+          <ScrollStory steps={steps} label={storyLabel} stepVh={stepVh} snap={snap} />
         </section>
       </div>
 

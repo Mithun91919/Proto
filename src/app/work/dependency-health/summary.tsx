@@ -101,15 +101,15 @@ const STEPS: StoryStep[] = [
     ),
   },
   {
-    label: "Organisation",
+    label: "Organisation and teams",
     text: (
       <StoryWords
-        eyebrow="Organisation"
+        eyebrow="Organisation and teams"
         title="The organisation view shows which divisions have the most outdated libraries."
         points={[
-          "One line first: how many libraries and repositories there are, and how many have joined.",
           "Bars show which versions of the Unified BOM, Java and Spring Boot are in use.",
           "The divisions that need attention are one click away.",
+          "Every team’s services sit against the same measures: deprecated libraries, outdated runtimes and services missing from the catalogue.",
         ]}
       />
     ),
@@ -122,54 +122,13 @@ const STEPS: StoryStep[] = [
     ),
   },
   {
-    label: "Business area",
+    label: "Product and repository",
     text: (
       <StoryWords
-        eyebrow="Business area"
-        title="The business-area view shows which teams are furthest behind."
-        points={[
-          "Three measures, then one sentence on what they add up to.",
-          "Every team’s services sit against the same measures: deprecated libraries, outdated runtimes and services missing from the catalogue.",
-          "Who is furthest behind is a sort away.",
-        ]}
-      />
-    ),
-    visual: levelVisual(
-      1,
-      "/work/dependency-health/pillar.png",
-      "A pillar view: three health measures with version distribution for the Unified BOM, Java and Spring Boot beside them, then every team’s services against the same measures",
-      2880,
-      2960,
-    ),
-  },
-  {
-    label: "Product",
-    text: (
-      <StoryWords
-        eyebrow="Product"
-        title="The product view says where it stands, then lists the services."
-        points={[
-          "Two counts and one sentence say where the product stands before anything else.",
-          "Remediate (fix by upgrading) sits at the head of the services it acts on.",
-        ]}
-      />
-    ),
-    visual: levelVisual(
-      2,
-      "/work/dependency-health/development.png",
-      "A product’s development view: services with deprecated dependencies, version distribution by library, and a table of services with their version drift",
-      2880,
-      2560,
-    ),
-  },
-  {
-    label: "Repository",
-    text: (
-      <StoryWords
-        eyebrow="Repository"
+        eyebrow="Product and repository"
         title="Version details show what drifted and what to move to."
         points={[
-          "The repository’s standing against the Unified BOM is stated where the page begins.",
+          "Two counts and one sentence say where the product stands before anything else.",
           "The version to move to sits beside the one in use, grouped as patch and major (small and big updates).",
           "Status is deliberately not red and green: a repository can stay on an older version to support a feature.",
         ]}
@@ -231,6 +190,8 @@ export function DependencyHealthSummary() {
       introAlt="Screens from the platform"
       storyLabel="Dependency Health Platform, told step by step"
       steps={STEPS}
+      stepVh={70}
+      snap
       results={{
         title: "A team migrates its libraries in about 2 hours, down from 3 days.",
         points: [

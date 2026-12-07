@@ -78,13 +78,14 @@ export const GLYPHS = {
   },
   integrations: {
     meaning: "APIs and connected services",
-    // A graph: four nodes meeting at one hub.
+    // Two arrows, one each way: request and response. Replaced a node graph
+    // whose lit dots made an X, which read as "close".
     lg: `
-      #...#
-      .#.#.
       ..#..
-      .#.#.
-      #...#
+      ...#.
+      #####
+      .#...
+      ..#..
     `,
   },
   reach: {

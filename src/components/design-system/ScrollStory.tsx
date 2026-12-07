@@ -75,6 +75,7 @@ export function ScrollStory({
   label,
   stepVh = 100,
   holdSwipes = true,
+  snap = false,
 }: {
   steps: StoryStep[];
   label: string;
@@ -88,6 +89,12 @@ export function ScrollStory({
    * it simply walks through the ones a hard flick passed.
    */
   holdSwipes?: boolean;
+  /**
+   * Trial (the API Lifecycle deck preview): the page settles on a step when a
+   * scroll ends near one, with CSS scroll snapping. A snap point sits in the
+   * middle of each step's share of the track, where `jumpTo` lands too.
+   */
+  snap?: boolean;
 }) {
   const [active, setActive] = useState(0);
   const [pinned, setPinned] = useState(false);
@@ -267,11 +274,21 @@ export function ScrollStory({
   return (
     <div
       ref={trackRef}
-      className="ds-story-track"
+      className={`ds-story-track${snap ? " is-snap" : ""}`}
       role="group"
       aria-label={label}
       style={{ height: `calc(${steps.length * stepVh}vh + 100vh)` }}
     >
+      {snap
+        ? steps.map((step, i) => (
+            <span
+              key={`snap-${step.label}`}
+              className="ds-story-snap"
+              aria-hidden="true"
+              style={{ top: `${(i + 0.5) * stepVh}vh` }}
+            />
+          ))
+        : null}
       <ChapterProgress
         chapters={steps.map((step, i) => ({ id: `step-${i}`, label: step.label }))}
         activeId={pinned ? `step-${active}` : null}
@@ -319,7 +336,7 @@ export function ScrollStory({
               </svg>
             </button>
             <span className="ds-story-count" aria-hidden="true">
-              {String(active + 1).padStart(2, "0")} / {String(steps.length).padStart(2, "0")} · {steps[active].label}
+              {String(active + 1).padStart(2, "0")} / {String(steps.length).padStart(2, "0")} · {steps[Math.min(active, last)].label}
             </span>
             <div className="ds-story-segments" aria-hidden="true">
               {steps.map((step, i) => (

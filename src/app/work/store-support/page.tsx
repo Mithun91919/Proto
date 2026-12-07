@@ -9,6 +9,7 @@ import { PullStatement } from "@/components/design-system/PullStatement";
 import { ConfidentialNote } from "@/components/design-system/ConfidentialNote";
 import { ProofStrip } from "@/components/design-system/ProofStrip";
 import { ReframeBlock } from "@/components/design-system/ReframeBlock";
+import { EditorialNumberedRows } from "@/components/design-system/EditorialNumberedRow";
 import { ArchetypeSection } from "@/components/design-system/ArchetypeSection";
 import type { Archetype } from "@/components/design-system/ArchetypeFigure";
 import {
@@ -92,6 +93,7 @@ const CHAPTERS = [
   { id: "loop", label: "The loop" },
   { id: "system", label: "The migration" },
   { id: "outcomes", label: "What changed" },
+  { id: "learned", label: "What I learned" },
 ];
 
 export default function StoreSupportPage() {
@@ -388,6 +390,41 @@ export default function StoreSupportPage() {
               ]}
             />
           </CaseStudyFigure>
+        </CaseStudySection>
+
+        <CaseStudySection id="learned">
+          <Reveal>
+            <div className="[&>h2]:max-w-[26ch]">
+              <p className="eyebrow">Reflection</p>
+              <h2 className="display-title display-section mt-3 text-[var(--ink)]">What I learned</h2>
+            </div>
+          </Reveal>
+          <div className="mt-6">
+            <Reveal delay={80}>
+              <EditorialNumberedRows
+                rows={[
+                  {
+                    glyph: "modules",
+                    title: "Organise by what the person saw, not who fixes it",
+                    detail:
+                      "The old app mirrored how support teams were organised. Card sorting with associates regrouped issues into four starting points they recognised.",
+                  },
+                  {
+                    glyph: "decrease",
+                    title: "One extra step can remove a ticket",
+                    detail:
+                      "The guided checks add a screen, yet 40% fewer tickets were raised. The step pays for itself across the service, not on the screen.",
+                  },
+                  {
+                    glyph: "people",
+                    title: "Test with people who don’t know the workarounds",
+                    detail:
+                      "Most feedback came from experienced associates who already knew the internal terms. Next time I’d bring in first-day associates before the decision tree is fixed.",
+                  },
+                ]}
+              />
+            </Reveal>
+          </div>
         </CaseStudySection>
       </CaseStudyColumn>
 

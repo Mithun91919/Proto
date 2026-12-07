@@ -103,15 +103,15 @@ const STEPS: StoryStep[] = [
     }),
   },
   {
-    label: "Track",
+    label: "Track and rate",
     text: (
       <StoryWords
-        eyebrow="Track"
+        eyebrow="Track and rate"
         title="A work order can be followed, added to and chased."
         points={[
-          "A raised issue becomes a work order with its trade, equipment, problem code and status.",
           "The associate can see it scheduled, add photographs and notes, and chase it.",
           "If a repair does not hold: recall the technician, escalate through the help desk, or call facilities.",
+          "After resolution, feedback asks whether the work was complete to specification, not just for stars.",
         ]}
       />
     ),
@@ -119,24 +119,6 @@ const STEPS: StoryStep[] = [
       mp4: "/work/store-support/work-orders.mp4",
       poster: "/work/store-support/work-orders-poster.jpg",
       alt: "A work order opened from the list: trade, equipment, problem code and status, then notes added with attached photographs, and an escalate screen offering to recall the technician, escalate through the help desk, or call facilities.",
-    }),
-  },
-  {
-    label: "Rate",
-    text: (
-      <StoryWords
-        eyebrow="Rate"
-        title="Feedback asks more than how many stars."
-        points={[
-          "Scheduled work is laid out by day, so an associate can see what is coming to the store.",
-          "After resolution, feedback asks whether the work was complete to specification, not just for stars.",
-        ]}
-      />
-    ),
-    visual: stageVisual(4, {
-      mp4: "/work/store-support/rate-work-orders.mp4",
-      poster: "/work/store-support/rate-work-orders-poster.jpg",
-      alt: "The work-order calendar showing scheduled jobs by day, then the rating screen: stars, a yes/no question on whether the work was complete to specification, and a comments field.",
     }),
   },
   {
@@ -171,6 +153,8 @@ export function StoreSupportSummary() {
       introAlt="Screens from the store associate app"
       storyLabel="Store associate app, told step by step"
       steps={STEPS}
+      stepVh={70}
+      snap
       results={{
         title: "Tickets close faster, and fewer are raised.",
         points: [

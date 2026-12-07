@@ -8,6 +8,7 @@ import { ArtboardFigure } from "@/components/design-system/ArtboardFigure";
 import { BrowserMockup } from "@/components/design-system/BrowserMockup";
 import { ProofStrip } from "@/components/design-system/ProofStrip";
 import { PullStatement } from "@/components/design-system/PullStatement";
+import { EditorialNumberedRows } from "@/components/design-system/EditorialNumberedRow";
 import { ConfidentialNote } from "@/components/design-system/ConfidentialNote";
 import {
   CaseStudyChapter,
@@ -91,6 +92,7 @@ const CHAPTERS = [
   { id: "manager", label: "Manager" },
   { id: "parallel", label: "Built in parallel" },
   { id: "outcomes", label: "What changed" },
+  { id: "learned", label: "What I learned" },
 ];
 
 export default function PortfolioManagementPage() {
@@ -652,6 +654,35 @@ export default function PortfolioManagementPage() {
               ]}
             />
           </CaseStudyFigure>
+        </CaseStudySection>
+
+        <CaseStudySection id="learned">
+          <Reveal>
+            <div className="[&>h2]:max-w-[26ch]">
+              <p className="eyebrow">Reflection</p>
+              <h2 className="display-title display-section mt-3 text-[var(--ink)]">What I learned</h2>
+            </div>
+          </Reveal>
+          <div className="mt-6">
+            <Reveal delay={80}>
+              <EditorialNumberedRows
+                rows={[
+                  {
+                    glyph: "people",
+                    title: "Getting teams to treat it as one platform",
+                    detail:
+                      "Every team came with its own tool and its own way of working. Most of my time went into aligning them, so the platform was planned as one product, not four pieces side by side.",
+                  },
+                  {
+                    glyph: "reach",
+                    title: "At org scale, consistency drives adoption",
+                    detail:
+                      "Thousands of people across the organisation use it, often for one task. The experience had to work the same way everywhere, and be easy enough to pick up without training.",
+                  },
+                ]}
+              />
+            </Reveal>
+          </div>
         </CaseStudySection>
       </CaseStudyColumn>
 

@@ -541,13 +541,13 @@ export default function AiStudioPage() {
                     glyph: "workflow",
                     title: "Guide the AI",
                     detail:
-                      "Don’t make people chat their way to what they need.",
+                      "Don’t make people chat their way to what they need. A keyword like “API” triggers the matching skill, which leads them to what’s achievable and to an output.",
                   },
                   {
                     glyph: "people",
                     title: "Start from the conversation, not the buttons",
                     detail:
-                      "Moving from a traditional GUI to conversation design took time.",
+                      "Moving from a traditional GUI to conversation design took time. I first built guided flows with buttons. Studio leads with a prompt that triggers the right skill.",
                   },
                 ]}
               />

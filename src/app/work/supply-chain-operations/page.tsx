@@ -75,7 +75,7 @@ export default function SupplyChainOperationsPage() {
       summary={{
         title: "Supply Chain Operations Platform",
         standfirst:
-          "I co-led the redesign of the entry point to 139 operational tools used across Walmart.com, Online Grocery and international markets. Time spent on its landing page fell by 62%.",
+          "I designed the landing page, sign-in and navigation for the entry point to 139 operational tools used across Walmart.com, Online Grocery and international markets. Time spent on its landing page fell by 62%.",
         body: <SupplyChainSummary />,
         ownOpener: true,
       }}
@@ -101,7 +101,7 @@ export default function SupplyChainOperationsPage() {
             </>
           ),
           detail:
-            "We built one front door to 139 modules serving Walmart.com, Online Grocery and international markets, with one goal: less time finding a tool, more time using it. I co-led it with another designer.",
+            "We built one front door to 139 modules serving Walmart.com, Online Grocery and international markets, with one goal: less time finding a tool, more time using it. Someone else owned the project. These are the parts I designed.",
         },
         {
           label: "What I did",
@@ -123,7 +123,7 @@ export default function SupplyChainOperationsPage() {
           </>
         ),
         meta: [
-          { label: "Role", value: "UX Designer · co-led" },
+          { label: "Role", value: "UX Designer" },
           { label: "Client", value: "Walmart Global Tech" },
           { label: "Year", value: "2021–2022" },
           { label: "Discipline", value: "Enterprise operations · Platform UX" },

@@ -10,6 +10,7 @@ import type { Archetype } from "@/components/design-system/ArchetypeFigure";
 import { ProofStrip } from "@/components/design-system/ProofStrip";
 import { NoteCard } from "@/components/design-system/NoteCard";
 import { PullStatement } from "@/components/design-system/PullStatement";
+import { EditorialNumberedRows } from "@/components/design-system/EditorialNumberedRow";
 import { ConfidentialNote } from "@/components/design-system/ConfidentialNote";
 import {
   CaseStudyChapter,
@@ -88,6 +89,7 @@ const CHAPTERS = [
   { id: "engineer", label: "Engineer" },
   { id: "catalogue", label: "The Unified BOM" },
   { id: "evidence", label: "Evidence" },
+  { id: "learned", label: "What I learned" },
 ];
 
 export default function DependencyHealthPage() {
@@ -488,6 +490,35 @@ export default function DependencyHealthPage() {
               sparkle
             />
           </Reveal>
+        </CaseStudySection>
+
+        <CaseStudySection id="learned">
+          <Reveal>
+            <div className="[&>h2]:max-w-[26ch]">
+              <p className="eyebrow">Reflection</p>
+              <h2 className="display-title display-section mt-3 text-[var(--ink)]">What I learned</h2>
+            </div>
+          </Reveal>
+          <div className="mt-6">
+            <Reveal delay={80}>
+              <EditorialNumberedRows
+                rows={[
+                  {
+                    glyph: "workflow",
+                    title: "A dashboard shows what’s wrong. Actions get it fixed.",
+                    detail:
+                      "Every flag sits on a task or a dependency someone owns. Pairing each one with its action, starting the upgrade or assigning it to a person, keeps issues from staying numbers on a screen.",
+                  },
+                  {
+                    glyph: "people",
+                    title: "Small controls make serious data feel like yours",
+                    detail:
+                      "Letting people choose how status is shown is minor on its own. It gives them a sense of control over data that otherwise only tells them they’re behind.",
+                  },
+                ]}
+              />
+            </Reveal>
+          </div>
         </CaseStudySection>
       </CaseStudyColumn>
 

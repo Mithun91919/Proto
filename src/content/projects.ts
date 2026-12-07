@@ -133,8 +133,8 @@ export const projects: Project[] = [
       "Part of Wibey, Walmart’s internal AI platform. I designed the layers that guide it: workspaces, the API workbench and tester, and AIPDLC.",
     outcome: "AI guided to an output: workspaces, an API workbench and AIPDLC",
     metrics: [
-      { value: "PRD in 3 min", label: "expected, was 3 days", short: "expected, was 3 days", glyph: "time" },
-      { value: "API in 1 day", label: "expected, was 1 week", short: "expected, was 1 week", glyph: "time" },
+      { value: "PRD in 3 min", label: "target, was 3 days", short: "target, was 3 days", glyph: "time" },
+      { value: "API in 1 day", label: "target, was 1 week", short: "target, was 1 week", glyph: "time" },
     ],
     org: "Walmart Global Tech",
     domain: "Developer tools",
@@ -336,16 +336,16 @@ export const projects: Project[] = [
     title:
       "Supply Chain Operations Platform: getting to the right tool faster.",
     summary:
-      "I co-led the redesign of the landing page, sign-in and navigation for a platform of 139 tools, testing navigation models with users across multiple markets.",
+      "I redesigned the landing page, sign-in and navigation for a platform of 139 tools, testing navigation models with users across multiple markets.",
     outcome: "~985K monthly unique visitors · 139 modules",
     metrics: [
+      { value: "62%", label: "less time on the landing page before reaching a tool", short: "less time on the landing page" },
       { value: "~985K", label: "monthly unique visitors", short: "monthly visitors" },
       { value: "139", label: "tools on the platform" },
-      { value: "62%", label: "less time on the landing page before reaching a tool", short: "less time on the landing page" },
     ],
     org: "Walmart Global Tech",
     domain: "Enterprise",
-    ownership: "Co-led with another designer",
+    ownership: "Landing page, sign-in and navigation; the project had another owner",
     timeframe: "2021–2022",
     role: "UX Designer",
     tier: "range",
@@ -441,9 +441,9 @@ export const projects: Project[] = [
     outcome:
       "10+ cities · 1.5M+ users · 120K average daily deliveries",
     metrics: [
-      { value: "10+", label: "cities" },
-      { value: "1.5M+", label: "service users" },
       { value: "120K", label: "average daily deliveries across the service", short: "avg daily deliveries" },
+      { value: "1.5M+", label: "service users" },
+      { value: "10+", label: "cities" },
     ],
     org: "bigbasket",
     domain: "Commerce",
