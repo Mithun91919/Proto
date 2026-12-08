@@ -1,3 +1,4 @@
+import { Hint } from "@/components/design-system/primitives/Hint";
 import { DotBoard, type DotBoardProps } from "@/components/DotBoard";
 
 const SRC = "/mithun-raju.jpg";
@@ -11,5 +12,11 @@ export function HeroPortrait({
   label = DEFAULT_LABEL,
   ...rest
 }: HeroPortraitProps = {}) {
-  return <DotBoard src={SRC} label={label} {...rest} />;
+  return (
+    <Hint label="Hover to see the photo" side="bottom">
+      <div>
+        <DotBoard src={SRC} label={label} {...rest} />
+      </div>
+    </Hint>
+  );
 }

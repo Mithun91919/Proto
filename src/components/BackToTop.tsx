@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { GlassPanel } from "@/components/design-system/primitives/GlassPanel";
+import { Hint } from "@/components/design-system/primitives/Hint";
 import { DotGrid } from "@/components/design-system/primitives/DotGrid";
 
 /** An up arrow on the 5×5 grid the site's dot icons use. */
@@ -36,6 +37,7 @@ export function BackToTop({ after = 1.5 }: { /** Screens scrolled before it appe
   };
 
   return (
+    <Hint label="Back to top" align="end">
     <GlassPanel
       variant="lift"
       className="nav-dock back-to-top fixed bottom-6 right-6 z-40 transition-[opacity,transform] duration-300 motion-reduce:transition-none print:hidden"
@@ -51,10 +53,11 @@ export function BackToTop({ after = 1.5 }: { /** Screens scrolled before it appe
         onClick={toTop}
         aria-label="Back to top"
         tabIndex={shown ? 0 : -1}
-        className="flex h-10 w-10 items-center justify-center rounded-full"
+        className="flex items-center justify-center rounded-full"
       >
         <DotGrid cols={5} dots={UP} size={4} gap={2} offStyle="small" offSize={2} offOpacity={0.3} />
       </button>
     </GlassPanel>
+    </Hint>
   );
 }

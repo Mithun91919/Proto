@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Hint } from "./primitives/Hint";
 
 export type ChapterRef = { id: string; label: string };
 
@@ -69,6 +70,7 @@ export function ChapterProgress({ chapters, activeId: controlledId, onSelect }: 
 
   return (
     <nav className={`ds-progress${activeId ? " is-active" : ""}`} aria-label="Chapters">
+      <Hint label="Jump to a chapter" side="top" align="start">
       <ol className="ds-glass-soft ds-scroll-rail">
         {chapters.map((chapter, i) => {
           const state = activeIndex < 0 ? "" : i < activeIndex ? " done" : i === activeIndex ? " current" : "";
@@ -94,6 +96,7 @@ export function ChapterProgress({ chapters, activeId: controlledId, onSelect }: 
           );
         })}
       </ol>
+      </Hint>
     </nav>
   );
 }

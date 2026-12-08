@@ -4,6 +4,7 @@ import { EvilEye } from "@/components/EvilEye";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type CSSProperties } from "react";
+import { Hint } from "@/components/design-system/primitives/Hint";
 import { ConfidentialPill } from "@/components/ConfidentialPill";
 import { GlassPanel } from "@/components/design-system/primitives/GlassPanel";
 import { SayHiDialog } from "@/components/SayHiDialog";
@@ -19,8 +20,8 @@ const links = [
 ];
 
 const views = [
-  { value: "full", label: "Case study" },
-  { value: "summary", label: "Summary" },
+  { value: "full", label: "Case study", hint: "The full story" },
+  { value: "summary", label: "Summary", hint: "The short version, in slides" },
 ] as const;
 
 /**
@@ -134,8 +135,8 @@ export function SiteHeader() {
               <span className="nav-switch-thumb" aria-hidden data-on={activeIndex >= 0 ? "true" : "false"} />
               {switcher
                 ? views.map((item, index) => (
+                    <Hint key={item.value} label={item.hint} side="bottom">
                     <button
-                      key={item.value}
                       type="button"
                       aria-pressed={index === activeIndex}
                       aria-current={index === activeIndex ? "true" : undefined}
@@ -144,6 +145,7 @@ export function SiteHeader() {
                     >
                       {item.label}
                     </button>
+                    </Hint>
                   ))
                 : links.map((link, index) => (
                     <Link

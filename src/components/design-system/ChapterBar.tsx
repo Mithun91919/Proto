@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { ChapterRef } from "./ChapterProgress";
+import { Hint } from "./primitives/Hint";
 
 /**
  * Where the reader is in a long case study: a thin line along the foot of the
@@ -84,6 +85,7 @@ export function ChapterBar({ chapters }: { chapters: ChapterRef[] }) {
   }, [chapters]);
 
   return (
+    <Hint label="How far you are through the case study" align="end">
     <div ref={bar} className={`ds-chapter-bar${shown ? " is-shown" : ""}`} data-tone={tone} aria-hidden="true">
       <span className="ds-story-count">
         {String(current + 1).padStart(2, "0")} / {String(chapters.length).padStart(2, "0")} · {chapters[current]?.label}
@@ -109,5 +111,6 @@ export function ChapterBar({ chapters }: { chapters: ChapterRef[] }) {
         ))}
       </div>
     </div>
+    </Hint>
   );
 }

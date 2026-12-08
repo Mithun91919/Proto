@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { Hint } from "./primitives/Hint";
 
 type SliderImage = {
   src: string;
@@ -32,6 +33,8 @@ export function BeforeAfterSlider({ before, after, label }: BeforeAfterSliderPro
   const [pos, setPos] = useState(50);
 
   return (
+    <Hint label="Drag to compare">
+    <div>
     <div
       className="ds-baslider"
       style={{ aspectRatio: `${before.width} / ${before.height}` }}
@@ -79,5 +82,7 @@ export function BeforeAfterSlider({ before, after, label }: BeforeAfterSliderPro
         aria-label={`${label} — before/after position`}
       />
     </div>
+    </div>
+    </Hint>
   );
 }

@@ -108,6 +108,7 @@ export const KIT_GROUPS: KitGroup[] = [
       { file: "GlassPanel", purpose: "The frosted glass surface for grouped, supporting content." },
       { file: "Chip", purpose: "A small label for a tag, a status or a category." },
       { file: "DotGrid", purpose: "A small grid of dots, the base the dot icons are drawn on." },
+      { file: "Hint", purpose: "Hover text that says what a control does, for ones that don’t explain themselves." },
     ],
   },
 ];

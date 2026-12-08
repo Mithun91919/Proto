@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Hint } from "@/components/design-system/primitives/Hint";
 import { GlassPanel } from "@/components/design-system/primitives/GlassPanel";
 
 /**
@@ -33,6 +34,7 @@ export function ConfidentialPill() {
   return (
     <div ref={ref} className="relative">
       <GlassPanel variant="lift" className="nav-dock pointer-events-auto">
+        <Hint label="What was left out, and why" side="bottom" align="end">
         <button
           type="button"
           className="nav-pill-button"
@@ -47,6 +49,7 @@ export function ConfidentialPill() {
           </svg>
           Confidential
         </button>
+        </Hint>
       </GlassPanel>
       {open ? (
         <div id="confidential-note" role="note" className="confidential-note">

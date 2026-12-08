@@ -31,6 +31,7 @@ import { HeroThumbnailRail } from "@/components/design-system/HeroThumbnailRail"
 import { AlternatingTextMedia } from "@/components/design-system/AlternatingTextMedia";
 import { SceneBanner } from "@/components/design-system/SceneBanner";
 import { GuidedHotspotTour } from "@/components/design-system/GuidedHotspotTour";
+import { Hint } from "@/components/design-system/primitives/Hint";
 import { BeforeAfterSlider } from "@/components/design-system/BeforeAfterSlider";
 import { PhotoRow } from "@/components/design-system/PhotoRow";
 import { DotNodes, type DotNode } from "@/components/design-system/DotNodes";
@@ -108,7 +109,7 @@ const COPY_RULES = [
 ];
 
 /** Examples a reader can click or drag, marked "Try it". */
-const INTERACTIVE = ["HeroPortrait", "HeroScreenStack", "ArtboardCarousel", "HeroThumbnailRail", "GuidedHotspotTour", "BeforeAfterSlider"];
+const INTERACTIVE = ["Hint", "HeroPortrait", "HeroScreenStack", "ArtboardCarousel", "HeroThumbnailRail", "GuidedHotspotTour", "BeforeAfterSlider"];
 
 const API_STAGES: DotNode[] = ["Find", "Start", "Design", "Test", "Publish"].map((label) => ({ label }));
 
@@ -514,6 +515,17 @@ function examples(): Record<string, ReactNode> {
           Supporting content on glass
         </p>
       </GlassPanel>
+    ),
+    Hint: (
+      <div className="flex flex-wrap items-center gap-4 pt-8">
+        <Hint label="A few words on what this does">
+          <GlassPanel variant="lift" className="nav-dock">
+            <button type="button" className="nav-pill-button">
+              Hover or tab to me
+            </button>
+          </GlassPanel>
+        </Hint>
+      </div>
     ),
     Chip: (
       <ul className="flex flex-wrap gap-2">

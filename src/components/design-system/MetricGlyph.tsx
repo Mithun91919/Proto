@@ -1,3 +1,4 @@
+import { Hint } from "./primitives/Hint";
 import { DotGrid } from "./primitives/DotGrid";
 import {
   markDots,
@@ -70,14 +71,37 @@ export function CompactMetricGlyph({
   name,
   size = 4,
   gap = 2,
+  hint = false,
 }: {
   name: MetricMarkName;
   size?: number;
   gap?: number;
+  /** Show what kind of result the icon stands for on hover. For results rows. */
+  hint?: boolean;
 }) {
-  return (
+  const mark = (
     <span className="ds-compact-mark" data-mark={name} aria-hidden>
       <DotGrid cols={5} size={size} gap={gap} dots={markDots(name)} offStyle="small" offSize={2} offOpacity={0.3} />
     </span>
   );
+  return hint ? (
+    <Hint label={MARK_HINTS[name]} side="right">
+      {mark}
+    </Hint>
+  ) : (
+    mark
+  );
 }
+
+/** What each icon stands for, in a few words, for its hover text. */
+const MARK_HINTS: Record<MetricMarkName, string> = {
+  modules: "Tools and features",
+  increase: "An increase",
+  decrease: "Fewer issues",
+  people: "People",
+  time: "Time",
+  savings: "Cost",
+  integrations: "Connected services",
+  reach: "Reach",
+  workflow: "Process",
+};
