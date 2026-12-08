@@ -29,6 +29,7 @@ export const KIT_GROUPS: KitGroup[] = [
       { file: "RouteProgress", purpose: "A thin bar that shows a page is loading." },
       { file: "ResetScrollOnNavigate", purpose: "Starts each new page at the top." },
       { file: "DesktopNote", purpose: "Tells phone visitors the site is designed for a desktop." },
+      { file: "BackToTop", purpose: "A floating button at the bottom right of long pages that goes back to the top." },
       { file: "Reveal", purpose: "The short fade-in as a section arrives, once per visit, off for reduced motion." },
     ],
   },

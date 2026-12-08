@@ -16,6 +16,7 @@ import { SummaryBlocks } from "./SummaryBlocks";
 import { SummaryCta } from "./SummaryCta";
 import { ChapterProgress, type ChapterRef } from "./ChapterProgress";
 import { ChapterBar } from "./ChapterBar";
+import { BackToTop } from "@/components/BackToTop";
 
 /**
  * The locked case-study template.
@@ -124,6 +125,7 @@ export function CaseStudyShell({
     <article className="ds-scope">
       {chapters.length > 0 ? <ChapterProgress chapters={chapters} /> : null}
       {chapters.length > 0 ? <ChapterBar chapters={chapters} /> : null}
+      <BackToTop />
       {/* The band is the top-level item on the page. The way back, and the
           confidentiality note, live in the header. */}
       <CaseStudyHero {...heroWithAxes} />

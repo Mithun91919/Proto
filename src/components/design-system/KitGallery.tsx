@@ -52,17 +52,6 @@ function UsedOn({ row }: { row: KitRow }) {
   );
 }
 
-/** At the end of each group, since the page is long. Goes to the header's jump links. */
-function BackToTop() {
-  return (
-    <p className="mt-2 border-t pt-4" style={{ borderColor: "var(--ds-solid-border)" }}>
-      <a href="#top" className="font-mono text-[0.68rem] uppercase tracking-[0.12em] no-underline hover:underline" style={{ color: "var(--accent-deep)" }}>
-        ↑ Back to top
-      </a>
-    </p>
-  );
-}
-
 function Entry({ row, example, interactive = false }: { row: KitRow; example?: ReactNode; interactive?: boolean }) {
   const seeIt = row.everywhere ? null : row.usedOn[0];
   return (
@@ -129,7 +118,6 @@ export function KitGallery({ examples, interactive = [] }: { examples: Record<st
               <Entry key={row.file} row={row} example={examples[row.file]} interactive={interactive.includes(row.file)} />
             ))}
           </div>
-          <BackToTop />
         </section>
       ))}
 
