@@ -68,7 +68,7 @@ export function MetricGlyph({ name, labelled = false, size = 6, gap = 4 }: Metri
  */
 export function CompactMetricGlyph({
   name,
-  size = 5,
+  size = 4,
   gap = 2,
 }: {
   name: MetricMarkName;

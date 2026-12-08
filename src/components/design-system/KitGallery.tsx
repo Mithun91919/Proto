@@ -17,7 +17,7 @@ import { buildKitIndex, type KitRow } from "@/lib/kit";
 const MAX_PAGES = 4;
 
 export function slugOf(title: string) {
-  return title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  return title.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 }
 
 function UsedOn({ row }: { row: KitRow }) {
@@ -52,7 +52,18 @@ function UsedOn({ row }: { row: KitRow }) {
   );
 }
 
-function Entry({ row, example }: { row: KitRow; example?: ReactNode }) {
+/** At the end of each group, since the page is long. Goes to the header's jump links. */
+function BackToTop() {
+  return (
+    <p className="mt-2 border-t pt-4" style={{ borderColor: "var(--ds-solid-border)" }}>
+      <a href="#top" className="font-mono text-[0.68rem] uppercase tracking-[0.12em] no-underline hover:underline" style={{ color: "var(--accent-deep)" }}>
+        ↑ Back to top
+      </a>
+    </p>
+  );
+}
+
+function Entry({ row, example, interactive = false }: { row: KitRow; example?: ReactNode; interactive?: boolean }) {
   const seeIt = row.everywhere ? null : row.usedOn[0];
   return (
     <article id={`kit-${row.file}`} className="scroll-mt-28 border-t py-10" style={{ borderColor: "var(--ds-solid-border)" }}>
@@ -71,13 +82,16 @@ function Entry({ row, example }: { row: KitRow; example?: ReactNode }) {
       </div>
       {example ? (
         <div className="kit-stage mt-7 rounded-2xl border p-5 md:p-8" style={{ borderColor: "var(--ds-solid-border)" }}>
+          {interactive ? (
+            <p className="mb-4 font-mono text-[0.65rem] uppercase tracking-[0.12em]" style={{ color: "var(--ds-accent)" }}>
+              Try it
+            </p>
+          ) : null}
           {example}
         </div>
-      ) : (
+      ) : seeIt ? (
         <p className="mt-5 text-[0.88rem] md:ml-[26rem]" style={{ color: "var(--muted)" }}>
-          {row.everywhere ? (
-            "It works across the whole page, so the example is this page itself."
-          ) : seeIt ? (
+          {(
             <>
               It only makes sense in place. See it on{" "}
               <Link href={seeIt.href} className="underline underline-offset-4" style={{ color: "var(--accent-deep)" }}>
@@ -85,19 +99,20 @@ function Entry({ row, example }: { row: KitRow; example?: ReactNode }) {
               </Link>
               .
             </>
-          ) : null}
+          )}
         </p>
-      )}
+      ) : null}
     </article>
   );
 }
 
-export function KitGallery({ examples }: { examples: Record<string, ReactNode> }) {
+export function KitGallery({ examples, interactive = [] }: { examples: Record<string, ReactNode>; interactive?: string[] }) {
   const kit = buildKitIndex();
+  const listed = kit.groups.reduce((n, group) => n + group.rows.length, 0) + kit.undescribed.length;
   return (
     <div>
       <p className="max-w-[62ch] text-base leading-7" style={{ color: "var(--ink-soft)" }}>
-        {kit.componentCount} components across {kit.pageCount} pages. The list is generated from the code each time the
+        {listed} components and {kit.parts.length} smaller parts, across {kit.pageCount} pages. The list is generated from the code each time the
         site is built, so it shows only what the pages really use, and where.
       </p>
 
@@ -111,9 +126,10 @@ export function KitGallery({ examples }: { examples: Record<string, ReactNode> }
           </p>
           <div className="mt-6">
             {group.rows.map((row) => (
-              <Entry key={row.file} row={row} example={examples[row.file]} />
+              <Entry key={row.file} row={row} example={examples[row.file]} interactive={interactive.includes(row.file)} />
             ))}
           </div>
+          <BackToTop />
         </section>
       ))}
 
@@ -124,7 +140,7 @@ export function KitGallery({ examples }: { examples: Record<string, ReactNode> }
           </h3>
           <div className="mt-6">
             {kit.undescribed.map((row) => (
-              <Entry key={row.file} row={row} example={examples[row.file]} />
+              <Entry key={row.file} row={row} example={examples[row.file]} interactive={interactive.includes(row.file)} />
             ))}
           </div>
         </section>

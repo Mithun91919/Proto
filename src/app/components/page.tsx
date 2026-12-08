@@ -76,6 +76,25 @@ const TYPE = [
   { role: "Labels", family: "IBM Plex Mono", variable: "var(--font-mono)", sample: "WHAT CHANGED · 20K+ APIS ONBOARDED", size: "0.8rem" },
 ];
 
+/** What the kit is, how it works, and the rule behind it. */
+const HOW_IT_WORKS: { glyph: MetricMarkName; title: string; detail: string }[] = [
+  {
+    glyph: "modules",
+    title: "What this is",
+    detail: "The component library for this site. Every page, from Home to each case study, is assembled from the building blocks below: the header, the case-study template, the screens, the dot diagrams and the results.",
+  },
+  {
+    glyph: "integrations",
+    title: "How it works",
+    detail: "Each component exists once. Pages use it rather than copying it, so a change made here reaches every page at once. The examples on this page are those same components, live.",
+  },
+  {
+    glyph: "workflow",
+    title: "The rule",
+    detail: "Nothing gets built outside the kit. A new page uses what is here. If it needs something new, that piece joins the kit first, with a name and a purpose, and then the page uses it.",
+  },
+];
+
 const COPY_RULES = [
   { label: "The stranger test", rule: "Every heading and sentence is understood in one read by someone who has never heard of the project. Name the person, the object or the number." },
   { label: "Person", rule: "“I” for my work. “We” only for genuine team decisions." },
@@ -83,9 +102,11 @@ const COPY_RULES = [
   { label: "Outcomes", rule: "Say what changed and who stopped having to do something. Never invent a metric to fill a gap." },
   { label: "Numbers", rule: "~ for approximations, K and M above a thousand, and say whose number it is." },
   { label: "Buzzwords", rule: "Out: leverage, seamless, holistic, robust, ecosystem, pain point, unlock. If the sentence survives without the word, cut it." },
-  { label: "Spelling", rule: "British: organised, prioritised, behaviour, localisation." },
   { label: "AI use", rule: "Say where it was used, once, in the footer. Edit everything, and never present AI output as my decision." },
 ];
+
+/** Examples a reader can click or drag, marked "Try it". */
+const INTERACTIVE = ["HeroPortrait", "HeroScreenStack", "ArtboardCarousel", "HeroThumbnailRail", "GuidedHotspotTour", "BeforeAfterSlider"];
 
 const API_STAGES: DotNode[] = ["Find", "Start", "Design", "Test", "Publish"].map((label) => ({ label }));
 
@@ -130,11 +151,12 @@ function examples(): Record<string, ReactNode> {
     ),
     SectionHead: <SectionHead eyebrow="Path" title="Four companies, and the work got bigger each time" />,
     SectionAnchor: (
-      <SectionAnchor eyebrow="Say Hi" title="The work I want more of." sticky={false}>
-        <p className="mt-6 text-[0.95rem]" style={{ color: "var(--ink-soft)" }}>
-          The content that sits beside the title goes here.
-        </p>
-      </SectionAnchor>
+      <SectionAnchor
+        eyebrow="Say Hi"
+        title="The work I want more of."
+        lede="Complex platforms, dense decision screens and AI products that explain themselves. If you’re building one, I’d like to hear about it."
+        sticky={false}
+      />
     ),
     PrintButton: <PrintButton />,
 
@@ -190,11 +212,11 @@ function examples(): Record<string, ReactNode> {
         body="Raising an issue meant finding a manager and finding a computer, so the person who discovered the problem was rarely the person who reported it."
       />
     ),
-    FullWidthStatement: <FullWidthStatement bare>Each step was simple. The work was in what joined them.</FullWidthStatement>,
+    FullWidthStatement: <FullWidthStatement bare>I don’t consider myself self-taught.</FullWidthStatement>,
     GlyphSectionRow: (
-      <GlyphSectionRow glyph="people" heading="A heading that makes a claim">
+      <GlyphSectionRow glyph="workflow" heading="I think out loud.">
         <p className="text-[1.02rem] leading-7" style={{ color: "var(--ink-soft)" }}>
-          The story runs here, beside the icon and heading, which hold still while a long story scrolls past.
+          I enjoy talking through ideas, exploring possibilities with others, and sharing work before it feels finished.
         </p>
       </GlyphSectionRow>
     ),
@@ -514,19 +536,22 @@ export default function DesignSystemPage() {
 
   return (
     <div className="ds-scope pb-32">
-      <header className="mx-auto max-w-[70rem] px-5 pt-14 md:px-8">
+      <header id="top" className="mx-auto max-w-[70rem] scroll-mt-28 px-5 pt-14 md:px-8">
         <div className="ds-section-rule flex flex-wrap gap-8 pb-5 font-mono text-[0.65rem] uppercase tracking-[0.14em]" style={{ color: "var(--muted)" }}>
           <span>Design system</span>
-          <span>The kit behind this site</span>
         </div>
         <h1 className="display-title mt-10 max-w-[20ch]" style={{ fontSize: "3rem", lineHeight: 1.05 }}>
-          Every page on this site is built from <span className="ds-accent-text">this kit</span>.
+          The <span className="ds-accent-text">kit</span> behind this portfolio.
         </h1>
         <p className="mt-6 max-w-[62ch] text-lg leading-8" style={{ color: "var(--ink-soft)" }}>
-          Type tells the story, one accent colour directs attention, dots explain structure, and glass groups what
-          supports it. Below are the foundations, then every component the pages use, each shown live with its name.
+          One set of building blocks, from the first page to the last case study. Colour, type and every component the
+          site uses, each shown live with its name.
         </p>
-        <nav aria-label="On this page" className="mt-8 flex flex-wrap gap-2.5">
+        <div className="mt-10">
+          <EditorialNumberedRows rows={HOW_IT_WORKS} />
+        </div>
+        <p className="eyebrow mt-10">Jump to a section</p>
+        <nav aria-label="On this page" className="mt-3 flex flex-wrap gap-2.5">
           {nav.map((item) => (
             <a
               key={item.href}
@@ -613,7 +638,7 @@ export default function DesignSystemPage() {
             Every component, by name
           </h2>
           <div className="mt-4">
-            <KitGallery examples={examples()} />
+            <KitGallery examples={examples()} interactive={INTERACTIVE} />
           </div>
         </div>
       </section>

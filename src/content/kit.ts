@@ -21,7 +21,7 @@ export type KitGroup = { title: string; note: string; entries: KitEntry[] };
 export const KIT_GROUPS: KitGroup[] = [
   {
     title: "Page frame",
-    note: "On every page, around the content.",
+    note: "On every page, around the content. They work across the whole page, so the example is this page itself.",
     entries: [
       { file: "SiteHeader", purpose: "Name, Home / Work / About and Say Hi; inside a case study it becomes a back pill and the Case study / Summary switch." },
       { file: "SiteFooter", purpose: "Copyright, how the site was built, and the links out." },
