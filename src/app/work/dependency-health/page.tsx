@@ -221,11 +221,11 @@ export default function DependencyHealthPage() {
             <ReleaseChecklist
               label="A release: Build, Test and Security review are done, the check for outdated libraries is flagged at the last moment, then the release."
               items={[
-                { label: "Build", done: true },
-                { label: "Test", done: true },
-                { label: "Security review", done: true },
-                { label: "Check for outdated libraries", flagged: true, flag: "Flagged at the last moment" },
-                { label: "Release", end: true },
+                { label: "Build", done: true, icon: "build" },
+                { label: "Test", done: true, icon: "test" },
+                { label: "Security review", done: true, icon: "rule" },
+                { label: "Check for outdated libraries", flagged: true, flag: "Flagged at the last moment", icon: "warning" },
+                { label: "Release", end: true, icon: "release" },
               ]}
             />
           </CaseStudyFigure>

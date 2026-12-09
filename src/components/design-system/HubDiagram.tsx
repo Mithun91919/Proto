@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
-import { Mark, type Part } from "./PlatformFrame";
+import { Pictogram } from "./Pictogram";
+import type { Part } from "./PlatformFrame";
 
 /**
  * One platform at the centre with its parts around it, each joined to it.
@@ -62,7 +63,7 @@ export function HubDiagram({ name, note, parts, label }: HubDiagramProps) {
       <ul className="ds-hub-parts" role="list">
         {parts.map((part, i) => (
           <li key={part.name} className="ds-hub-part" style={{ gridArea: PLACES[i].area } as CSSProperties}>
-            <Mark pictogram={part.pictogram} />
+            <Pictogram name={part.pictogram} />
             <p className="display-title mt-2" style={{ fontSize: "0.98rem" }}>
               {part.name}
             </p>

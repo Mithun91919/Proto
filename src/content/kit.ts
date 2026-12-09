@@ -96,6 +96,7 @@ export const KIT_GROUPS: KitGroup[] = [
       { file: "DotFlow", purpose: "A process drawn left to right as connected stages." },
       { file: "PlatformFrame", purpose: "One product as a dashed frame, holding its parts as tiles, with what runs through them along the bottom." },
       { file: "HubDiagram", purpose: "One platform at the centre with five parts around it, each joined to it by a line of moving dots." },
+      { file: "Pictogram", purpose: "The dot icons the diagrams use: search, pen, shield, box and the rest, on the same grid as the result icons." },
       { file: "DotCadence", purpose: "A week in dots, to compare one-off shopping with a routine." },
       { file: "BeforeAfterModel", purpose: "The before and after of how something worked, side by side." },
       { file: "ReleaseChecklist", purpose: "A path of steps with one singled out, for when something happens." },

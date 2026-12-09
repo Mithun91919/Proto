@@ -31,6 +31,7 @@ import { HeroThumbnailRail } from "@/components/design-system/HeroThumbnailRail"
 import { AlternatingTextMedia } from "@/components/design-system/AlternatingTextMedia";
 import { SceneBanner } from "@/components/design-system/SceneBanner";
 import { GuidedHotspotTour } from "@/components/design-system/GuidedHotspotTour";
+import { Pictogram, PICTOGRAM_NAMES } from "@/components/design-system/Pictogram";
 import { HubDiagram } from "@/components/design-system/HubDiagram";
 import { PlatformFrame } from "@/components/design-system/PlatformFrame";
 import { Hint } from "@/components/design-system/primitives/Hint";
@@ -503,11 +504,11 @@ function examples(): Record<string, ReactNode> {
       <ReleaseChecklist
         label="A release: Build, Test and Security review are done, the check for outdated libraries is flagged at the last moment, then the release."
         items={[
-          { label: "Build", done: true },
-          { label: "Test", done: true },
-          { label: "Security review", done: true },
-          { label: "Check for outdated libraries", flagged: true, flag: "Flagged at the last moment" },
-          { label: "Release", end: true },
+          { label: "Build", done: true, icon: "build" },
+          { label: "Test", done: true, icon: "test" },
+          { label: "Security review", done: true, icon: "rule" },
+          { label: "Check for outdated libraries", flagged: true, flag: "Flagged at the last moment", icon: "warning" },
+          { label: "Release", end: true, icon: "release" },
         ]}
       />
     ),
@@ -519,6 +520,16 @@ function examples(): Record<string, ReactNode> {
           { value: "60%", label: "less developer time spent defining API contracts", glyph: "time" },
         ]}
       />
+    ),
+    Pictogram: (
+      <ul className="flex flex-wrap gap-x-8 gap-y-5">
+        {PICTOGRAM_NAMES.map((name) => (
+          <li key={name} className="flex flex-col items-center gap-2">
+            <Pictogram name={name} />
+            <span className="ds-eyebrow">{name}</span>
+          </li>
+        ))}
+      </ul>
     ),
     MetricGlyph: (
       <ul className="grid grid-cols-2 gap-6 sm:grid-cols-3">

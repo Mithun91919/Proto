@@ -1,6 +1,5 @@
 import { Fragment, type CSSProperties } from "react";
-import { GLYPHS } from "./dotPatterns";
-import { DotGrid } from "./primitives/DotGrid";
+import { Pictogram, type PictogramName } from "./Pictogram";
 import { GlassPanel } from "./primitives/GlassPanel";
 
 /**
@@ -14,90 +13,10 @@ import { GlassPanel } from "./primitives/GlassPanel";
  * the same size, because the picture names the parts and does not rank them.
  */
 
-/**
- * 5×5 pictograms, on the same grid and at the same dot size as the result
- * icons. Drawn light, as those are: outlines with few dots lit, so a dense
- * shape doesn't read heavier than the rest. People is the library's own icon.
- * `#` lit, `.` unlit.
- */
-const PICTOGRAMS = {
-  // A magnifying glass.
-  find: `
-    .#...
-    #.#..
-    .#...
-    ...#.
-    ....#
-  `,
-  // A pen stroke.
-  design: `
-    ....#
-    ...#.
-    ..#..
-    .#...
-    ##...
-  `,
-  // A tick.
-  test: `
-    .....
-    ....#
-    ...#.
-    #.#..
-    .#...
-  `,
-  // A shield.
-  rule: `
-    #.#.#
-    #...#
-    #...#
-    .#.#.
-    ..#..
-  `,
-  people: GLYPHS.people.lg,
-  // A box.
-  product: `
-    ##.##
-    #...#
-    .....
-    #...#
-    ##.##
-  `,
-  // A lightbulb.
-  initiative: `
-    .###.
-    #...#
-    .#.#.
-    ..#..
-    ..#..
-  `,
-  // A gear.
-  manager: `
-    ..#..
-    .#.#.
-    ##.##
-    .#.#.
-    ..#..
-  `,
-  // A page with a folded corner.
-  portfolio: `
-    ###..
-    #..#.
-    #...#
-    #...#
-    #####
-  `,
-} as const;
 
-export type Pictogram = keyof typeof PICTOGRAMS;
 
-function dotsFor(name: Pictogram): number[] {
-  return PICTOGRAMS[name]
-    .replace(/[^#.]/g, "")
-    .split("")
-    .map((c) => (c === "#" ? 1 : 0));
-}
 
-export type Part = { pictogram: Pictogram; name: string; note: string };
+export type Part = { pictogram: PictogramName; name: string; note: string };
 
 type PlatformFrameProps = {
   /** The product's name, on the frame. */
@@ -112,14 +31,6 @@ type PlatformFrameProps = {
   label: string;
 };
 
-/** A pictogram, drawn on the 5×5 grid. Shared with `HubDiagram`. */
-export function Mark({ pictogram }: { pictogram: Pictogram }) {
-  return (
-    <span aria-hidden="true">
-      <DotGrid cols={5} size={4} gap={2} dots={dotsFor(pictogram)} offStyle="small" offSize={2} offOpacity={0.3} />
-    </span>
-  );
-}
 
 export function PlatformFrame({ name, parts, flow = false, across, label }: PlatformFrameProps) {
   return (
@@ -146,7 +57,7 @@ export function PlatformFrame({ name, parts, flow = false, across, label }: Plat
               </li>
             ) : null}
             <GlassPanel as="li" className="flex flex-col rounded-2xl p-5">
-              <Mark pictogram={part.pictogram} />
+              <Pictogram name={part.pictogram} />
               <p className="display-title mt-3" style={{ fontSize: "1.15rem" }}>
                 {part.name}
               </p>
@@ -160,7 +71,7 @@ export function PlatformFrame({ name, parts, flow = false, across, label }: Plat
 
       {across ? (
         <GlassPanel variant="soft" className="mt-3 flex items-center gap-4 rounded-2xl px-5 py-4">
-          <Mark pictogram={across.pictogram} />
+          <Pictogram name={across.pictogram} />
           <p className="text-[0.92rem] leading-6" style={{ color: "var(--ink-soft)" }}>
             <span className="display-title" style={{ fontSize: "1.05rem", color: "var(--ink)" }}>
               {across.name}
