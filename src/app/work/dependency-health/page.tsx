@@ -4,6 +4,7 @@ import { Reveal } from "@/components/Reveal";
 import { ArtboardCarousel } from "@/components/design-system/ArtboardCarousel";
 import { BeforeAfterModel } from "@/components/design-system/BeforeAfterModel";
 import { BrowserMockup } from "@/components/design-system/BrowserMockup";
+import { ReleaseChecklist } from "@/components/design-system/ReleaseChecklist";
 import { ArchetypeSection } from "@/components/design-system/ArchetypeSection";
 import type { Archetype } from "@/components/design-system/ArchetypeFigure";
 import { ProofStrip } from "@/components/design-system/ProofStrip";
@@ -18,7 +19,6 @@ import {
   CaseStudySection,
   CaseStudyShell,
 } from "@/components/design-system/CaseStudy";
-import { ReleaseRow } from "./ReleaseRow";
 import { getProject } from "@/content/projects";
 import { DependencyHealthSummary } from "./summary";
 
@@ -218,7 +218,16 @@ export default function DependencyHealthPage() {
             ]}
           />
           <CaseStudyFigure>
-            <ReleaseRow />
+            <ReleaseChecklist
+              label="A release: Build, Test and Security review are done, the check for outdated libraries is flagged at the last moment, then the release."
+              items={[
+                { label: "Build", done: true, icon: "build" },
+                { label: "Test", done: true, icon: "test" },
+                { label: "Security review", done: true, icon: "rule" },
+                { label: "Check for outdated libraries", flagged: true, flag: "Flagged at the last moment", icon: "warning" },
+                { label: "Release", end: true, icon: "release" },
+              ]}
+            />
           </CaseStudyFigure>
         </CaseStudySection>
 

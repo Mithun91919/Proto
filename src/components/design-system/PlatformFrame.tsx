@@ -56,12 +56,12 @@ export function PlatformFrame({ name, parts, flow = false, across, label }: Plat
                 <span className="ds-arrow">→</span>
               </li>
             ) : null}
-            <GlassPanel as="li" className="ds-platform-part flex flex-col rounded-2xl p-5">
+            <GlassPanel as="li" className="flex flex-col rounded-2xl p-5">
               <Pictogram name={part.pictogram} />
               <p className="display-title mt-3" style={{ fontSize: "1.15rem" }}>
                 {part.name}
               </p>
-              <p className="ds-platform-note mt-1.5 text-[0.88rem] leading-6" style={{ color: "var(--ink-soft)" }}>
+              <p className="mt-1.5 text-[0.88rem] leading-6" style={{ color: "var(--ink-soft)" }}>
                 {part.note}
               </p>
             </GlassPanel>

@@ -7,7 +7,7 @@ import { ArtboardCarousel } from "@/components/design-system/ArtboardCarousel";
 import { ArtboardFigure } from "@/components/design-system/ArtboardFigure";
 import { BrowserMockup } from "@/components/design-system/BrowserMockup";
 import { PfolioHub } from "./PfolioHub";
-import { PfolioPieces } from "./PfolioPieces";
+import { ScatteredParts } from "@/components/design-system/ScatteredParts";
 import { ProofStrip } from "@/components/design-system/ProofStrip";
 import { PullStatement } from "@/components/design-system/PullStatement";
 import { EditorialNumberedRows } from "@/components/design-system/EditorialNumberedRow";
@@ -222,7 +222,16 @@ export default function PortfolioManagementPage() {
             ]}
           />
           <CaseStudyFigure>
-            <PfolioPieces />
+            <ScatteredParts
+              label="Five places that held the portfolio's information, with no connection between them: people info, product details, budgets, annual goals, and the work in Jira"
+              parts={[
+                { pictogram: "people", name: "People info" },
+                { pictogram: "product", name: "Product details" },
+                { pictogram: "initiative", name: "Budgets" },
+                { pictogram: "goal", name: "Annual goals" },
+                { pictogram: "work", name: "Work in Jira" },
+              ]}
+            />
           </CaseStudyFigure>
           <CaseStudyFigure>
             <ArtboardFigure

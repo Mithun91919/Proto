@@ -504,26 +504,12 @@ function examples(): Record<string, ReactNode> {
         before={{
           heading: "Every issue became a ticket",
           body: "Find a manager, find a desktop, describe the fault from memory, and wait for someone to be sent.",
-          steps: {
-            label: "An example: an issue, a ticket, then waiting",
-            items: [
-              { label: "Issue", done: true, icon: "warning" },
-              { label: "Raise a ticket", done: true, icon: "work" },
-              { label: "Wait", end: true, icon: "wait" },
-            ],
-          },
+          stages: ["Issue", "Raise a ticket", "Wait"],
         }}
         after={{
           heading: "The ticket became the fallback",
           body: "The steps to clear it come first, and answering yes ends the journey.",
-          steps: {
-            label: "An example: an issue, the fix, then back to work",
-            items: [
-              { label: "Issue", done: true, icon: "warning" },
-              { label: "Fix it", done: true, icon: "build" },
-              { label: "Back to work", flagged: true, icon: "test" },
-            ],
-          },
+          stages: ["Issue", "Fix it", "Back to work"],
         }}
       />
     ),

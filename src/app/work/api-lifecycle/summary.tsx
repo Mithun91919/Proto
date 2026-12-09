@@ -1,5 +1,4 @@
 import { DotNodes, type DotNode } from "@/components/design-system/DotNodes";
-import { ApiHubFrame } from "./ApiHubFrame";
 import { StorySummary, StoryDots, StoryScreen, StoryVisual, StoryWords } from "@/components/design-system/StorySummary";
 import type { StoryStep } from "@/components/design-system/ScrollStory";
 import type { HeroStackScreen } from "@/components/design-system/HeroScreenStack";
@@ -90,7 +89,14 @@ const STEPS: StoryStep[] = [
         ]}
       />
     ),
-    visual: <ApiHubFrame />,
+    visual: (
+      <StoryDots
+        nodes={STAGES}
+        state="connected"
+        label="The five stages of an API's life, joined from find to publish"
+        note="The same five stages, now linked from find to publish."
+      />
+    ),
   },
   {
     label: "Find and start",
