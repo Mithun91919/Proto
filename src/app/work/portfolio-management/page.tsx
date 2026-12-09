@@ -6,7 +6,7 @@ import type { Archetype } from "@/components/design-system/ArchetypeFigure";
 import { ArtboardCarousel } from "@/components/design-system/ArtboardCarousel";
 import { ArtboardFigure } from "@/components/design-system/ArtboardFigure";
 import { BrowserMockup } from "@/components/design-system/BrowserMockup";
-import { HubDiagram } from "@/components/design-system/HubDiagram";
+import { PfolioHub } from "./PfolioHub";
 import { ScatteredParts } from "@/components/design-system/ScatteredParts";
 import { ProofStrip } from "@/components/design-system/ProofStrip";
 import { PullStatement } from "@/components/design-system/PullStatement";
@@ -265,22 +265,7 @@ export default function PortfolioManagementPage() {
               ]}
             />
           <CaseStudyFigure>
-            <HubDiagram
-              name="Pfolio"
-              note="Planning, workflows and team allocation, and the information behind decisions."
-              label="Pfolio at the centre, joined to People, Product, Initiative, Manager and Portfolio around it"
-              parts={[
-                { pictogram: "people", name: "People", note: "Who works on what, their roles and their skills." },
-                { pictogram: "product", name: "Product", note: "The products, and who works on them." },
-                { pictogram: "initiative", name: "Initiative", note: "Every initiative, in its hierarchy." },
-                {
-                  pictogram: "manager",
-                  name: "Manager",
-                  note: "Oversees everything, controls who sees what, and keeps the data accurate.",
-                },
-                { pictogram: "portfolio", name: "Portfolio", note: "The priorities and outcomes the money is meant to reach." },
-              ]}
-            />
+            <PfolioHub />
           </CaseStudyFigure>
           </div>
         </CaseStudySection>

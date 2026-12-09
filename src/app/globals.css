@@ -1924,6 +1924,9 @@ button.nav-switch-link {
     color: var(--ink-soft);
   }
 
+  /* A case study's Summary is the view made for phones, so the note would
+     only cover its slides there. */
+  html:has(.ds-story-intro) .desktop-note,
   html[data-desktop-note="dismissed"] .desktop-note {
     display: none;
   }

@@ -2,6 +2,7 @@ import { DotNodes, DotTrio, type DotNode } from "@/components/design-system/DotN
 import { StorySummary, StoryDots, StoryGroups, StoryScreen, StoryVisual, StoryWords } from "@/components/design-system/StorySummary";
 import type { StoryStep } from "@/components/design-system/ScrollStory";
 import type { HeroStackScreen } from "@/components/design-system/HeroScreenStack";
+import { PfolioHub } from "./PfolioHub";
 
 /** The case study hero's own screens, shown in the opening as the same deck. */
 const HERO_SCREENS: HeroStackScreen[] = [
@@ -101,7 +102,7 @@ const STEPS: StoryStep[] = [
         ]}
       />
     ),
-    visual: <StoryDots nodes={CHAIN} state="connected" label="The pieces of a goal, joined from the goal down to its tasks" note="The same five pieces, now linked from goal to tasks." />,
+    visual: <PfolioHub />,
   },
   {
     label: "Goal",

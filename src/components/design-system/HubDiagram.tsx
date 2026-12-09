@@ -22,6 +22,8 @@ type HubDiagramProps = {
   parts: [Part, Part, Part, Part, Part];
   /** Read out as the figure's name. */
   label: string;
+  /** An optional line under the picture. */
+  caption?: string;
 };
 
 /** Where each part sits on the 3×3 grid, and where its line ends (percent). */
@@ -33,8 +35,8 @@ const PLACES = [
   { area: "3 / 3", end: [83.3, 84] },
 ] as const;
 
-export function HubDiagram({ name, note, parts, label }: HubDiagramProps) {
-  return (
+export function HubDiagram({ name, note, parts, label, caption }: HubDiagramProps) {
+  const hub = (
     <div role="group" aria-label={label} className="ds-hub">
       <svg className="ds-hub-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
         {PLACES.map((place, i) => (
@@ -73,6 +75,13 @@ export function HubDiagram({ name, note, parts, label }: HubDiagramProps) {
           </li>
         ))}
       </ul>
+    </div>
+  );
+  if (!caption) return hub;
+  return (
+    <div className="ds-hub-wrap">
+      {hub}
+      <p className="ds-note ds-hub-caption">{caption}</p>
     </div>
   );
 }

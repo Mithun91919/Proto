@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { GlassPanel } from "./primitives/GlassPanel";
 import { DotFlow } from "./DotFlow";
+import { ReleaseChecklist, type ReleaseChecklistItem } from "./ReleaseChecklist";
 import { CompactMetricGlyph } from "./MetricGlyph";
 import type { MetricMarkName } from "./dotPatterns";
 
@@ -16,6 +17,12 @@ type StateCard = {
    * step changed from raising a ticket to trying the fix.
    */
   stages?: string[];
+  /**
+   * The path as a release row instead: dot-icon steps on a line, with dots
+   * moving through the done ones. For where it matters how the path ends —
+   * one that stops short at a dashed step against one that arrives.
+   */
+  steps?: { items: ReleaseChecklistItem[]; label: string };
   /** A single semantic dot glyph above the card, same family as `ProofStrip`'s. */
   glyph?: MetricMarkName;
   /**
@@ -74,7 +81,11 @@ export function BeforeAfterModel({ before, after }: BeforeAfterModelProps) {
           {before.heading}
         </h3>
         <p className="ds-note">{before.body}</p>
-        {before.stages ? (
+        {before.steps ? (
+          <div className="mt-6">
+            <ReleaseChecklist items={before.steps.items} label={before.steps.label} />
+          </div>
+        ) : before.stages ? (
           <div className="mt-6">
             <DotFlow stages={before.stages} />
           </div>
@@ -98,7 +109,11 @@ export function BeforeAfterModel({ before, after }: BeforeAfterModelProps) {
           <span className="ds-accent-text">{after.heading}</span>
         </h3>
         <p className="ds-note">{after.body}</p>
-        {after.stages ? (
+        {after.steps ? (
+          <div className="mt-6">
+            <ReleaseChecklist items={after.steps.items} label={after.steps.label} />
+          </div>
+        ) : after.stages ? (
           <div className="mt-6">
             <DotFlow stages={after.stages} />
           </div>

@@ -97,6 +97,14 @@ const PICTOGRAMS = {
     #...#
     .###.
   `,
+  // An hourglass: waiting.
+  wait: `
+    #####
+    .#.#.
+    ..#..
+    .#.#.
+    #####
+  `,
   // A list of tasks.
   work: `
     #.###
