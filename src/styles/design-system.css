@@ -6634,6 +6634,164 @@ html[data-cs-view="summary"] main > .ds-scope > .ds-cs-next {
 .ds-hint[data-tone="dark"]::after,
 .ds-env-dark .ds-hint::after,
 .ds-pull .ds-hint::after {
+  /* Fixed dark-band colours: inside a dark band --ink and --paper are swapped. */
+  background: var(--ds-dark-ink);
+  color: var(--ds-dark);
+}
+
+/* ── PlatformFrame: one product as a dashed frame holding its parts ───── */
+.ds-platform-frame {
+  padding: 1.25rem;
+  border: 1px dashed color-mix(in oklab, var(--ds-accent) 55%, var(--ds-solid-border));
+  border-radius: 1.5rem;
+}
+
+.ds-platform-parts {
+  display: grid;
+  grid-template-columns: var(--cols);
+  gap: 0.75rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-platform-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .ds-platform-frame {
+    padding: 1.75rem;
+  }
+}
+
+/* On a phone the parts stack, and the arrows turn to point down. */
+@media (max-width: 767px) {
+  .ds-platform-parts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ds-platform-arrow .ds-arrow {
+    rotate: 90deg;
+  }
+}
+
+/* ── HubDiagram: one platform at the centre, its parts around it ──────── */
+.ds-hub {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, auto);
+  align-items: center;
+  gap: 1.75rem 1rem;
+}
+
+.ds-hub-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ds-hub-lines line {
+  stroke: color-mix(in oklab, var(--ds-accent) 55%, var(--ds-solid-border));
+  stroke-width: 1.5;
+  stroke-dasharray: 2 6;
+  stroke-linecap: round;
+  /* The dots travel along each line into the hub: every part's data ends up
+     in one place. Each line starts at the hub, so a growing offset moves the
+     dots towards it. Staggered, so it reads as five feeds, not one pulse. */
+  animation: ds-hub-feed 1.6s linear infinite;
+  animation-delay: calc(var(--i, 0) * -0.3s);
+}
+
+@keyframes ds-hub-feed {
+  to {
+    stroke-dashoffset: 16;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-hub-lines line {
+    animation: none;
+  }
+}
+
+/* `display: contents`, so each part sits on the hub's own grid. */
+.ds-hub-parts {
+  display: contents;
+}
+
+.ds-hub-part {
+  position: relative;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--ds-solid-border);
+  border-radius: 1rem;
+  background: var(--ds-solid-bg);
+  box-shadow: var(--ds-glass-lift-shadow);
+}
+
+.ds-hub-centre {
+  position: relative;
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: min(100%, 10.5rem);
+  aspect-ratio: 1;
+}
+
+/* A dashed ring around the hub: everything joins here. */
+.ds-hub-ring {
+  position: absolute;
+  inset: -0.6rem;
+  border: 1px dashed color-mix(in oklab, var(--ds-accent) 55%, var(--ds-solid-border));
+  border-radius: 50%;
   background: var(--paper);
-  color: var(--ink);
+}
+
+.ds-hub-core {
+  position: relative;
+  display: grid;
+  place-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 1.1rem;
+  border-radius: 50%;
+  /* The accent, as on the primary button: the one teal the site uses for
+     what matters most on screen. */
+  background: var(--button-primary-bg);
+  color: var(--button-primary-fg);
+  box-shadow: var(--button-primary-shadow), var(--glass-inset);
+  text-align: center;
+}
+
+.ds-hub-note {
+  margin-top: 0.35rem;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: inherit;
+}
+
+/* On a phone: the hub first, the parts under it, no lines. */
+@media (max-width: 767px) {
+  .ds-hub {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .ds-hub-lines {
+    display: none;
+  }
+
+  .ds-hub-centre,
+  .ds-hub-part {
+    grid-area: auto !important;
+  }
+
+  .ds-hub-centre {
+    margin: 1rem auto 1.5rem;
+  }
 }

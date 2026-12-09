@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { caseStudyRobots } from "@/content/seo";
 import { Reveal } from "@/components/Reveal";
-import { DotFlow } from "@/components/design-system/DotFlow";
+import { PlatformFrame } from "@/components/design-system/PlatformFrame";
 import { NoteCard } from "@/components/design-system/NoteCard";
 import { ProofStrip } from "@/components/design-system/ProofStrip";
 import { BeforeAfterModel } from "@/components/design-system/BeforeAfterModel";
@@ -230,11 +230,36 @@ export default function ApiLifecyclePage() {
             body={[
               "An API moves through discovery, contract design, validation, testing, publishing, subscription, governance, and eventually change or deprecation.",
               "API Hub carries all of it. Home, My APIs, Testing, Subscriptions and Settings \u2014 areas of a product rather than products, with governance belonging to each area instead of waiting as a gate at the end of them.",
-              "Two org rules carry it, enforced inside the work. A specification with flagged errors cannot be pushed to Git, and a push to production needs a manager\u2019s approval.",
             ]}
           />
-          <CaseStudyFigure rule label="Every stage the platform carries">
-            <DotFlow stages={LIFECYCLE} />
+          <CaseStudyFigure rule label="One platform, three jobs">
+            <PlatformFrame
+              name="API Hub"
+              label="API Hub holds Marketplace, Studio and Testing, in that order, with governance built into each"
+              flow
+              parts={[
+                {
+                  pictogram: "find",
+                  name: "Marketplace",
+                  note: "Find whether an API already exists, read what it does, and subscribe.",
+                },
+                {
+                  pictogram: "design",
+                  name: "Studio",
+                  note: "Write the contract, as a guided form or as the specification itself.",
+                },
+                {
+                  pictogram: "test",
+                  name: "Testing",
+                  note: "Test it, set up authentication, and share collections.",
+                },
+              ]}
+              across={{
+                pictogram: "rule",
+                name: "Governance",
+                note: "Built into each one. A specification with flagged errors can’t be pushed to Git, and a push to production needs a manager’s approval.",
+              }}
+            />
           </CaseStudyFigure>
         </CaseStudySection>
 

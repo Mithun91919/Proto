@@ -6,6 +6,7 @@ import type { Archetype } from "@/components/design-system/ArchetypeFigure";
 import { ArtboardCarousel } from "@/components/design-system/ArtboardCarousel";
 import { ArtboardFigure } from "@/components/design-system/ArtboardFigure";
 import { BrowserMockup } from "@/components/design-system/BrowserMockup";
+import { HubDiagram } from "@/components/design-system/HubDiagram";
 import { ProofStrip } from "@/components/design-system/ProofStrip";
 import { PullStatement } from "@/components/design-system/PullStatement";
 import { EditorialNumberedRows } from "@/components/design-system/EditorialNumberedRow";
@@ -234,7 +235,7 @@ export default function PortfolioManagementPage() {
 
         <CaseStudySection id="platform">
           {/* Copy left, the platform diagram right, so the claim and its picture
-              read together. The diagram is held to a column of its own width. */}
+              read together. */}
           <div className="ds-cs-split" style={{ "--split-copy": "28rem" } as React.CSSProperties}>
             <CaseStudyChapter
               layout="flow"
@@ -250,17 +251,24 @@ export default function PortfolioManagementPage() {
                 "Each thing gets one record and one name, in common words. The old tools used names like team rosters, roadmaps and programme codes. One name for a thing is what lets two records be one.",
               ]}
             />
-            <CaseStudyFigure>
-              <ArtboardFigure
-                layout="portrait"
-                portraitMax="39rem"
-                src="/work/portfolio-management/diagram.png"
-                width={1954}
-                height={1782}
-                alt="Pfolio at the centre, with People, Product, Initiative, Manager and Portfolio around it, each with a one-line description"
-                caption="The platform in one picture: five categories around one hub. The hub is where planning, workflows and team allocation happen, and where the information behind decisions is kept. It controls who can see and change what, keeps the data accurate, and holds initiatives in their hierarchy, so priorities and outcomes can be compared."
-              />
-            </CaseStudyFigure>
+          <CaseStudyFigure>
+            <HubDiagram
+              name="Pfolio"
+              note="Planning, workflows and team allocation, and the information behind decisions."
+              label="Pfolio at the centre, joined to People, Product, Initiative, Manager and Portfolio around it"
+              parts={[
+                { pictogram: "people", name: "People", note: "Who works on what, their roles and their skills." },
+                { pictogram: "product", name: "Product", note: "The products, and who works on them." },
+                { pictogram: "initiative", name: "Initiative", note: "Every initiative, in its hierarchy." },
+                {
+                  pictogram: "manager",
+                  name: "Manager",
+                  note: "Oversees everything, controls who sees what, and keeps the data accurate.",
+                },
+                { pictogram: "portfolio", name: "Portfolio", note: "The priorities and outcomes the money is meant to reach." },
+              ]}
+            />
+          </CaseStudyFigure>
           </div>
         </CaseStudySection>
 

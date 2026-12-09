@@ -31,6 +31,8 @@ import { HeroThumbnailRail } from "@/components/design-system/HeroThumbnailRail"
 import { AlternatingTextMedia } from "@/components/design-system/AlternatingTextMedia";
 import { SceneBanner } from "@/components/design-system/SceneBanner";
 import { GuidedHotspotTour } from "@/components/design-system/GuidedHotspotTour";
+import { HubDiagram } from "@/components/design-system/HubDiagram";
+import { PlatformFrame } from "@/components/design-system/PlatformFrame";
 import { Hint } from "@/components/design-system/primitives/Hint";
 import { BeforeAfterSlider } from "@/components/design-system/BeforeAfterSlider";
 import { PhotoRow } from "@/components/design-system/PhotoRow";
@@ -437,6 +439,34 @@ function examples(): Record<string, ReactNode> {
         <DotNodes nodes={API_STAGES} state="scattered" label="Five stages with nothing joining them" />
         <DotNodes nodes={API_STAGES} state="connected" active={2} label="Five stages joined, with Design lit" />
       </div>
+    ),
+    HubDiagram: (
+      <div className="max-w-[40rem]">
+        <HubDiagram
+          name="Pfolio"
+          note="Planning, workflows and team allocation."
+          label="An example: a platform at the centre with five parts around it"
+          parts={[
+            { pictogram: "people", name: "People", note: "Who works on what." },
+            { pictogram: "product", name: "Product", note: "The products." },
+            { pictogram: "initiative", name: "Initiative", note: "Every initiative." },
+            { pictogram: "manager", name: "Manager", note: "Who sees what." },
+            { pictogram: "portfolio", name: "Portfolio", note: "The priorities." },
+          ]}
+        />
+      </div>
+    ),
+    PlatformFrame: (
+      <PlatformFrame
+        name="API Hub"
+        label="An example: a product holding two parts in order, with a rule across both"
+        flow
+        parts={[
+          { pictogram: "find", name: "Marketplace", note: "Find whether an API already exists." },
+          { pictogram: "design", name: "Studio", note: "Write the contract." },
+        ]}
+        across={{ pictogram: "rule", name: "Governance", note: "Built into each one." }}
+      />
     ),
     DotFlow: <DotFlow stages={["Subscription", "Procurement", "Inventory", "Shipment", "Delivery"]} />,
     DotCadence: (
