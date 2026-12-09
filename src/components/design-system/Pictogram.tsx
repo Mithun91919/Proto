@@ -89,6 +89,22 @@ const PICTOGRAMS = {
     .....
     ..#..
   `,
+  // A target.
+  goal: `
+    .###.
+    #...#
+    #.#.#
+    #...#
+    .###.
+  `,
+  // A list of tasks.
+  work: `
+    #.###
+    .....
+    #.###
+    .....
+    #.###
+  `,
   // An arrow going up and out.
   release: `
     ..#..

@@ -32,6 +32,7 @@ import { AlternatingTextMedia } from "@/components/design-system/AlternatingText
 import { SceneBanner } from "@/components/design-system/SceneBanner";
 import { GuidedHotspotTour } from "@/components/design-system/GuidedHotspotTour";
 import { Pictogram, PICTOGRAM_NAMES } from "@/components/design-system/Pictogram";
+import { ScatteredParts } from "@/components/design-system/ScatteredParts";
 import { HubDiagram } from "@/components/design-system/HubDiagram";
 import { PlatformFrame } from "@/components/design-system/PlatformFrame";
 import { Hint } from "@/components/design-system/primitives/Hint";
@@ -440,6 +441,18 @@ function examples(): Record<string, ReactNode> {
         <DotNodes nodes={API_STAGES} state="scattered" label="Five stages with nothing joining them" />
         <DotNodes nodes={API_STAGES} state="connected" active={2} label="Five stages joined, with Design lit" />
       </div>
+    ),
+    ScatteredParts: (
+      <ScatteredParts
+        label="An example: five places with no connection between them"
+        parts={[
+          { pictogram: "people", name: "People info" },
+          { pictogram: "product", name: "Product details" },
+          { pictogram: "initiative", name: "Budgets" },
+          { pictogram: "goal", name: "Annual goals" },
+          { pictogram: "work", name: "Work in Jira" },
+        ]}
+      />
     ),
     HubDiagram: (
       <div className="max-w-[40rem]">

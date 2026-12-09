@@ -95,6 +95,7 @@ export const KIT_GROUPS: KitGroup[] = [
       { file: "DotNodes", purpose: "Stages as dots: scattered before, joined after, one lit for where you are." },
       { file: "DotFlow", purpose: "A process drawn left to right as connected stages." },
       { file: "PlatformFrame", purpose: "One product as a dashed frame, holding its parts as tiles, with what runs through them along the bottom." },
+      { file: "ScatteredParts", purpose: "Things that should be one, shown in a row with line ends that never meet: the before to HubDiagram." },
       { file: "HubDiagram", purpose: "One platform at the centre with five parts around it, each joined to it by a line of moving dots." },
       { file: "Pictogram", purpose: "The dot icons the diagrams use: search, pen, shield, box and the rest, on the same grid as the result icons." },
       { file: "DotCadence", purpose: "A week in dots, to compare one-off shopping with a routine." },
