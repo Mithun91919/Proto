@@ -1,4 +1,5 @@
 import { DotNodes, type DotNode } from "@/components/design-system/DotNodes";
+import { ReleaseRow } from "./ReleaseRow";
 import { StorySummary, StoryDots, StoryScreen, StoryVisual, StoryWords } from "@/components/design-system/StorySummary";
 import type { StoryStep } from "@/components/design-system/ScrollStory";
 import type { HeroStackScreen } from "@/components/design-system/HeroScreenStack";
@@ -39,9 +40,6 @@ const HERO_SCREENS: HeroStackScreen[] = [
  * See the design system, section N, for the conditions.
  */
 
-/** The five steps of a release, as the case study draws them. */
-const RELEASE: DotNode[] = ["Build", "Test", "Security review", "Libraries check", "Release"].map((label) => ({ label }));
-
 /** The levels the platform is read at, from widest to narrowest. */
 const LEVELS: DotNode[] = ["Organisation", "Business area", "Product", "Repository", "Pull request"].map((label) => ({ label }));
 
@@ -68,15 +66,7 @@ const STEPS: StoryStep[] = [
         ]}
       />
     ),
-    visual: (
-      <StoryDots
-        nodes={RELEASE}
-        state="connected"
-        active={3}
-        label="A release in five steps, with the check for outdated libraries coming fourth, just before the release"
-        note="The check for outdated libraries came just before the release."
-      />
-    ),
+    visual: <ReleaseRow />,
   },
   {
     label: "What we built",

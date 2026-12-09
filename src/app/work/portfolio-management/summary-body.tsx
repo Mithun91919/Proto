@@ -1,8 +1,9 @@
 import { DotNodes, DotTrio, type DotNode } from "@/components/design-system/DotNodes";
-import { StorySummary, StoryDots, StoryGroups, StoryScreen, StoryVisual, StoryWords } from "@/components/design-system/StorySummary";
+import { StorySummary, StoryGroups, StoryScreen, StoryVisual, StoryWords } from "@/components/design-system/StorySummary";
 import type { StoryStep } from "@/components/design-system/ScrollStory";
 import type { HeroStackScreen } from "@/components/design-system/HeroScreenStack";
 import { PfolioHub } from "./PfolioHub";
+import { PfolioPieces } from "./PfolioPieces";
 
 /** The case study hero's own screens, shown in the opening as the same deck. */
 const HERO_SCREENS: HeroStackScreen[] = [
@@ -68,7 +69,7 @@ const STEPS: StoryStep[] = [
     ),
     visual: (
       <StoryGroups
-        places={["Who works on what", "Products and projects", "Initiatives and budgets", "Goals", "The work, in Jira"]}
+        places={["People info", "Product details", "Budgets", "Annual goals", "Work in Jira"]}
         label="The work, kept in five separate places, with nothing joining them"
         note="Each cluster is a place the work was kept."
       />
@@ -87,7 +88,7 @@ const STEPS: StoryStep[] = [
         ]}
       />
     ),
-    visual: <StoryDots nodes={CHAIN} state="scattered" label="The pieces of a goal, with nothing joining them" note="Each dot is one piece of the work. Only people linked them." />,
+    visual: <PfolioPieces />,
   },
   {
     label: "What we built",

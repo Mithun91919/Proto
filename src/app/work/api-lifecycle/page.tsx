@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { caseStudyRobots } from "@/content/seo";
 import { Reveal } from "@/components/Reveal";
-import { PlatformFrame } from "@/components/design-system/PlatformFrame";
 import { NoteCard } from "@/components/design-system/NoteCard";
 import { ProofStrip } from "@/components/design-system/ProofStrip";
 import { BeforeAfterModel } from "@/components/design-system/BeforeAfterModel";
@@ -10,6 +9,7 @@ import { BrowserMockup } from "@/components/design-system/BrowserMockup";
 import { PullStatement } from "@/components/design-system/PullStatement";
 import { EditorialNumberedRows } from "@/components/design-system/EditorialNumberedRow";
 import { ConfidentialNote } from "@/components/design-system/ConfidentialNote";
+import { ApiHubFrame } from "./ApiHubFrame";
 import { ArchetypeSection } from "@/components/design-system/ArchetypeSection";
 import type { Archetype } from "@/components/design-system/ArchetypeFigure";
 import {
@@ -233,33 +233,7 @@ export default function ApiLifecyclePage() {
             ]}
           />
           <CaseStudyFigure rule label="One platform, three jobs">
-            <PlatformFrame
-              name="API Hub"
-              label="API Hub holds Marketplace, Studio and Testing, in that order, with governance built into each"
-              flow
-              parts={[
-                {
-                  pictogram: "find",
-                  name: "Marketplace",
-                  note: "Find whether an API already exists, read what it does, and subscribe.",
-                },
-                {
-                  pictogram: "design",
-                  name: "Studio",
-                  note: "Write the contract, as a guided form or as the specification itself.",
-                },
-                {
-                  pictogram: "test",
-                  name: "Testing",
-                  note: "Test it, set up authentication, and share collections.",
-                },
-              ]}
-              across={{
-                pictogram: "rule",
-                name: "Governance",
-                note: "Built into each one. A specification with flagged errors can’t be pushed to Git, and a push to production needs a manager’s approval.",
-              }}
-            />
+            <ApiHubFrame />
           </CaseStudyFigure>
         </CaseStudySection>
 

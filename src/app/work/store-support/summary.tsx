@@ -1,4 +1,5 @@
-import { DotChoice, DotNodes, DotShare, type DotNode } from "@/components/design-system/DotNodes";
+import { DotNodes, DotShare, type DotNode } from "@/components/design-system/DotNodes";
+import { FixPaths } from "./FixPaths";
 import { StorySummary, StoryClip, StoryDots, StoryVisual, StoryWords } from "@/components/design-system/StorySummary";
 import type { StoryStep } from "@/components/design-system/ScrollStory";
 
@@ -56,14 +57,7 @@ const STEPS: StoryStep[] = [
         ]}
       />
     ),
-    visual: (
-      <div className="ds-slide-visual">
-        <DotChoice
-          options={[{ label: "Raise a ticket" }, { label: "Try the fix first", chosen: true }]}
-          label="Two ways to start: raise a ticket, or try the fix first; the app leads with the fix"
-        />
-      </div>
-    ),
+    visual: <FixPaths />,
   },
   {
     label: "Fix it",

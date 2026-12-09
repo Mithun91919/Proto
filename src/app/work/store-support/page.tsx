@@ -21,6 +21,7 @@ import {
 } from "@/components/design-system/CaseStudy";
 import { getProject } from "@/content/projects";
 import { StoreSupportSummary } from "./summary";
+import { AFTER_PATH, BEFORE_PATH } from "./paths";
 
 /**
  * Store associate app — Walmart Global Tech, on the locked case-study template.
@@ -227,26 +228,12 @@ export default function StoreSupportPage() {
               before={{
                 heading: "Every issue became a ticket",
                 body: "Find a manager, find a desktop, describe the fault from memory, and wait for someone to be sent. Nothing else was on offer, whether or not the fix was something the associate could have done.",
-                steps: {
-                  label: "Before: an issue, then a ticket, then waiting, with no end the associate could reach",
-                  items: [
-                    { label: "Issue", done: true, icon: "warning" },
-                    { label: "Raise a ticket", done: true, icon: "work" },
-                    { label: "Wait", end: true, icon: "wait" },
-                  ],
-                },
+                steps: BEFORE_PATH,
               }}
               after={{
                 heading: "The ticket became the fallback, not the starting point",
                 body: "The steps to clear it come first, and answering yes ends the journey. A ticket is raised only where they did not hold — and it carries the failed attempt with it.",
-                steps: {
-                  label: "After: an issue, the steps to fix it, and back to work",
-                  items: [
-                    { label: "Issue", done: true, icon: "warning" },
-                    { label: "Fix it", done: true, icon: "build" },
-                    { label: "Back to work", flagged: true, icon: "test" },
-                  ],
-                },
+                steps: AFTER_PATH,
               }}
             />
           </CaseStudyFigure>

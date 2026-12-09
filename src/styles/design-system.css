@@ -596,6 +596,11 @@
   opacity: 0.45;
 }
 
+/* Room after each name, so a long one never runs into the next. */
+.ds-checklist-label {
+  padding-right: 0.75rem;
+}
+
 .ds-checklist-flag {
   margin-top: -0.3rem;
   font-family: var(--font-mono), monospace;
@@ -6708,6 +6713,26 @@ html[data-cs-view="summary"] main > .ds-scope > .ds-cs-next {
   .ds-platform-arrow .ds-arrow {
     rotate: 90deg;
   }
+
+  /* Compact: icon and name on one row, the notes left to the words beside. */
+  .ds-platform-parts {
+    gap: 0.4rem;
+  }
+
+  .ds-platform-part {
+    flex-direction: row !important;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem !important;
+  }
+
+  .ds-platform-part > .display-title {
+    margin-top: 0 !important;
+  }
+
+  .ds-platform-note {
+    display: none;
+  }
 }
 
 /* ── HubDiagram: one platform at the centre, its parts around it ──────── */
@@ -6970,25 +6995,105 @@ html[data-cs-view="summary"] main > .ds-scope > .ds-cs-next {
   flex: 0 0 2.75rem;
 }
 
-/* On a phone, as the release row: one per line, tile beside the name. */
-@media (max-width: 720px) {
+/* Where the row has no room (a phone, or the narrow column of a Summary
+   slide) it turns to run downwards: a smaller tile with its name beside it,
+   and between two tiles the same two lines, now upright, stopping short of
+   each other. Decided by the figure's own width, not the screen's. */
+.ds-scatter {
+  container-type: inline-size;
+}
+
+@container (max-width: 44rem) {
   .ds-scatter-parts {
     flex-direction: column;
-    gap: 0.6rem;
   }
 
   .ds-scatter-part,
   .ds-scatter-part:last-child {
-    flex: 0 0 auto;
-    flex-direction: row;
-    align-items: center;
+    display: grid;
+    grid-template-columns: 2.75rem 1fr;
+    column-gap: 0.9rem;
+    align-items: start;
   }
 
   .ds-scatter-track {
+    flex-direction: column;
     align-self: auto;
+    gap: 0.4rem;
+  }
+
+  .ds-scatter-name {
+    grid-column: 2;
+    grid-row: 1;
+    padding-top: 0.7rem;
   }
 
   .ds-scatter-join {
-    display: none;
+    flex-direction: column;
+    min-width: 0;
+    height: 3.75rem;
+    padding: 0 0 0.4rem;
+  }
+
+  .ds-scatter-stub {
+    width: 4px;
+    height: auto;
+    background-image: radial-gradient(circle, var(--ds-dot-muted) 1.35px, transparent 1.6px);
+    background-size: 4px 8px;
+    background-repeat: repeat-y;
+  }
+
+  .ds-scatter-end {
+    width: 1rem;
+    height: 2px;
+  }
+
+  .ds-scatter-gap {
+    flex: 0 0 1rem;
+  }
+
+  .ds-scatter-box {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.75rem;
+  }
+
+  .ds-scatter-stub:first-child {
+    animation-name: ds-scatter-out-down;
+  }
+
+  .ds-scatter-stub:last-child {
+    animation-name: ds-scatter-out-up;
+  }
+}
+
+@keyframes ds-scatter-out-down {
+  to {
+    background-position-y: 8px;
+  }
+}
+
+@keyframes ds-scatter-out-up {
+  to {
+    background-position-y: -8px;
+  }
+}
+
+/* ── Store Support's two paths, stacked for its Summary ─────────────── */
+.ds-fix-paths {
+  display: grid;
+  gap: 2.5rem;
+}
+
+/* Equal steps, so the two rows' tiles sit in the same columns. */
+.ds-fix-paths .ds-checklist-item,
+.ds-fix-paths .ds-checklist-item:last-child {
+  flex: 1 1 0;
+}
+
+@media (max-width: 720px) {
+  .ds-fix-paths .ds-checklist-item,
+  .ds-fix-paths .ds-checklist-item:last-child {
+    flex: 0 0 auto;
   }
 }
