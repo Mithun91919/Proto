@@ -12,6 +12,7 @@ import { setCaseStudyView, syncCaseStudyView, useCaseStudyView } from "@/compone
 import { caseStudySlug, shortTitle } from "@/content/case-study-nav";
 import { readTime } from "@/content/read-time";
 import { hasSummary } from "@/content/summaries";
+import { Chevron } from "@/components/Chevron";
 
 const links = [
   { href: "/", label: "Home", exact: true },
@@ -101,7 +102,7 @@ export function SiteHeader() {
           {slug ? (
             <GlassPanel variant="lift" className="nav-dock nav-brand pointer-events-auto justify-self-start">
               <Link href="/work" className="nav-back" aria-label="Back to Work">
-                <span aria-hidden>←</span> Work
+                <Chevron direction="prev" className="mr-1.5" /> Work
               </Link>
               <span className="nav-title">{shortTitle(slug)}</span>
               {readTime(slug, view) ? <span className="nav-meta">{readTime(slug, view)}</span> : null}

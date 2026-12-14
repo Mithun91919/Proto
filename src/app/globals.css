@@ -70,7 +70,7 @@ a {
   background: var(--paper);
   color: var(--ink);
   border: 1px solid var(--line);
-  border-radius: 0.4rem;
+  border-radius: 999px;
   transition: top 0.2s ease;
 }
 
@@ -2559,3 +2559,12 @@ a.say-hi-card:hover .say-hi-card-go {
   display: block;
 }
 
+
+/* The go-to chevron sits on the text's line, at the text's size. */
+.chevron {
+  display: inline-block;
+  flex: none;
+  width: 0.45em;
+  height: 0.7em;
+  vertical-align: -0.04em;
+}

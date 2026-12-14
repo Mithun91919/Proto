@@ -78,7 +78,7 @@
   --button-height-sm: 2.4rem;
   --button-padding-x: 1.3rem;
   --button-padding-x-sm: 1rem;
-  --button-radius: var(--radius-sm);
+  --button-radius: 999px;
   --button-font-size: 0.95rem;
   --button-font-size-sm: 0.875rem;
   --button-font-weight: 600;

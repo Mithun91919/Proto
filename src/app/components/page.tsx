@@ -15,6 +15,7 @@ import { PullStatement } from "@/components/design-system/PullStatement";
 import { EditorialNumberedRows } from "@/components/design-system/EditorialNumberedRow";
 import { NoteCard } from "@/components/design-system/NoteCard";
 import { ConfidentialNote } from "@/components/design-system/ConfidentialNote";
+import { Chevron } from "@/components/Chevron";
 import { DecisionRecord } from "@/components/design-system/DecisionRecord";
 import { ReframeBlock } from "@/components/design-system/ReframeBlock";
 import { FullWidthStatement } from "@/components/design-system/FullWidthStatement";
@@ -66,6 +67,16 @@ export const metadata: Metadata = {
  * (`src/lib/kit.ts`); the examples below use the site's own content and
  * assets, so nothing here is a placeholder.
  */
+
+/* The motion rule, as written in tokens.css. */
+const MOTION_RULES = [
+  "Things arrive once: a mark or diagram draws itself in as it comes into view, then holds still.",
+  "Lines that connect things carry flow: dots travel along them, all at one tempo.",
+  "Dots and tiles never loop: no repeated pulse, breath or drift on a part of a diagram.",
+  "The one “you are here” marker breathes slowly, on one shared rhythm.",
+  "A cue to act nudges three times, then stops.",
+  "With reduced motion nothing moves; everything shows its finished state.",
+];
 
 const SWATCHES = [
   { name: "Paper", token: "--paper", hex: "#F7FBFC" },
@@ -198,6 +209,16 @@ function examples(): Record<string, ReactNode> {
         mark="AI"
         sparkle
       />
+    ),
+    Chevron: (
+      <span className="flex flex-wrap items-center gap-3">
+        <a href="#top" className="button button-sm button-secondary">
+          See the work <Chevron className="ml-2" />
+        </a>
+        <span className="text-xl" style={{ color: "var(--accent-deep)" }}>
+          <Chevron />
+        </span>
+      </span>
     ),
     ConfidentialNote: <ConfidentialNote />,
     DecisionRecord: (
@@ -626,7 +647,7 @@ export default function DesignSystemPage() {
             <a
               key={item.href}
               href={item.href}
-              className="rounded-md border px-3.5 py-2 font-mono text-[0.65rem] uppercase tracking-[0.1em] no-underline transition-colors"
+              className="rounded-full border px-3.5 py-2 font-mono text-[0.65rem] uppercase tracking-[0.1em] no-underline transition-colors"
               style={{ color: "var(--ink-soft)", borderColor: "var(--ds-solid-border)", background: "var(--ds-solid-bg)" }}
             >
               {item.label}
@@ -665,7 +686,7 @@ export default function DesignSystemPage() {
         <div className="ds-rule py-10">
           <p className="eyebrow">Foundations</p>
           <h2 id="foundations-title" className="display-title mt-3" style={{ fontSize: "1.9rem", lineHeight: 1.2 }}>
-            Colour and type
+            Colour, type, buttons and motion
           </h2>
 
           <h3 className="display-title mt-10" style={{ fontSize: "1.25rem" }}>
@@ -698,6 +719,39 @@ export default function DesignSystemPage() {
               </div>
             ))}
           </div>
+
+          <h3 className="display-title mt-12" style={{ fontSize: "1.25rem" }}>
+            Buttons
+          </h3>
+          <p className="body-sm mt-3 max-w-[60ch]" style={{ color: "var(--ink-soft)" }}>
+            Every button is a fully rounded pill. A link or button that takes you somewhere ends in the chevron;
+            arrows (→) are kept for flow inside diagrams, such as Before → After.
+          </p>
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            <a href="#top" className="button button-primary">
+              Primary <Chevron className="ml-2" />
+            </a>
+            <a href="#top" className="button button-secondary">
+              Secondary <Chevron className="ml-2" />
+            </a>
+            <a href="#top" className="button button-sm button-secondary">
+              Small <Chevron className="ml-2" />
+            </a>
+          </div>
+
+          <h3 className="display-title mt-12" style={{ fontSize: "1.25rem" }}>
+            Motion
+          </h3>
+          <ol className="mt-2">
+            {MOTION_RULES.map((rule, i) => (
+              <li key={rule} className="grid grid-cols-[2rem_1fr] border-t py-4 text-[0.95rem] leading-6" style={{ borderColor: "var(--ds-solid-border)", color: "var(--ink)" }}>
+                <span className="font-mono text-[0.72rem]" style={{ color: "var(--muted)" }}>
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                {rule}
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 

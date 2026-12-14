@@ -8,6 +8,7 @@ import { readTime } from "@/content/read-time";
 import { hasSummary } from "@/content/summaries";
 import { orgLogo } from "@/content/work-page";
 import type { Project } from "@/content/projects";
+import { Chevron } from "@/components/Chevron";
 
 type WorkEntryProps = {
   project: Project;
@@ -127,7 +128,7 @@ export function WorkEntry({ project, reverse = false, emphasis = "full" }: WorkE
                 view="summary"
                 className="button button-sm button-secondary relative z-[2]"
               >
-                Read the summary · {minutes("summary")} <span aria-hidden="true" className="ml-2">→</span>
+                Read the summary · {minutes("summary")} <Chevron className="ml-2" />
               </CaseStudyLink>
             ) : (
               <span className="text-[0.98rem]" style={{ color: "var(--ink-soft)" }} aria-hidden="true">

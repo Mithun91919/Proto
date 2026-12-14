@@ -6,6 +6,7 @@ import { CopyEmail } from "@/components/CopyEmail";
 import { DotText } from "@/components/DotText";
 import { DotGrid } from "@/components/design-system/primitives/DotGrid";
 import type { CSSProperties, PointerEvent } from "react";
+import { Chevron } from "@/components/Chevron";
 
 const EMAIL = "mithraj14@gmail.com";
 const LINKEDIN = "https://www.linkedin.com/in/mithunrajuk";
@@ -104,7 +105,7 @@ export function SayHiDialog({ open, onClose }: { open: boolean; onClose: () => v
               <span className="say-hi-card-name display-title">Résumé</span>
               <span className="say-hi-card-desc">Hiring? Start here.</span>
               <span className="say-hi-card-go" aria-hidden>
-                Read →
+                Read <Chevron className="ml-2" />
               </span>
             </Link>
           </li>

@@ -18,6 +18,7 @@ import {
   currentStage,
   earlierWork,
 } from "@/content/work-page";
+import { Chevron } from "@/components/Chevron";
 
 export const metadata: Metadata = {
   title: "Work",
@@ -195,10 +196,10 @@ export default function WorkPage() {
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link href="/about" className="button button-primary">
-                  Read my story →
+                  Read my story <Chevron className="ml-2" />
                 </Link>
                 <Link href="/about#contact" className="button button-secondary">
-                  Say hi →
+                  Say hi <Chevron className="ml-2" />
                 </Link>
               </div>
             </div>

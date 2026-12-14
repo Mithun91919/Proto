@@ -17,6 +17,7 @@ const CHAPTERS = [
 ];
 import { CAREER_START, earlierWork } from "@/content/work-page";
 import { collectFilterOptions } from "@/content/work-filters";
+import { Chevron } from "@/components/Chevron";
 
 export default function HomePage() {
   const allFeatured = getFeaturedProjects();
@@ -123,7 +124,7 @@ export default function HomePage() {
                   className="ds-arrow mt-6 text-xl transition-transform duration-300 group-hover:translate-x-1"
                   style={{ color: "var(--accent-deep)" }}
                 >
-                  →
+                  <Chevron />
                 </span>
               </GlassPanel>
             </Link>
@@ -150,7 +151,7 @@ export default function HomePage() {
                   className="ds-arrow mt-6 text-xl transition-transform duration-300 group-hover:translate-x-1"
                   style={{ color: "var(--accent-deep)" }}
                 >
-                  →
+                  <Chevron />
                 </span>
               </GlassPanel>
             </Link>
@@ -175,7 +176,7 @@ export default function HomePage() {
             >
               <div className="mt-10 flex flex-wrap gap-3">
                 <Link href="/resume" className="button button-primary">
-                  Résumé →
+                  Résumé <Chevron className="ml-2" />
                 </Link>
                 <a href="mailto:mithraj14@gmail.com" className="button button-secondary">
                   Email

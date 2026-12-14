@@ -1,5 +1,7 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { GlassPanel } from "./primitives/GlassPanel";
+import { Chevron } from "@/components/Chevron";
 
 type NextProjectNavProps = {
   href: string;
@@ -37,7 +39,9 @@ export function NextProjectNav({ href, number, label, title, previous }: NextPro
               {title}
             </h3>
           </div>
-          <Pill>View case study →</Pill>
+          <Pill>
+            View case study <Chevron className="ml-1.5" />
+          </Pill>
         </GlassPanel>
       </Link>
     );
@@ -56,10 +60,10 @@ export function NextProjectNav({ href, number, label, title, previous }: NextPro
   );
 }
 
-function Pill({ children }: { children: string }) {
+function Pill({ children }: { children: ReactNode }) {
   return (
     <span
-      className="whitespace-nowrap rounded-full px-3.5 py-2.5 font-mono text-[0.65rem] uppercase tracking-[0.08em]"
+      className="inline-flex items-center whitespace-nowrap rounded-full px-3.5 py-2.5 font-mono text-[0.65rem] uppercase tracking-[0.08em]"
       style={{
         color: "var(--ds-accent-deep)",
         border: "1px solid color-mix(in oklab, var(--ds-accent) 28%, transparent)",
@@ -84,7 +88,11 @@ function PagerCard({ direction, href, number, label, title }: Link & { direction
           </h3>
         </div>
         <div className={`mt-7 flex ${back ? "justify-start" : "justify-end"}`}>
-          <Pill>{back ? "← View case study" : "View case study →"}</Pill>
+          <Pill>
+            {back ? <Chevron direction="prev" className="mr-1.5" /> : null}
+            View case study
+            {back ? null : <Chevron className="ml-1.5" />}
+          </Pill>
         </div>
       </GlassPanel>
     </Link>

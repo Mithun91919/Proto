@@ -5,6 +5,7 @@ import { setCaseStudyView } from "@/components/caseStudyView";
 import { Reveal } from "@/components/Reveal";
 import { CompactMetricGlyph } from "./MetricGlyph";
 import { GlassPanel } from "./primitives/GlassPanel";
+import { Chevron } from "@/components/Chevron";
 
 /**
  * The way out of the summary: shown only while a case study is read as its
@@ -46,7 +47,7 @@ export function SummaryCta() {
                   className="ds-arrow mt-6 text-xl transition-transform duration-300 group-hover:translate-x-1"
                   style={{ color: "var(--accent-deep)" }}
                 >
-                  →
+                  <Chevron />
                 </span>
               </GlassPanel>
             </button>
@@ -72,7 +73,7 @@ export function SummaryCta() {
                   className="ds-arrow mt-6 text-xl transition-transform duration-300 group-hover:translate-x-1"
                   style={{ color: "var(--accent-deep)" }}
                 >
-                  →
+                  <Chevron />
                 </span>
               </GlassPanel>
             </Link>

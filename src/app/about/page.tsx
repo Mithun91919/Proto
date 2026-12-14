@@ -11,6 +11,7 @@ import {
 import { SpecList } from "@/components/design-system/SpecList";
 import type { MetricMarkName } from "@/components/design-system/dotPatterns";
 import { Reveal } from "@/components/Reveal";
+import { Chevron } from "@/components/Chevron";
 
 /**
  * About, in the person's own words. The text is set exactly as written; the
@@ -193,7 +194,7 @@ export default function AboutPage() {
               </p>
               <p className="mt-6">
                 <Link href="/work" className="button button-secondary">
-                  See the work →
+                  See the work <Chevron className="ml-2" />
                 </Link>
               </p>
             </div>
@@ -288,7 +289,7 @@ export default function AboutPage() {
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link href="/resume" className="button button-primary">
-                Résumé →
+                Résumé <Chevron className="ml-2" />
               </Link>
               <a
                 href="https://www.linkedin.com/in/mithunrajuk"
@@ -296,13 +297,13 @@ export default function AboutPage() {
                 rel="noopener noreferrer"
                 className="button button-secondary"
               >
-                LinkedIn →
+                LinkedIn <Chevron className="ml-2" />
               </a>
               <a
                 href="mailto:mithraj14@gmail.com"
                 className="button button-secondary"
               >
-                Email →
+                Email <Chevron className="ml-2" />
               </a>
               <span
                 className="ml-1 text-[0.95rem]"

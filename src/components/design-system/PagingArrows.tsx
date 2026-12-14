@@ -1,3 +1,5 @@
+import { Chevron } from "@/components/Chevron";
+
 type PagingArrowsProps = {
   onPrev: () => void;
   onNext: () => void;
@@ -32,27 +34,6 @@ type PagingArrowsProps = {
  * colour (muted at rest, `--color-on-accent` filled on hover) for free,
  * so the swap needed nothing extra downstream of the color already there.
  */
-function Chevron({ direction }: { direction: "prev" | "next" }) {
-  return (
-    <svg
-      width="6"
-      height="9"
-      viewBox="0 0 8 12"
-      fill="none"
-      aria-hidden
-      style={direction === "next" ? { transform: "scaleX(-1)" } : undefined}
-    >
-      <path
-        d="M6.5 1.5L1.5 6L6.5 10.5"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
 export function PagingArrows({ onPrev, onNext, label, emphasize }: PagingArrowsProps) {
   return (
     <span className="ds-paging-arrows">
@@ -62,7 +43,7 @@ export function PagingArrows({ onPrev, onNext, label, emphasize }: PagingArrowsP
         onClick={onPrev}
         aria-label={`Previous ${label}`}
       >
-        <Chevron direction="prev" />
+        <Chevron direction="prev" style={{ width: 6, height: 9 }} />
       </button>
       <button
         type="button"
@@ -70,7 +51,7 @@ export function PagingArrows({ onPrev, onNext, label, emphasize }: PagingArrowsP
         onClick={onNext}
         aria-label={`Next ${label}`}
       >
-        <Chevron direction="next" />
+        <Chevron direction="next" style={{ width: 6, height: 9 }} />
       </button>
     </span>
   );

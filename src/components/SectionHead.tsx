@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
+import { Chevron } from "@/components/Chevron";
 
 /**
  * One header shape for every page section — eyebrow above, title baseline-
@@ -51,7 +52,7 @@ export function SectionHead({
           </p>
         ) : action ? (
           <Link href={action.href} className="section-head-link button button-sm button-secondary">
-            {action.label} <span aria-hidden="true" className="ml-2">→</span>
+            {action.label} <Chevron className="ml-2" />
           </Link>
         ) : null}
       </div>
