@@ -68,7 +68,7 @@ export default function HomePage() {
         <SectionHead
           eyebrow="Case studies"
           title="Selected work"
-          action={{ href: "/work", label: "All work →" }}
+          action={{ href: "/work", label: "All work" }}
         />
 
         {/* A grid, not a one-per-row stack — the media-forward card (picked

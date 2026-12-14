@@ -23,8 +23,9 @@ export function SectionHead({
   eyebrow: string;
   title: string;
   lede?: ReactNode;
-  /** A link in the right-hand slot, on the title's baseline, in place of a
-      lede. Gives the empty space a job: the way on to the rest of the work. */
+  /** A link in the right-hand slot, in place of a lede, drawn as the same
+      small outlined button as the site's other "go to" links, with the arrow
+      added here. Gives the empty space a job: the way on to the rest of the work. */
   action?: { href: string; label: string };
   /** Puts the lede under the title at reading width, left-aligned, instead of
       in the narrow right-hand slot. For a section whose lede is a sentence
@@ -49,12 +50,8 @@ export function SectionHead({
             {lede}
           </p>
         ) : action ? (
-          <Link
-            href={action.href}
-            className="section-head-link text-[1.05rem] font-semibold underline underline-offset-4"
-            style={{ color: dark ? "var(--ds-mint)" : "var(--ink)" }}
-          >
-            {action.label}
+          <Link href={action.href} className="section-head-link button button-sm button-secondary">
+            {action.label} <span aria-hidden="true" className="ml-2">→</span>
           </Link>
         ) : null}
       </div>
