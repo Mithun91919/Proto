@@ -458,39 +458,6 @@
 
 /* ── Phone chrome (F2 mobile sequence) ───────────────────────────────── */
 
-/* ── Chapter progress rail (J2) ──────────────────────────────────────── */
-
-.ds-scroll-rail {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  padding: 18px 12px;
-  border-radius: 999px;
-  width: fit-content;
-}
-
-.ds-scroll-node {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  border: 1.25px solid var(--ds-dot-muted);
-  background: transparent;
-}
-
-.ds-scroll-node.done {
-  background: color-mix(in oklab, var(--ds-accent-deep) 50%, transparent);
-  border-color: color-mix(in oklab, var(--ds-accent-deep) 50%, transparent);
-}
-
-.ds-scroll-node.current {
-  width: 9px;
-  height: 9px;
-  background: var(--ds-accent);
-  border-color: var(--ds-accent);
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ds-accent) 18%, transparent);
-}
-
 /* ── Release row (S7) ────────────────────────────────────────────────────
    One line, a dot per step, one dot singled out. Done steps are small and
    quiet, the flagged step is the only accent and the only large dot, the end
@@ -1565,12 +1532,7 @@
 .ds-scene-banner {
   position: relative;
   width: min(calc(100vw - 3rem), 1800px);
-  /* `50%` centres on the containing block. Once the rail reserves a gutter
-     on the left, that block's centre sits half the gutter right of the
-     viewport's, and a break-out this wide spills off the right edge —
-     measured at 9px over. Subtracting half the gutter puts it back on the
-     viewport's centre line. */
-  margin-left: calc(50% - var(--rail-extra, 0px) / 2);
+  margin-left: 50%;
   transform: translateX(-50%);
 }
 
@@ -1808,186 +1770,6 @@
   letter-spacing: -0.03em;
   color: var(--ds-dark-ink);
   text-wrap: pretty;
-}
-
-/* ── J2 chapter progress rail ────────────────────────────────────────────
-   Hidden below lg: the guide asks for a compact top indicator on small
-   screens, and a half-height rail crowding a phone is worse than none. */
-.ds-progress {
-  display: none;
-}
-
-/* Was gated at 1440px so the fixed rail could not overlap the reading
-   column. That hid it on 1280, 1341 and 1366 — most laptops — for a
-   component that is keyboard-operable and names every chapter. From
-   1150px the case-study column now reserves a left gutter instead, so
-   the rail has somewhere to be and the label has room to open into. */
-@media (min-width: 1150px) and (max-width: 1439.98px) {
-  .ds-progress {
-    position: fixed;
-    top: 50%;
-    left: 1.25rem;
-    z-index: 20;
-    display: block;
-    transform: translateY(-50%);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity var(--duration-med) ease;
-  }
-
-  .ds-progress.is-active {
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  /* Gutter handled globally below, not here — the rail renders on the
-     home, about, work and components pages too, not only in .ds-scope. */
-}
-
-/* 1440px, not 1180: the reading column maxes out at 85rem (1360px) with
-   32px of its own edge padding baked in, so the column's text starts
-   roughly 32px inset from the viewport edge below ~1424px — any rail
-   left of that overlaps live text. 1440px is the lowest common desktop
-   width that clears this by a working margin; a previous 1500px cutoff
-   was hiding the rail on the most common laptop resolution (1440) for
-   no visible-content reason. Some overlap risk remains for the
-   hover-revealed label specifically at the low end of this range — a
-   much rarer interaction than just seeing the resting dots. */
-@media (min-width: 1440px) {
-  .ds-progress {
-    position: fixed;
-    top: 50%;
-    left: 1.75rem;
-    z-index: 20;
-    display: block;
-    transform: translateY(-50%);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity var(--duration-med) ease;
-  }
-
-  /* Only once a chapter is actually in view — during the hero there is no
-     position to report, and a rail of blank dots is just noise. */
-  .ds-progress.is-active {
-    opacity: 1;
-    pointer-events: auto;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ds-progress {
-    transition: none;
-  }
-}
-
-/* ── The rail's reserved gutter ──────────────────────────────────────
-   The rail is `position: fixed` at the left edge, so any content that
-   reaches the viewport edge runs underneath it. Rather than hide the
-   rail whenever that might happen — which is what kept it off every
-   laptop under 1440px — the text containers reserve the space.
-
-   `6.5rem` clears the 38px pill plus its inset. The subtraction backs
-   that off by however much margin the container already has, so a
-   centred 85rem column on a wide screen is not pushed right for a rail
-   it already clears. `max(0px, ...)` keeps the sum from inverting once
-   the viewport is narrower than the container.
-
-   Applies to text wrappers only. Full-bleed bands keep their bleed;
-   it is `.ds-pull-inner` inside them that insets. */
-@media (min-width: 1150px) {
-  .ds-pull-inner,
-  .ds-cs-column,
-  [class*="max-w-[85rem]"],
-  [class*="max-w-[80rem]"],
-  [class*="max-w-[70rem]"] {
-    /* `--rail-container` is the container's own max-width, so the backing
-       off is measured against the right number. It was hardcoded to 85rem,
-       which meant /work and /about — 80rem and 70rem — were never matched
-       at all and their content still ran under the rail. */
-    /* Published as a variable so full-bleed children can correct for it —
-       they centre on their containing block, and padding on one side moves
-       that centre by half the padding. */
-    --rail-extra: max(0px, calc(6.5rem - max(0px, (100vw - var(--rail-container, 85rem)) / 2) - 2rem));
-    padding-left: calc(2rem + var(--rail-extra));
-  }
-
-  [class*="max-w-[80rem]"] {
-    --rail-container: 80rem;
-  }
-
-  [class*="max-w-[70rem]"] {
-    --rail-container: 70rem;
-  }
-}
-
-.ds-progress ol {
-  /* `.ds-scroll-rail` (same class the /components demo uses) supplies the
-     glass-pill container — flex layout, gap, padding, pill radius. This
-     rule only resets the plain <ol> defaults and must not re-zero the
-     padding/gap `.ds-scroll-rail` sets, or the two rules' equal
-     specificity means declaration order decides and the pill silently
-     loses its own padding. */
-  margin: 0;
-  list-style: none;
-}
-
-.ds-progress-item {
-  position: relative;
-  display: flex;
-  align-items: center;
-  text-decoration: none;
-}
-
-/* Positioned out of flow, not just hidden with opacity — an invisible
-   label still sized its own row in the flex layout, so every row was as
-   wide as its own text and `align-items: center` centered each one
-   independently against that width. The rail's dots ended up staggered
-   sideways instead of aligned in one line, and the whole pill grew to
-   the width of its longest label even though nothing but a dot was ever
-   visible at rest. Taking the label fully out of flow fixes both: every
-   row is exactly as wide as its dot, and the label only ever overlaps
-   content on hover rather than pushing on it. */
-.ds-progress-label {
-  position: absolute;
-  left: calc(100% + 0.7rem);
-  top: 50%;
-  z-index: 1;
-  padding: 0.32rem 0.6rem 0.3rem;
-  border-radius: 999px;
-  /* Solid, not the rail's glass. Without any surface the label printed
-     straight onto live body copy — two sets of words in one place. Glass
-     was not enough either: the soft fill is 34-52% white, so the text
-     underneath still read through it. The rail itself can be glass
-     because it sits over whatever the page is doing; the label has to be
-     legible over a paragraph, so it gets an opaque one. */
-  background: var(--ds-solid-bg);
-  border: 1px solid var(--ds-solid-border);
-  box-shadow: var(--ds-glass-soft-shadow);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.62rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--ink);
-  opacity: 0;
-  pointer-events: none;
-  transform: translate(-4px, -50%);
-  transition:
-    opacity var(--duration-fast) ease,
-    transform var(--duration-fast) ease;
-}
-
-.ds-progress-item:hover .ds-progress-label,
-.ds-progress-item:focus-visible .ds-progress-label {
-  opacity: 1;
-  transform: translate(0, -50%);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ds-progress-label {
-    transition: none;
-    transform: none;
-  }
 }
 
 /* ── E1 reframe mark: flat surface reading → the structure underneath ─── */
@@ -6264,22 +6046,50 @@ html[data-cs-view="summary"] main > .ds-scope > .ds-cs-next {
   color: var(--ink-soft);
 }
 
-/* A hairline in a piece for each step, the gaps marking where one ends and the
-   next begins. The current step fills as you scroll, with a small light at its
+/* A piece for each step, the gaps marking where one ends and the next
+   begins. What is still ahead is dotted, a path not yet walked; what has been
+   read is a solid soft line over it, with rounded ends and a small light at its
    leading edge. */
 .ds-story-seg {
   position: relative;
   flex: 1;
-  height: 2px;
-  border-radius: 1px;
-  background: var(--ds-dot-muted);
+  height: 4px;
+  background-image: radial-gradient(circle, var(--ds-dot-muted) 1.1px, transparent 1.4px);
+  background-size: 6px 4px;
+  background-repeat: repeat-x;
+  background-position: 1px 0;
+}
+
+/* Each piece is also a link or button to its chapter: a taller invisible hit
+   area over the hairline, and a ring round the piece when it has focus. */
+a.ds-story-seg,
+button.ds-story-seg {
+  display: block;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
+.ds-story-seg::before {
+  content: "";
+  position: absolute;
+  inset: -0.75rem -3px;
+}
+
+.ds-story-seg:focus-visible {
+  outline: 2px solid var(--ds-accent);
+  outline-offset: 5px;
 }
 
 .ds-story-seg-fill {
   position: absolute;
-  inset: 0 auto 0 0;
-  border-radius: 1px;
-  background: var(--ds-accent);
+  top: 1px;
+  left: 0;
+  height: 2px;
+  border-radius: 999px;
+  /* A softer teal than the accent, so the bar stays quiet beside the page. */
+  background: color-mix(in oklab, var(--ds-accent) 55%, var(--ds-dot-muted));
   width: clamp(0%, calc((var(--story-p, 0) - var(--i)) * 100%), 100%);
 }
 
@@ -6294,6 +6104,20 @@ html[data-cs-view="summary"] main > .ds-scope > .ds-cs-next {
   background: var(--ds-accent);
   box-shadow: 0 0 0 3px color-mix(in oklab, var(--ds-accent) 22%, transparent);
   transform: translateY(-50%);
+  /* A slow, soft breath in the halo: the reading edge is alive, nothing more. */
+  animation: ds-story-pulse 2.8s ease-in-out infinite;
+}
+
+@keyframes ds-story-pulse {
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in oklab, var(--ds-accent) 8%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-story-seg.is-current .ds-story-seg-fill::after {
+    animation: none;
+  }
 }
 
 .ds-story-chev {
@@ -6655,7 +6479,7 @@ html[data-cs-view="summary"] main > .ds-scope > .ds-cs-next {
   display: none;
 }
 
-/* The chapter bar takes no clicks, but takes the pointer so its hint shows. */
+/* Once shown, the chapter bar takes the pointer: its pieces are links. */
 .ds-chapter-bar.is-shown {
   pointer-events: auto;
 }

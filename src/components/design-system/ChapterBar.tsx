@@ -1,21 +1,23 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { ChapterRef } from "./ChapterProgress";
 import { Hint } from "./primitives/Hint";
 
+export type ChapterRef = { id: string; label: string };
+
 /**
- * Where the reader is in a long case study: a thin line along the foot of the
+ * Where the reader is on a long page (a case study, Home, Work, the kit): a thin line along the foot of the
  * screen with a piece for each chapter, sized by how long that chapter really
  * is, filling as they read, with a small light at the leading edge and the
  * chapter's number and name at its left. The same bar the summaries use at the
  * foot of their story, in the same hairline style.
  *
- * It is feedback, not a control, so it is hidden from assistive technology and
- * takes no clicks; the chapter rail beside the page is the way to jump. It
+ * It is also the way to jump: each piece is a link to its chapter, named on
+ * hover and focus, so the page needs no second chapter control beside it. It
  * appears once the first chapter is reached and goes when the last one ends, so
- * it never sits over the hero or the closing statement. Over a dark band it
- * takes the light colours, as the header does.
+ * it never sits over the hero, the closing statement or the footer, and while hidden its
+ * links are out of the tab order. Over a dark band it takes the light colours,
+ * as the header does.
  *
  * Fills are written straight to the elements on scroll, not through state, so
  * scrolling does not re-render; only a change of chapter does.
@@ -25,8 +27,8 @@ export function ChapterBar({ chapters }: { chapters: ChapterRef[] }) {
   const [shown, setShown] = useState(false);
   const [tone, setTone] = useState<"light" | "dark">("light");
   const fills = useRef<(HTMLSpanElement | null)[]>([]);
-  const segs = useRef<(HTMLSpanElement | null)[]>([]);
-  const bar = useRef<HTMLDivElement>(null);
+  const segs = useRef<(HTMLAnchorElement | null)[]>([]);
+  const bar = useRef<HTMLElement>(null);
 
   useEffect(() => {
     let frame = 0;
@@ -61,7 +63,12 @@ export function ChapterBar({ chapters }: { chapters: ChapterRef[] }) {
       });
       setCurrent((c) => (c === now ? c : now));
       const first = tops[present[0]] as number;
-      setShown(marker >= first && marker < lastEnd);
+      // It also steps aside once the site footer rises to it, so it never
+      // sits over the footer's own line where the last chapter runs to it.
+      const footer = document.querySelector(".site-footer");
+      const barTop = bar.current?.getBoundingClientRect().top ?? window.innerHeight;
+      const overFooter = footer ? footer.getBoundingClientRect().top < barTop + 8 : false;
+      setShown(marker >= first && marker < lastEnd && !overFooter);
 
       const rect = bar.current?.getBoundingClientRect();
       if (rect) {
@@ -85,32 +92,40 @@ export function ChapterBar({ chapters }: { chapters: ChapterRef[] }) {
   }, [chapters]);
 
   return (
-    <Hint label="How far you are through the case study" align="end">
-    <div ref={bar} className={`ds-chapter-bar${shown ? " is-shown" : ""}`} data-tone={tone} aria-hidden="true">
-      <span className="ds-story-count">
+    <nav
+      ref={bar}
+      aria-label="Chapters"
+      className={`ds-chapter-bar${shown ? " is-shown" : ""}`}
+      data-tone={tone}
+      inert={!shown}
+    >
+      <span className="ds-story-count" aria-hidden="true">
         {String(current + 1).padStart(2, "0")} / {String(chapters.length).padStart(2, "0")} · {chapters[current]?.label}
       </span>
       <div className="ds-story-segments">
         {chapters.map((c, i) => (
-          <span
-            key={c.id}
-            ref={(el) => {
-              segs.current[i] = el;
-            }}
-            className="ds-story-seg"
-            style={{ flex: "1 1 0" }}
-          >
-            <span
+          <Hint key={c.id} label={c.label}>
+            <a
+              href={`#${c.id}`}
               ref={(el) => {
-                fills.current[i] = el;
+                segs.current[i] = el;
               }}
-              className="ds-story-seg-fill"
-              style={{ width: "0%" }}
-            />
-          </span>
+              className="ds-story-seg"
+              style={{ flex: "1 1 0" }}
+              aria-label={`${i + 1} of ${chapters.length}: ${c.label}`}
+              aria-current={i === current ? "step" : undefined}
+            >
+              <span
+                ref={(el) => {
+                  fills.current[i] = el;
+                }}
+                className="ds-story-seg-fill"
+                style={{ width: "0%" }}
+              />
+            </a>
+          </Hint>
         ))}
       </div>
-    </div>
-    </Hint>
+    </nav>
   );
 }

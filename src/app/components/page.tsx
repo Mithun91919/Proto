@@ -9,7 +9,7 @@ import { SectionHead } from "@/components/SectionHead";
 import { SectionAnchor } from "@/components/SectionAnchor";
 import { PrintButton } from "@/components/PrintButton";
 import { BackToTop } from "@/components/BackToTop";
-import { ChapterProgress } from "@/components/design-system/ChapterProgress";
+import { ChapterBar } from "@/components/design-system/ChapterBar";
 import { KitGallery, slugOf, kitGroupTitles } from "@/components/design-system/KitGallery";
 import { PullStatement } from "@/components/design-system/PullStatement";
 import { EditorialNumberedRows } from "@/components/design-system/EditorialNumberedRow";
@@ -604,7 +604,7 @@ export default function DesignSystemPage() {
 
   return (
     <div className="ds-scope pb-32">
-      <ChapterProgress chapters={nav.map((item) => ({ id: item.href.slice(1), label: item.label }))} />
+      <ChapterBar chapters={nav.map((item) => ({ id: item.href.slice(1), label: item.label }))} />
       <BackToTop />
       <header className="mx-auto max-w-[70rem] px-5 pt-14 md:px-8">
         <div className="ds-section-rule flex flex-wrap gap-8 pb-5 font-mono text-[0.65rem] uppercase tracking-[0.14em]" style={{ color: "var(--muted)" }}>

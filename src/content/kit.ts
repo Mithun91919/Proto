@@ -53,7 +53,7 @@ export const KIT_GROUPS: KitGroup[] = [
     note: "The shape every case study shares.",
     entries: [
       { file: "CaseStudy", purpose: "The case-study template: hero, evidence cards, chapters, column and the onward cards." },
-      { file: "ChapterProgress", purpose: "The rail of dots at the side that shows which chapter you are in." },
+      { file: "ChapterBar", purpose: "The bar along the foot of a long page: where you are, how far through, and a way to jump to any chapter." },
       { file: "StorySummary", purpose: "The Summary view: a dark opening, the slide deck, then the results." },
       { file: "ScrollStory", purpose: "The slide deck itself: one swipe per slide, with a counter and arrows." },
       { file: "SummaryStory", purpose: "A shorter Summary: problem, solution and role as cards, one key visual, and what changed." },

@@ -5,7 +5,7 @@ import { HeroPortrait } from "@/components/HeroPortrait";
 import { Reveal } from "@/components/Reveal";
 import { SectionAnchor } from "@/components/SectionAnchor";
 import { SectionHead } from "@/components/SectionHead";
-import { ChapterProgress } from "@/components/design-system/ChapterProgress";
+import { ChapterBar } from "@/components/design-system/ChapterBar";
 import { CompactMetricGlyph } from "@/components/design-system/MetricGlyph";
 import { GlassPanel } from "@/components/design-system/primitives/GlassPanel";
 import { getFeaturedProjects, getRangeProjects } from "@/content/projects";
@@ -28,7 +28,7 @@ export default function HomePage() {
 
   return (
     <>
-      <ChapterProgress chapters={CHAPTERS} />
+      <ChapterBar chapters={CHAPTERS} />
 
       <section className="hero-stage">
         <div className="relative z-[1] mx-auto grid w-full max-w-[80rem] gap-12 px-5 pb-12 pt-14 md:grid-cols-[1fr_20rem] md:items-center md:gap-12 md:px-8 md:pb-16 md:pt-20">

@@ -14,8 +14,7 @@ import { getPreviousLink } from "@/content/case-study-pager";
 import { SummaryHero } from "./SummaryHero";
 import { SummaryBlocks } from "./SummaryBlocks";
 import { SummaryCta } from "./SummaryCta";
-import { ChapterProgress, type ChapterRef } from "./ChapterProgress";
-import { ChapterBar } from "./ChapterBar";
+import { ChapterBar, type ChapterRef } from "./ChapterBar";
 import { BackToTop } from "@/components/BackToTop";
 
 /**
@@ -123,7 +122,6 @@ export function CaseStudyShell({
 
   return (
     <article className="ds-scope">
-      {chapters.length > 0 ? <ChapterProgress chapters={chapters} /> : null}
       {chapters.length > 0 ? <ChapterBar chapters={chapters} /> : null}
       <BackToTop />
       {/* The band is the top-level item on the page. The way back, and the

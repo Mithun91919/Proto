@@ -6,7 +6,7 @@ import { Reveal } from "@/components/Reveal";
 import { SectionHead } from "@/components/SectionHead";
 import { WorkEntry } from "@/components/WorkEntry";
 import { WorkCardGrid } from "@/components/WorkCardGrid";
-import { ChapterProgress } from "@/components/design-system/ChapterProgress";
+import { ChapterBar } from "@/components/design-system/ChapterBar";
 import { hasCaseStudyPage } from "@/content/case-study-routes";
 import { getFeaturedProjects, getRangeProjects } from "@/content/projects";
 import { Chip } from "@/components/design-system/primitives/Chip";
@@ -47,7 +47,7 @@ export default function WorkPage() {
   return (
     <>
     <div className="work-page ds-scope mx-auto w-full max-w-[80rem] px-5 py-16 md:px-8 md:py-24">
-      <ChapterProgress chapters={CHAPTERS} />
+      <ChapterBar chapters={CHAPTERS} />
 
       <div className="page-hero hero-in">
         <div className="page-hero-hi" style={{ position: "absolute", right: "2rem", top: "35%", transform: "translateY(-50%)", zIndex: 0, transition: "none", width: "180px", height: "180px", animation: "timeline-stage-reveal 0.4s ease-out both" }}>

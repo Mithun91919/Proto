@@ -1,7 +1,7 @@
 "use client";
 
+import { Hint } from "./primitives/Hint";
 import { Fragment, useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { ChapterProgress } from "./ChapterProgress";
 import { SlideActive } from "./SlideDeck";
 
 /** How long each step is given before the card moves on to the next, in ms: the change itself is about 620. */
@@ -62,7 +62,7 @@ export type StoryStep = {
  * How much scroll each step takes is set by `stepVh`, in screen heights. The
  * step is worked out from how far through the track the reader is, and no scroll
  * is captured or slowed: this is a tall block with a `position: sticky` child.
- * The site's own left-hand rail shows where you are while the card is pinned, and jumps to a step when pressed.
+ * The bar along the foot shows where you are, and jumps to a step when a piece of it is pressed.
  *
  * Every step stays in the page for everyone: the ones not showing are only
  * transparent, not hidden, so a screen reader reads the whole story in order.
@@ -97,7 +97,6 @@ export function ScrollStory({
   snap?: boolean;
 }) {
   const [active, setActive] = useState(0);
-  const [pinned, setPinned] = useState(false);
   const trackRef = useRef<HTMLDivElement>(null);
   /** The step the scroll position points at; the card walks toward it. */
   const targetRef = useRef(0);
@@ -140,9 +139,6 @@ export function ScrollStory({
       const rect = track.getBoundingClientRect();
       const total = rect.height - window.innerHeight;
       const progress = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
-      // The rail is shown only while the card is pinned, so it does not hang over the rest of the page.
-      const inView = rect.top <= window.innerHeight * 0.25 && rect.bottom >= window.innerHeight * 0.75;
-      setPinned((current) => (current === inView ? current : inView));
       // Published for the divider, which fills as you scroll. Written straight to the
       // element, not through state, so scrolling does not re-render the whole story.
       track.style.setProperty("--story-p", String(progress * steps.length));
@@ -289,11 +285,6 @@ export function ScrollStory({
             />
           ))
         : null}
-      <ChapterProgress
-        chapters={steps.map((step, i) => ({ id: `step-${i}`, label: step.label }))}
-        activeId={pinned ? `step-${active}` : null}
-        onSelect={(id) => jumpTo(Number(id.replace("step-", "")))}
-      />
       <div className="ds-story-pin">
         <div className="ds-story-inner">
           <div className="ds-story-stack">
@@ -320,8 +311,8 @@ export function ScrollStory({
           {/* The divider along the bottom: a segment for each step, the current one
               filling as you scroll through it, with a chevron at each end that steps
               back or on, and "Scroll to view" centred above says how to move through the
-              story. The segments are feedback only
-              and hidden from assistive technology; the chevrons are real buttons. */}
+              story. Each segment is a button to its step, named on hover and
+              focus, so the story needs no chapter rail beside it. */}
           <div className="ds-story-progress">
             <span className="ds-story-hint" aria-hidden="true">Scroll to view</span>
             <button
@@ -338,11 +329,20 @@ export function ScrollStory({
             <span className="ds-story-count" aria-hidden="true">
               {String(active + 1).padStart(2, "0")} / {String(steps.length).padStart(2, "0")} · {steps[Math.min(active, last)].label}
             </span>
-            <div className="ds-story-segments" aria-hidden="true">
+            <div className="ds-story-segments">
               {steps.map((step, i) => (
-                <span key={step.label} className={`ds-story-seg${i === active ? " is-current" : ""}`} style={{ "--i": i } as CSSProperties}>
-                  <span className="ds-story-seg-fill" />
-                </span>
+                <Hint key={step.label} label={step.label}>
+                  <button
+                    type="button"
+                    className={`ds-story-seg${i === active ? " is-current" : ""}`}
+                    style={{ "--i": i } as CSSProperties}
+                    onClick={() => jumpTo(i)}
+                    aria-label={`${i + 1} of ${steps.length}: ${step.label}`}
+                    aria-current={i === active ? "step" : undefined}
+                  >
+                    <span className="ds-story-seg-fill" />
+                  </button>
+                </Hint>
               ))}
             </div>
             <button
