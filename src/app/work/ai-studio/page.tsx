@@ -184,6 +184,7 @@ export default function AiStudioPage() {
 
   return (
     <CaseStudyShell
+      closingNote={<ConfidentialNote />}
       slug="ai-studio"
       chapters={CHAPTERS}
       summary={{
@@ -491,17 +492,18 @@ export default function AiStudioPage() {
         <CaseStudySection id="concept">
           <ArtboardCarousel
             layout="split"
-            label="A concept for making a prototype by chat, built in stages and checked against Living Design"
+            label="Describe it in chat, and get a prototype built in stages and checked against Living Design"
             eyebrow="Concept"
-            title="A concept for making a prototype by chat"
+            title="Describe it in chat, and get a prototype built to Living Design"
             description={[
-              "A designer describes a workspace in a prompt, and the screens are built in stages from Living Design, Walmart’s design system, then checked against it as they are made, not afterwards.",
-              "It stayed a concept because of priorities, and the data in it is fictional. The goal was the right skills and agents designers could use to build with any tool.",
+              "A designer describes the screens they need in chat, and Wibey builds them in stages from Living Design, Walmart’s design system, checking each one against it as it is made, not afterwards.",
+              "The aim was to give designers the right skills and agents to build with any tool, so a prototype starts on the design system instead of being corrected afterwards.",
             ]}
             slides={CONCEPT_SLIDES}
           />
           <p className="ds-note mt-6 max-w-[60ch]">
-            How the research led to it is in{" "}
+            It stayed a concept because of priorities, and the data in it is fictional. How the research led to it is
+            in{" "}
             <Link href="/work/design-research" style={{ textDecoration: "underline", textUnderlineOffset: "3px" }}>
               Discovery user research
             </Link>
@@ -558,7 +560,7 @@ export default function AiStudioPage() {
 
       <div className="mt-16 md:mt-20">
         <Reveal>
-          <PullStatement eyebrow="What I believe now" mark="seam" note={<ConfidentialNote />}>
+          <PullStatement eyebrow="What I believe now" mark="seam">
             When everyone can build, the workflow around what they build matters most.
           </PullStatement>
         </Reveal>

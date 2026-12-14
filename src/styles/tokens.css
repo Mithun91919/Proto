@@ -181,14 +181,23 @@
      before its own band had landed, and always below the fold, so nobody
      ever saw it happen. */
   --ds-mark-lead: 520ms;
-  /* The standing loop a mark settles into once it has drawn itself. One
-     period covers a full pass of the highlight plus a rest; `--ds-mark-travel`
-     is the fraction of the period the pass occupies, so the mark spends most
-     of its time still. Marks across the page share this clock, which keeps
-     two in view from beating against each other. */
-  --ds-mark-cycle: 6s;
-  --ds-mark-travel: 0.42;
-  /* Gap between a mark finishing its entrance and starting to loop. */
+  /* ── The motion rule, for every page ──────────────────────
+     1. Things arrive once: a mark or diagram draws itself in when it comes
+        into view, then holds still.
+     2. Lines that connect things carry flow: dots travel along them, from
+        one end to the other, for as long as they are on screen, all at one
+        tempo (`--ds-flow-time` per dot step).
+     3. Dots and tiles themselves never loop: no repeated pulse, breath or
+        drift on a part of a diagram.
+     4. The one "you are here" marker in view (the chapter bar's dot, the
+        lit step of a Summary chain, a chosen option) breathes slowly, on one
+        shared rhythm (`--ds-here-time`), while it is current.
+     5. A cue to act (scroll, next, a hotspot, Say hi) nudges three times,
+        then stops.
+     6. Reduced motion: nothing moves; everything shows its finished state. */
+  --ds-flow-time: 1.2s;
+  --ds-here-time: 2.8s;
+  /* Gap between a mark finishing its entrance and the next beat starting. */
   --ds-mark-settle: 900ms;
 
   /* ── Design system v6 (component library) ──────────────────

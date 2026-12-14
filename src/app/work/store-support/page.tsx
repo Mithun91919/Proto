@@ -101,6 +101,7 @@ export default function StoreSupportPage() {
 
   return (
     <CaseStudyShell
+      closingNote={<ConfidentialNote />}
       slug="store-support"
       summary={{
         title: "Store associate app",
@@ -444,7 +445,7 @@ export default function StoreSupportPage() {
 
       <div className="mt-16 md:mt-20">
         <Reveal>
-          <PullStatement eyebrow="What I believe now" mark="exchange" note={<ConfidentialNote />}>
+          <PullStatement eyebrow="What I believe now" mark="exchange">
             Sometimes the most useful thing a product can do is help someone avoid entering the support system at
             all.
           </PullStatement>

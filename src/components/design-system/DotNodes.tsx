@@ -164,7 +164,7 @@ export function DotGroups({ label, sizes, places }: { label: string; sizes?: num
   const centres = counts.map((_, g): [number, number] =>
     apart ? PLACE_CENTRES[g % PLACE_CENTRES.length] : [17 + 33 * (g % cols), 10 + 16 * Math.floor(g / cols)],
   );
-  const dots: { gx: number; gy: number; dx: number; dy: number; g: number; fx: number; fy: number; fd: number }[] = [];
+  const dots: { gx: number; gy: number; dx: number; dy: number; g: number }[] = [];
   counts.forEach((count, g) => {
     const [cx, cy] = centres[g];
     for (let k = 0; k < count; k++) {
@@ -175,7 +175,12 @@ export function DotGroups({ label, sizes, places }: { label: string; sizes?: num
       const sx = 3 + rand() * 94;
       const sy = 3 + rand() * (height - 6);
       // Each dot drifts its own way for its own time, so the cluster is never in step with itself.
-      dots.push({ gx, gy, dx: sx - gx, dy: sy - gy, g, fx: (rand() - 0.5) * 16, fy: (rand() - 0.5) * 16, fd: 5 + rand() * 3 });
+      dots.push({ gx, gy, dx: sx - gx, dy: sy - gy, g });
+      // Three draws once spent on a drift the dots no longer do, kept so the
+      // seeded layout of every later dot stays exactly where it was.
+      rand();
+      rand();
+      rand();
     }
   });
   return (
@@ -184,7 +189,7 @@ export function DotGroups({ label, sizes, places }: { label: string; sizes?: num
         <span
           key={i}
           className="ds-dg-dot"
-          style={{ "--gx": d.gx.toFixed(2), "--gy": d.gy.toFixed(2), "--dx": d.dx.toFixed(2), "--dy": d.dy.toFixed(2), "--g": d.g, "--fx": `${d.fx.toFixed(1)}px`, "--fy": `${d.fy.toFixed(1)}px`, "--fd": `${d.fd.toFixed(1)}s` } as CSSProperties}
+          style={{ "--gx": d.gx.toFixed(2), "--gy": d.gy.toFixed(2), "--dx": d.dx.toFixed(2), "--dy": d.dy.toFixed(2), "--g": d.g } as CSSProperties}
         />
       ))}
       {apart

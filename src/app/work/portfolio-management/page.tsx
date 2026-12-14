@@ -102,6 +102,7 @@ export default function PortfolioManagementPage() {
 
   return (
     <CaseStudyShell
+      closingNote={<ConfidentialNote />}
       slug="portfolio-management"
       summary={{
         title: "Portfolio Management Platform",
@@ -694,7 +695,7 @@ export default function PortfolioManagementPage() {
 
       <div className="mt-16 md:mt-20">
         <Reveal>
-          <PullStatement eyebrow="What I believe now" mark="seam" note={<ConfidentialNote />}>
+          <PullStatement eyebrow="What I believe now" mark="seam">
             A plan is only as good as its link to the work.
           </PullStatement>
         </Reveal>

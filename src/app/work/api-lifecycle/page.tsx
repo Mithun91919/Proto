@@ -104,6 +104,7 @@ export default function ApiLifecyclePage() {
 
   return (
     <CaseStudyShell
+      closingNote={<ConfidentialNote />}
       slug="api-lifecycle"
       summary={{
         title: "API Lifecycle Platform",
@@ -745,7 +746,7 @@ export default function ApiLifecyclePage() {
 
       <div className="mt-16 md:mt-20">
         <Reveal>
-          <PullStatement eyebrow="What I believe now" mark="seam" note={<ConfidentialNote />}>
+          <PullStatement eyebrow="What I believe now" mark="seam">
             A product is not finished when it ships. It is finished when people use it.
           </PullStatement>
         </Reveal>

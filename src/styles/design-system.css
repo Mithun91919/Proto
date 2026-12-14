@@ -516,7 +516,7 @@
 }
 
 .ds-checklist-item.is-done .ds-checklist-line {
-  animation: ds-checklist-feed 0.9s linear infinite;
+  animation: ds-checklist-feed var(--ds-flow-time) linear infinite;
 }
 
 .ds-checklist-item.is-flagged .ds-checklist-line {
@@ -1659,12 +1659,16 @@
   gap: 1.1rem;
 }
 
+/* The line under the beats: dotted, like every connecting line, and once
+   the beats are in, its dots travel towards the open one. */
 .ds-pull-rail {
   position: absolute;
   left: 5px;
   right: 5px;
-  height: 1px;
-  background: color-mix(in oklab, var(--ds-mint) 30%, transparent);
+  height: 3px;
+  background-image: radial-gradient(circle, color-mix(in oklab, var(--ds-mint) 55%, transparent) 1.1px, transparent 1.35px);
+  background-size: 7px 3px;
+  background-repeat: repeat-x;
 }
 
 .ds-pull-beat {
@@ -1756,10 +1760,11 @@
 
 .ds-pull-seam-join {
   width: 1.6rem;
-  height: 2px;
+  height: 3px;
   margin-inline: 0.4rem;
-  border-radius: 999px;
-  background: color-mix(in oklab, var(--ds-mint) 55%, transparent);
+  background-image: radial-gradient(circle, color-mix(in oklab, var(--ds-mint) 70%, transparent) 1.1px, transparent 1.35px);
+  background-size: 7px 3px;
+  background-repeat: repeat-x;
 }
 
 .ds-pull-text {
@@ -1885,49 +1890,26 @@ main > .ds-scope > .ds-cs-hero > .ds-pull-inner {
   background: color-mix(in oklab, var(--ds-mint) 50%, transparent);
 }
 
-/* The loop performs the reframe: loose dots settling into groups, one
-   cluster after the next, then releasing and starting over. Motion, not
-   decoration — reduced-motion holds the finished, grouped state. */
+/* The reframe performs itself once: loose dots settle into their groups, one
+   group after the next, and stay grouped. The arrow appears as they do.
+   Reduced motion shows the grouped state. */
 @keyframes ds-reframe-settle {
-  0%,
-  8% {
-    opacity: 0.28;
-    transform: scale(0.82);
-  }
-  20%,
-  64% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  82%,
-  100% {
+  from {
     opacity: 0.28;
     transform: scale(0.82);
   }
 }
 
-@keyframes ds-reframe-arrow-cycle {
-  0%,
-  100% {
-    opacity: 0.32;
-    transform: translateY(-2px);
-  }
-  30%,
-  60% {
-    opacity: 1;
-    transform: translateY(1px);
+@keyframes ds-reframe-arrow-in {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
   }
 }
 
-/* On the same clock as the pull-statement marks: it starts once the band is
-   in view (the `Reveal` wrapper's `is-visible`), runs on the shared cycle,
-   and travels its three parts in order the way their loop travels dots. */
 .reveal.is-visible .ds-reframe-group {
-  animation: ds-reframe-settle var(--ds-mark-cycle) ease-in-out 2;
-  animation-delay: calc(
-    var(--ds-mark-lead) + var(--ds-mark-settle) + var(--group-i, 0) * var(--ds-mark-cycle) *
-      var(--ds-mark-travel) / 3
-  );
+  animation: ds-reframe-settle 900ms ease-out backwards;
+  animation-delay: calc(var(--ds-mark-lead) + var(--ds-mark-settle) + var(--group-i, 0) * 420ms);
 }
 
 .ds-reframe-group:nth-child(2) {
@@ -1939,7 +1921,7 @@ main > .ds-scope > .ds-cs-hero > .ds-pull-inner {
 }
 
 .reveal.is-visible .ds-reframe-arrow {
-  animation: ds-reframe-arrow-cycle var(--ds-mark-cycle) ease-in-out 2;
+  animation: ds-reframe-arrow-in 600ms ease-out backwards;
   animation-delay: calc(var(--ds-mark-lead) + var(--ds-mark-settle));
 }
 
@@ -1999,20 +1981,20 @@ main > .ds-scope > .ds-cs-hero > .ds-pull-inner {
   animation-delay: calc(var(--i, 0) * 110ms);
 }
 
-/* The link carries two independent animations on two different properties
-   (transform for the entrance draw-in, background for the sweep below), so
-   neither interrupts the other — this is a comma-separated longhand list,
-   not one animation replacing another. */
+/* The link draws in, then its dots travel towards the next step for as long
+   as the chain is on screen, as every connecting line does. */
 .reveal.is-visible .ds-dotflow-link {
   transform-origin: left center;
-  animation-name: ds-flow-link-in, ds-flow-sweep-link;
-  animation-duration: 380ms, 7s;
-  animation-timing-function: ease-out, ease-in-out;
-  animation-delay:
-    calc(var(--i, 0) * 110ms + 180ms),
-    calc((var(--i, 0) + 0.5) * (7s / var(--n, 5)) + 700ms);
-  animation-iteration-count: 1, 2;
-  animation-fill-mode: backwards, none;
+  animation:
+    ds-flow-link-in 380ms ease-out backwards,
+    ds-flow-travel var(--ds-flow-time) linear infinite;
+  animation-delay: calc(var(--i, 0) * 110ms + 180ms), 700ms;
+}
+
+@keyframes ds-flow-travel {
+  to {
+    background-position-x: 8px;
+  }
 }
 
 @keyframes ds-flow-step-in {
@@ -2028,44 +2010,6 @@ main > .ds-scope > .ds-cs-hero > .ds-pull-inner {
   }
 }
 
-/* ── Sweep ───────────────────────────────────────────────────────────────
-   Replaces a hover-triggered scrub: once the chain has settled in from its
-   entrance, one highlight travels it left to right on a loop — a numeral,
-   then its outgoing connector, then the next numeral — rather than only
-   showing the path taken when a pointer happens to find it. `--n` (set once
-   on the root by DotFlow) divides one shared cycle evenly across however
-   many stages a given usage has, so the timing holds regardless of count.
-   The 700ms base delay lets the entrance finish before the loop starts. */
-.reveal.is-visible .ds-dotflow-numeral {
-  animation: ds-flow-sweep-node 7s ease-in-out 2;
-  animation-delay: calc(var(--i, 0) * (7s / var(--n, 5)) + 700ms);
-}
-
-@keyframes ds-flow-sweep-node {
-  0%,
-  20%,
-  100% {
-    transform: scale(1);
-    filter: brightness(1);
-  }
-  8% {
-    transform: scale(1.16);
-    filter: brightness(1.4);
-  }
-}
-
-@keyframes ds-flow-sweep-link {
-  0%,
-  20%,
-  100% {
-    background-image: radial-gradient(circle, var(--ds-dot-muted) 1.35px, transparent 1.5px);
-    background-color: transparent;
-  }
-  8% {
-    background-image: none;
-    background-color: var(--ds-accent);
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .reveal.is-visible .ds-dotflow-stage,
@@ -3354,17 +3298,8 @@ a:hover .ds-compact-mark .ds-dot {
 .reveal.is-visible .ds-pull-mark .ds-pull-many > span,
 .reveal.is-visible .ds-pull-mark .ds-pull-seam-node,
 .reveal.is-visible .ds-pull-mark .ds-pull-seam-join {
-  animation-name: ds-pull-mark-in, ds-pull-cycle-dot;
-  animation-duration: 460ms, var(--ds-mark-cycle);
-  animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1), ease-in-out;
-  animation-iteration-count: 1, 2;
-  animation-fill-mode: backwards, none;
-  animation-delay:
-    calc(var(--ds-mark-lead) + var(--dot-i, 0) * 34ms),
-    calc(
-      var(--ds-mark-lead) + var(--ds-mark-settle) + var(--dot-i, 0) *
-        var(--ds-mark-cycle) * var(--ds-mark-travel) / var(--mark-n, 10)
-    );
+  animation: ds-pull-mark-in 460ms cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+  animation-delay: calc(var(--ds-mark-lead) + var(--dot-i, 0) * 34ms);
 }
 
 @keyframes ds-pull-mark-in {
@@ -3374,49 +3309,24 @@ a:hover .ds-compact-mark .ds-dot {
   }
 }
 
-/* The bridge is a line rather than a dot, so it arrives by drawing across
-   instead of scaling up from its centre. */
-.reveal.is-visible .ds-pull-mark .ds-pull-bridge,
+/* The seam's joins draw across, then their dots travel on to the next step. */
 .reveal.is-visible .ds-pull-mark .ds-pull-seam-join {
-  animation-name: ds-pull-bridge-in, ds-pull-cycle-join;
   transform-origin: left center;
+  animation:
+    ds-pull-bridge-in 460ms cubic-bezier(0.2, 0.7, 0.3, 1) backwards,
+    ds-pull-rail-flow var(--ds-flow-time) linear infinite;
+  animation-delay: calc(var(--ds-mark-lead) + var(--dot-i, 0) * 34ms), calc(var(--ds-mark-lead) + 600ms);
 }
 
-/* The seam's joins start their loop after its nodes have filled, with the
-   nodes, so the highlight travels node, join, node as one pass. */
-.reveal.is-visible .ds-pull-mark .ds-pull-seam-join {
-  animation-delay:
-    calc(var(--ds-mark-lead) + var(--dot-i, 0) * 34ms),
-    calc(
-      var(--ds-mark-lead) + var(--ds-mark-settle) + 1.45s + var(--dot-i, 0) * var(--ds-mark-cycle) *
-        var(--ds-mark-travel) / var(--mark-n, 10)
-    );
-}
-
-/* The rhythm's last beat is an open ring, so its loop lifts the ring's own
-   line rather than relying on a brightness change over nothing. */
-@keyframes ds-pull-cycle-open {
-  0%,
-  11%,
-  100% {
-    transform: scale(1);
-    border-color: color-mix(in oklab, var(--ds-mint) 70%, transparent);
-  }
-  4.5% {
-    transform: scale(1.28);
-    border-color: var(--ds-mint);
-  }
-}
-
-.reveal.is-visible .ds-pull-mark .ds-pull-beat.is-open {
-  animation-name: ds-pull-mark-in, ds-pull-cycle-open;
-}
-
-/* The bridge is the one element whose loop is not a lift. It is a dotted
-   line standing for a gap being crossed, so the highlight fills it solid
-   and drains again — the crossing itself, not a dot getting brighter. */
+/* The bridge is the one connecting line among the marks, so it is the one
+   part that keeps moving: once drawn, its dots travel from the first cluster
+   to the second, as every connecting line on the site does. */
 .reveal.is-visible .ds-pull-mark .ds-pull-bridge {
-  animation-name: ds-pull-bridge-in, ds-pull-cycle-bridge;
+  transform-origin: left center;
+  animation:
+    ds-pull-bridge-in 460ms cubic-bezier(0.2, 0.7, 0.3, 1) backwards,
+    ds-pull-flow var(--ds-flow-time) linear infinite;
+  animation-delay: calc(var(--ds-mark-lead) + var(--dot-i, 0) * 34ms), calc(var(--ds-mark-lead) + 600ms);
 }
 
 @keyframes ds-pull-bridge-in {
@@ -3426,69 +3336,25 @@ a:hover .ds-compact-mark .ds-dot {
   }
 }
 
-/* ── Standing loop ───────────────────────────────────────────────────────
-   Once a mark has drawn itself it restates its claim twice: one highlight
-   travels it in `--dot-i` order, the mark rests for the remainder of the
-   cycle, and after the second pass it stays still. Every mark runs this,
-   the seam after its nodes have filled and the reframe mark on the same
-   cycle.
+.reveal.is-visible .ds-pull-mark .ds-pull-rail {
+  animation: ds-pull-rail-flow var(--ds-flow-time) linear calc(var(--ds-mark-lead) + 600ms) infinite;
+}
 
-   There is no per-mark choreography here and there does not need to be.
-   `--dot-i` was already authored as the meaning order — cluster, bridge,
-   cluster for `connection`; the one before the many for `exchange`; node,
-   join, node for `seam`; beats left to right for `rhythm` — so travelling
-   in that order re-enacts each mark's own sentence without the CSS knowing
-   which mark it is on. `--mark-n` (set by the component) is the number of
-   positions, so the pass takes the same share of the cycle whatever the
-   count.
-
-   Rest is the point: at the default 0.42 travel the highlight has crossed
-   and gone within ~2.5s of a 6s period, so a reader sees a slow pulse
-   rather than something permanently in motion. */
-@keyframes ds-pull-cycle-dot {
-  0%,
-  11%,
-  100% {
-    transform: scale(1);
-    filter: brightness(1);
-  }
-  4.5% {
-    transform: scale(1.28);
-    filter: brightness(1.5);
+@keyframes ds-pull-rail-flow {
+  to {
+    background-position-x: 7px;
   }
 }
 
-@keyframes ds-pull-cycle-join {
-  0%,
-  11%,
-  100% {
-    filter: brightness(1);
-  }
-  4.5% {
-    filter: brightness(1.55);
+@keyframes ds-pull-flow {
+  to {
+    background-position-x: 9px;
   }
 }
 
-@keyframes ds-pull-cycle-bridge {
-  0%,
-  11%,
-  100% {
-    background-image: radial-gradient(circle, var(--ds-mint) 1.4px, transparent 1.55px);
-    background-color: transparent;
-  }
-  4.5% {
-    background-image: none;
-    background-color: var(--ds-mint);
-  }
-}
-
-/* Seam nodes: open, then filled, in order, and they stay filled.
-   The shared standing loop lifts a dot and lets it fall back, which says
-   "here" and not "done". A step in a seam is finished when the join to the
-   next is made, so each node draws open (the shared entrance) and then fills
-   once, a beat after the one before, and holds. The joins keep the shared
-   pulse. Ends filled, so the rest state and reduced motion both read as
-   finished. */
+/* Seam nodes: open, then filled, in order, and they stay filled. A step in a
+   seam is finished when the join to the next is made, so each node draws
+   open and then fills once, a beat after the one before, and holds. */
 @keyframes ds-pull-seam-fill {
   from {
     background-color: transparent;
@@ -3503,23 +3369,16 @@ a:hover .ds-compact-mark .ds-dot {
 }
 
 .reveal.is-visible .ds-pull-mark .ds-pull-seam-node {
-  animation-name: ds-pull-mark-in, ds-pull-seam-fill, ds-pull-cycle-dot;
-  animation-duration: 460ms, 520ms, var(--ds-mark-cycle);
-  animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1), ease-out, ease-in-out;
-  animation-iteration-count: 1, 1, 2;
-  animation-fill-mode: backwards, backwards, none;
+  animation:
+    ds-pull-mark-in 460ms cubic-bezier(0.2, 0.7, 0.3, 1) backwards,
+    ds-pull-seam-fill 520ms ease-out backwards;
   animation-delay:
     calc(var(--ds-mark-lead) + var(--dot-i, 0) * 34ms),
-    calc(var(--ds-mark-lead) + var(--ds-mark-settle) + var(--dot-i, 0) * 110ms),
-    /* The shared loop begins once the last node has filled (the fills end
-       about 1.4s after the settle), so the two never lift a node at once. */
-    calc(
-      var(--ds-mark-lead) + var(--ds-mark-settle) + 1.45s + var(--dot-i, 0) * var(--ds-mark-cycle) *
-        var(--ds-mark-travel) / var(--mark-n, 10)
-    );
+    calc(var(--ds-mark-lead) + var(--ds-mark-settle) + var(--dot-i, 0) * 110ms);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .reveal.is-visible .ds-pull-mark .ds-pull-rail,
   .reveal.is-visible .ds-pull-mark .ds-pull-beat,
   .reveal.is-visible .ds-pull-mark .ds-pull-bridge,
   .reveal.is-visible .ds-pull-mark .ds-pull-one,
@@ -5236,6 +5095,7 @@ html.cs-view-changing .site-dock {
   100% { box-shadow: 0 0 0 5px color-mix(in oklab, var(--ds-accent) 16%, transparent); }
 }
 
+/* The "you are here" breath, on the same rhythm as the chapter bar's dot. */
 @keyframes ds-dn-breathe {
   0%, 100% { box-shadow: 0 0 0 5px color-mix(in oklab, var(--ds-accent) 16%, transparent); }
   50% { box-shadow: 0 0 0 10px color-mix(in oklab, var(--ds-accent) 6%, transparent); }
@@ -5266,8 +5126,8 @@ html.cs-view-changing .site-dock {
 
 /* Joined, from apart: the dots start where the scattered row had them, move
    into one line, light, and only then do the links draw. Then a pulse runs the
-   chain from the goal to the work, again and again, lighting each dot it
-   passes: the traceability the platform is for. */
+   chain from the goal to the work, again and again: the traceability the
+   platform is for. */
 .ds-dn.is-connected:not(.has-active) .ds-dn-node:nth-child(5n + 1) { --sy: 0; }
 .ds-dn.is-connected:not(.has-active) .ds-dn-node:nth-child(5n + 2) { --sy: 4.8rem; }
 .ds-dn.is-connected:not(.has-active) .ds-dn-node:nth-child(5n + 3) { --sy: 1.45rem; }
@@ -5287,9 +5147,7 @@ html.cs-view-changing .site-dock {
 }
 
 .ds-slide.is-active .ds-dn.is-connected:not(.has-active) .ds-dn-dot {
-  animation:
-    ds-dn-light 500ms ease-out 1100ms both,
-    ds-dn-ping 4s linear calc(2.8s + var(--i) * 0.4s) 2;
+  animation: ds-dn-light 500ms ease-out 1100ms both;
 }
 
 .ds-slide.is-active .ds-dn.is-connected:not(.has-active) .ds-dn-node:not(:last-child)::after {
@@ -5297,7 +5155,9 @@ html.cs-view-changing .site-dock {
 }
 
 .ds-slide.is-active .ds-dn.is-connected:not(.has-active)::after {
-  animation: ds-dn-run 4s linear 2.6s 2;
+  /* The chain is a connecting line, so its light keeps running from the goal
+     to the work while the slide is shown; the dots themselves stay still. */
+  animation: ds-dn-run 4s linear 2.6s infinite;
 }
 
 /* A place in the chain: a pulse runs from the goal to the lit dot, lights the
@@ -5324,7 +5184,7 @@ html.cs-view-changing .site-dock {
 .ds-slide.is-active .ds-dn.has-active .ds-dn-node.is-active .ds-dn-dot {
   animation:
     ds-dn-ping 900ms ease-out calc(550ms + var(--i) * 450ms) both,
-    ds-dn-breathe 2.6s ease-in-out calc(1.6s + var(--i) * 450ms) 3;
+    ds-dn-breathe var(--ds-here-time) ease-in-out calc(1.6s + var(--i) * 450ms) infinite;
 }
 
 /* One dot, two groups: the links grow out from the middle, then the dots on
@@ -5351,7 +5211,7 @@ html.cs-view-changing .site-dock {
 .ds-slide.is-active .ds-dt .ds-dt-dots .ds-dn-dot:nth-child(3) { animation-delay: 1.5s; }
 
 .ds-slide.is-active .ds-dt .ds-dt-me {
-  animation: ds-dn-breathe 2.6s ease-in-out 1.8s 3;
+  animation: ds-dn-breathe var(--ds-here-time) ease-in-out 1.8s infinite;
 }
 
 /* ── Dot groups ────────────────────────────────────────────────────────────
@@ -5409,20 +5269,12 @@ html.cs-view-changing .site-dock {
   from { opacity: 0; }
 }
 
-/* The dots drift, each its own way and for its own time, so the work feels loose
-   and unsettled. A few passes, then rest: nothing in the system loops for ever. */
-@keyframes ds-dg-float {
-  50% { transform: translate(calc(-50% + var(--fx, 0px)), calc(-50% + var(--fy, 0px))); }
-}
-
 .ds-slide.is-active .ds-dg.is-apart .ds-dg-label {
   animation: ds-dg-appear 600ms ease-out calc(250ms + var(--g) * 260ms) both;
 }
 
 .ds-slide.is-active .ds-dg.is-apart .ds-dg-dot {
-  animation:
-    ds-dg-appear 600ms ease-out calc(250ms + var(--g) * 260ms) both,
-    ds-dg-float var(--fd, 6s) ease-in-out calc(700ms + var(--g) * 260ms) 5;
+  animation: ds-dg-appear 600ms ease-out calc(250ms + var(--g) * 260ms) both;
 }
 
 .ds-slide.is-active .ds-dg-dot {
@@ -5470,7 +5322,7 @@ html.cs-view-changing .site-dock {
 }
 
 .ds-slide.is-active .ds-dc-option.is-chosen .ds-dn-dot {
-  animation: ds-dn-breathe 2.6s ease-in-out 1.2s 3;
+  animation: ds-dn-breathe var(--ds-here-time) ease-in-out 1.2s infinite;
 }
 
 /* ── Points arrive one after another ───────────────────────────────────────
@@ -5751,10 +5603,22 @@ html.cs-view-changing .site-dock {
   padding-block: clamp(3rem, 7vw, 5.5rem);
 }
 
-/* Straight after a closing statement the band above already carries its own
-   bottom padding, so this one starts close to it rather than doubling the gap. */
+/* The closing statement and More work read as one dark block: the statement
+   opens a little tighter, and the two meet with one modest gap (about 3rem)
+   rather than two full paddings stacked, so the pair fits on one screen. */
+.ds-scope > div:has(> .reveal > .ds-pull):has(+ .ds-cs-summary-cta + .ds-pager-band) .ds-pull-inner {
+  padding-top: clamp(2.5rem, 5.5vw, 4rem);
+  padding-bottom: clamp(1rem, 2vw, 1.5rem);
+}
+
 .ds-scope > div:has(> .reveal > .ds-pull) + .ds-cs-summary-cta + .ds-pager-band {
-  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+  padding-top: clamp(1rem, 2vw, 1.5rem);
+}
+
+/* What the page leaves out, as the last quiet line under the links. */
+.ds-closing-note {
+  margin-top: 2.5rem;
+  font-size: 0.95rem;
 }
 
 .ds-pager-band::before {
@@ -6105,7 +5969,7 @@ button.ds-story-seg {
   box-shadow: 0 0 0 3px color-mix(in oklab, var(--ds-accent) 22%, transparent);
   transform: translateY(-50%);
   /* A slow, soft breath in the halo: the reading edge is alive, nothing more. */
-  animation: ds-story-pulse 2.8s ease-in-out infinite;
+  animation: ds-story-pulse var(--ds-here-time) ease-in-out infinite;
 }
 
 @keyframes ds-story-pulse {
@@ -6560,7 +6424,7 @@ button.ds-story-seg {
   /* The dots travel along each line into the hub: every part's data ends up
      in one place. Each line starts at the hub, so a growing offset moves the
      dots towards it. Staggered, so it reads as five feeds, not one pulse. */
-  animation: ds-hub-feed 1.6s linear infinite;
+  animation: ds-hub-feed var(--ds-flow-time) linear infinite;
   animation-delay: calc(var(--i, 0) * -0.3s);
 }
 
@@ -6764,11 +6628,11 @@ button.ds-story-seg {
 /* The dots travel out from each tile towards the stop and go no further:
    each tool sends its data out, and none of it crosses the gap. */
 .ds-scatter-stub:first-child {
-  animation: ds-scatter-out-right 1.2s linear infinite;
+  animation: ds-scatter-out-right var(--ds-flow-time) linear infinite;
 }
 
 .ds-scatter-stub:last-child {
-  animation: ds-scatter-out-left 1.2s linear infinite;
+  animation: ds-scatter-out-left var(--ds-flow-time) linear infinite;
 }
 
 @keyframes ds-scatter-out-right {

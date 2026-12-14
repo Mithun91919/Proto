@@ -73,6 +73,7 @@ export default function SupplyChainOperationsPage() {
 
   return (
     <CaseStudyShell
+      closingNote={<ConfidentialNote />}
       slug="supply-chain-operations"
       summary={{
         title: "Supply Chain Operations Platform",
@@ -421,7 +422,7 @@ export default function SupplyChainOperationsPage() {
 
       <div className="mt-16 md:mt-20">
         <Reveal>
-          <PullStatement eyebrow="What I believe now" mark="rhythm" note={<ConfidentialNote />}>
+          <PullStatement eyebrow="What I believe now" mark="rhythm">
             Sometimes lower engagement is the better experience.
           </PullStatement>
         </Reveal>

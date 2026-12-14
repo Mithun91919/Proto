@@ -97,6 +97,7 @@ export default function DependencyHealthPage() {
 
   return (
     <CaseStudyShell
+      closingNote={<ConfidentialNote />}
       slug="dependency-health"
       summary={{
         title: "Dependency Health Platform",
@@ -524,7 +525,7 @@ export default function DependencyHealthPage() {
 
       <div className="mt-16 md:mt-20">
         <Reveal>
-          <PullStatement eyebrow="What I believe now" mark="seam" note={<ConfidentialNote />}>
+          <PullStatement eyebrow="What I believe now" mark="seam">
             A status should always say what to do next, not only what is wrong.
           </PullStatement>
         </Reveal>

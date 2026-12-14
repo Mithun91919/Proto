@@ -7,8 +7,9 @@ import Link from "next/link";
  * promises nothing about the real product names or figures, because that is
  * not the page's to promise.
  *
- * Passed as `note` to the closing `PullStatement`, where it reads as the
- * quiet line under the claim rather than as a block of its own.
+ * Passed as `closingNote` to `CaseStudyShell`, which sets it as the last quiet
+ * line of the page, under the next-project links, so the closing statement
+ * above ends on its claim.
  */
 export function ConfidentialNote() {
   return (

@@ -68,10 +68,15 @@ export function CaseStudyShell({
   evidenceMetricsLabel,
   evidenceMetrics,
   summary,
+  closingNote,
   children,
 }: {
   hero: HeroProps;
   next: NextProps;
+  /** A quiet line at the very end, under the next-project links: what the page
+      leaves out, and a way to ask. Kept off the closing statement so the
+      statement ends on its claim. */
+  closingNote?: ReactNode;
   /** Ids must match the `id` on each `CaseStudySection`. */
   chapters?: ChapterRef[];
   /** Drives the platform / craft rows in the hero meta, and the metrics
@@ -176,6 +181,7 @@ export function CaseStudyShell({
                 Keep reading
               </h2>
               <NextProjectNav {...next} previous={slug ? getPreviousLink(slug) : undefined} />
+              {closingNote ? <p className="ds-pull-note ds-closing-note">{closingNote}</p> : null}
             </Reveal>
           </section>
         </div>

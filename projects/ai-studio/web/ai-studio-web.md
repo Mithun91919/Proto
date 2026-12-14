@@ -100,13 +100,13 @@ Diagram: one dashed Workspace boundary holding agents, MCPs, skills, APIs, proto
 
 Clips: 1. Everything in one place (a builder's own workspace holds their artifacts, filtered by type, with their chat sessions beside them; Recents and Shared with me gather work from every workspace). 2. A workspace, its people and its work. 3. Find anything across workspaces.
 
-## Concept: A concept for making a prototype by chat
+## Concept: Describe it in chat, and get a prototype built to Living Design
 
-A designer describes a workspace in a prompt, and the screens are built in stages from Living Design, Walmart's design system, then checked against it as they are made, not afterwards.
+A designer describes the screens they need in chat, and Wibey builds them in stages from Living Design, Walmart's design system, checking each one against it as it is made, not afterwards.
 
-It stayed a concept because of priorities, and the data in it is fictional. The goal was the right skills and agents designers could use to build with any tool.
+The aim was to give designers the right skills and agents to build with any tool, so a prototype starts on the design system instead of being corrected afterwards.
 
-Two clips from the research page ("Watch it build", "Check it against Living Design"). Link back: how the research led to it is in Discovery user research.
+Two clips from the research page ("Watch it build", "Check it against Living Design"). Note under the clips: It stayed a concept because of priorities, and the data in it is fictional. How the research led to it is in Discovery user research.
 
 ## The coded prototype (band)
 
