@@ -172,13 +172,9 @@ export function CaseStudyShell({
           <section aria-labelledby="keep-reading">
             <Reveal>
               <span className="ds-pull-dots" aria-hidden />
-              <p className="ds-eyebrow ds-pull-eyebrow">More work</p>
-              <h2
-                id="keep-reading"
-                className="display-title mb-10 md:mb-12"
-                style={{ fontSize: "clamp(1.8rem, 3vw, 2.4rem)", lineHeight: 1.15 }}
-              >
-                Keep reading
+              {/* The small label is the section's heading: the cards say the rest. */}
+              <h2 id="keep-reading" className="ds-eyebrow ds-pull-eyebrow mb-8! md:mb-10!">
+                More work
               </h2>
               <NextProjectNav {...next} previous={slug ? getPreviousLink(slug) : undefined} />
               {closingNote ? <p className="ds-pull-note ds-closing-note">{closingNote}</p> : null}
