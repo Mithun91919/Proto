@@ -249,7 +249,7 @@ export default function AboutPage() {
                     href="https://www.instagram.com/the_humble_beee/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[var(--accent-deep)] underline underline-offset-4"
+                    className="-my-1 inline-block py-1 text-[var(--accent-deep)] underline underline-offset-4"
                   >
                     @the_humble_beee ↗
                   </a>

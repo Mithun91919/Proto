@@ -23,10 +23,12 @@ export function SpecList({
 }: SpecListProps) {
   return (
     <dl className="max-w-[480px]">
+      {/* A rule sits under every row but the last, so the list ends clean on
+          the section's own boundary instead of doubling it. */}
       {facts.map((f, index) => (
         <div
           key={f.label}
-          className={`grid items-baseline gap-6 py-[1.125rem] ${valueFirst ? "grid-cols-[1fr_110px]" : "grid-cols-[110px_1fr]"} ${index > 0 ? "ds-rule" : ""}`}
+          className={`grid items-baseline gap-6 py-[1.125rem] first:pt-0 last:pb-0 ${valueFirst ? "grid-cols-[1fr_110px]" : "grid-cols-[110px_1fr]"} ${index < facts.length - 1 ? "ds-rule" : ""}`}
         >
           <dt
             className={`ds-eyebrow ${valueFirst ? "order-2 text-right" : ""}`}
