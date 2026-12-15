@@ -44,7 +44,7 @@ export function SummaryCta() {
                   The decisions, the screens and what changed along the way.
                 </p>
                 <span
-                  className="ds-arrow mt-6 text-xl transition-transform duration-300 group-hover:translate-x-1"
+                  className="ds-arrow mt-6 self-end text-xl transition-transform duration-300 group-hover:translate-x-1"
                   style={{ color: "var(--accent-deep)" }}
                 >
                   <Chevron />
@@ -70,7 +70,7 @@ export function SummaryCta() {
                   Every project, from consumer apps to enterprise platforms.
                 </p>
                 <span
-                  className="ds-arrow mt-6 text-xl transition-transform duration-300 group-hover:translate-x-1"
+                  className="ds-arrow mt-6 self-end text-xl transition-transform duration-300 group-hover:translate-x-1"
                   style={{ color: "var(--accent-deep)" }}
                 >
                   <Chevron />

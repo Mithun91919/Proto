@@ -38,7 +38,7 @@ export type WorkCard = {
  */
 export function WorkCardGrid({ items }: { items: WorkCard[] }) {
   return (
-    <div className="ds-scope mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="ds-scope mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((item, index) => {
         const card = (
           <GlassPanel
@@ -91,7 +91,11 @@ export function WorkCardGrid({ items }: { items: WorkCard[] }) {
                       </Chip>
                     ))}
                   </ul>
-                  <span className="ds-arrow text-xl" style={{ color: "var(--accent-deep)" }}>
+                  {/* The chevron shares the tags' row, at its right end. */}
+                  <span
+                    className="ds-arrow text-xl transition-transform duration-300 group-hover:translate-x-1"
+                    style={{ color: "var(--accent-deep)" }}
+                  >
                     <Chevron />
                   </span>
                 </div>

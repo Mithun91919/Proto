@@ -124,7 +124,7 @@ export default function HomePage() {
                   enterprise platforms.
                 </p>
                 <span
-                  className="ds-arrow mt-6 text-xl transition-transform duration-300 group-hover:translate-x-1"
+                  className="ds-arrow mt-6 self-end text-xl transition-transform duration-300 group-hover:translate-x-1"
                   style={{ color: "var(--accent-deep)" }}
                 >
                   <Chevron />
@@ -151,7 +151,7 @@ export default function HomePage() {
                   {yearsActive} years, from designing screens to designing the workflows behind them.
                 </p>
                 <span
-                  className="ds-arrow mt-6 text-xl transition-transform duration-300 group-hover:translate-x-1"
+                  className="ds-arrow mt-6 self-end text-xl transition-transform duration-300 group-hover:translate-x-1"
                   style={{ color: "var(--accent-deep)" }}
                 >
                   <Chevron />

@@ -102,10 +102,9 @@ export function FeaturedWorkCard({ project }: { project: Project }) {
             {project.title}
           </h3>
           <p className="body-sm mt-2.5 max-w-[46ch] flex-1 text-[var(--ink-soft)]">{project.summary}</p>
-          <MetricRow project={project} max={2} className="mt-6" />
-          {/* Tags moved up onto the artwork, so this row carries the
-              affordance alone. */}
-          <div className="mt-5 flex items-center justify-end">
+          {/* The chevron shares the figures' row, at its right end. */}
+          <div className="mt-6 flex items-center justify-between gap-4">
+            <MetricRow project={project} max={2} className="flex-1" />
             <span
               className="ds-arrow text-xl transition-transform duration-300 group-hover:translate-x-1"
               style={{ color: "var(--accent-deep)" }}

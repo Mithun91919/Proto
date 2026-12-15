@@ -763,9 +763,11 @@ a {
 /* Every section on the Work page opens the same way — one dotted rule, an
    eyebrow, a heading, an optional lede — so the page reads as one rhythm
    instead of six differently-dressed blocks. */
+/* Section breaks match About's: the content above, a gap, the boundary line,
+   a gap, the next eyebrow. */
 .work-section {
-  margin-top: 3.5rem;
-  padding-top: 2.25rem;
+  margin-top: 4rem;
+  padding-top: 3rem;
 }
 
 /* Work is an index, not a case study. Keep its type scale deliberately compact:
@@ -853,8 +855,8 @@ a {
 
 @media (min-width: 768px) {
   .work-section {
-    margin-top: 4.5rem;
-    padding-top: 2.75rem;
+    margin-top: 5rem;
+    padding-top: 3.5rem;
   }
 }
 

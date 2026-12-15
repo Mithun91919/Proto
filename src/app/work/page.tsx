@@ -144,7 +144,7 @@ export default function WorkPage() {
             edge so it reads as a deliberate mark rather than a hairline
             that ran out. Not on the first row; the section head is already
             its boundary. */}
-        <div className="mt-12 flex flex-col gap-20 md:mt-14 md:gap-28">
+        <div className="mt-12 flex flex-col gap-20 md:gap-28">
           {[...featured, ...more].map((project, index) => (
             <div key={project.slug} data-group={workGroup(project.domain)}>
               <Reveal delay={index * 70}>
