@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
 import { GlassPanel } from "@/components/design-system/primitives/GlassPanel";
 import { Chip } from "@/components/design-system/primitives/Chip";
-import { Chevron } from "@/components/Chevron";
+import { GoArrow } from "@/components/Chevron";
 
 export type WorkCard = {
   id: string;
@@ -96,7 +96,7 @@ export function WorkCardGrid({ items }: { items: WorkCard[] }) {
                     className="ds-arrow text-xl transition-transform duration-300 group-hover:translate-x-1"
                     style={{ color: "var(--accent-deep)" }}
                   >
-                    <Chevron />
+                    <GoArrow />
                   </span>
                 </div>
               ) : (

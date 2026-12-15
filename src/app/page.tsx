@@ -17,7 +17,7 @@ const CHAPTERS = [
 ];
 import { CAREER_START, earlierWork } from "@/content/work-page";
 import { collectFilterOptions } from "@/content/work-filters";
-import { Chevron } from "@/components/Chevron";
+import { Chevron, GoArrow } from "@/components/Chevron";
 
 export default function HomePage() {
   const allFeatured = getFeaturedProjects();
@@ -32,7 +32,7 @@ export default function HomePage() {
       <ChapterBar chapters={CHAPTERS} />
 
       <section className="hero-stage">
-        <div className="relative z-[1] mx-auto grid w-full max-w-[80rem] gap-12 px-5 pb-16 pt-14 md:grid-cols-[1fr_20rem] md:items-center md:gap-12 md:px-8 md:pb-16 md:pt-20">
+        <div className="relative z-[1] mx-auto grid w-full max-w-[80rem] gap-12 px-5 pb-16 pt-14 md:grid-cols-[1fr_20rem] md:items-center md:gap-12 md:px-8 md:pb-20 md:pt-20">
           <div className="hero-in">
             <h1 className="display-title display-name mt-6 text-[var(--ink)]">
               Mithun Raju
@@ -64,7 +64,7 @@ export default function HomePage() {
 
       <section
         id="work"
-        className="mx-auto w-full max-w-[80rem] px-5 py-16 md:px-8 md:py-24"
+        className="mx-auto w-full max-w-[80rem] px-5 py-16 md:px-8 md:py-20"
       >
         <SectionHead
           eyebrow="Case studies"
@@ -97,7 +97,7 @@ export default function HomePage() {
           fork in the road it is. */}
       <section
         id="more-work"
-        className="mx-auto w-full max-w-[80rem] px-5 py-16 md:px-8 md:py-24 ds-section-boundary"
+        className="mx-auto w-full max-w-[80rem] px-5 py-16 md:px-8 md:py-20 ds-section-boundary"
       >
         <SectionHead
           eyebrow="Where to next"
@@ -119,16 +119,19 @@ export default function HomePage() {
                 >
                   All the case studies
                 </h3>
-                <p className="body-sm mt-3 flex-1" style={{ color: "var(--ink-soft)" }}>
-                  {totalCaseStudies} case studies across {domains.length} domains, from consumer apps to
-                  enterprise platforms.
-                </p>
-                <span
-                  className="ds-arrow mt-6 self-end text-xl transition-transform duration-300 group-hover:translate-x-1"
-                  style={{ color: "var(--accent-deep)" }}
-                >
-                  <Chevron />
-                </span>
+                {/* The chevron shares the description's row, at its right end. */}
+                <div className="mt-3 flex flex-1 items-end justify-between gap-6">
+                  <p className="body-sm" style={{ color: "var(--ink-soft)" }}>
+                    {totalCaseStudies} case studies across {domains.length} domains, from consumer apps to
+                    enterprise platforms.
+                  </p>
+                  <span
+                    className="ds-arrow text-xl transition-transform duration-300 group-hover:translate-x-1"
+                    style={{ color: "var(--accent-deep)" }}
+                  >
+                    <GoArrow />
+                  </span>
+                </div>
               </GlassPanel>
             </Link>
           </Reveal>
@@ -147,15 +150,18 @@ export default function HomePage() {
                 >
                   How I got here
                 </h3>
-                <p className="body-sm mt-3 flex-1" style={{ color: "var(--ink-soft)" }}>
-                  {yearsActive} years, from designing screens to designing the workflows behind them.
-                </p>
-                <span
-                  className="ds-arrow mt-6 self-end text-xl transition-transform duration-300 group-hover:translate-x-1"
-                  style={{ color: "var(--accent-deep)" }}
-                >
-                  <Chevron />
-                </span>
+                {/* The chevron shares the description's row, at its right end. */}
+                <div className="mt-3 flex flex-1 items-end justify-between gap-6">
+                  <p className="body-sm" style={{ color: "var(--ink-soft)" }}>
+                    {yearsActive} years, from designing screens to designing the workflows behind them.
+                  </p>
+                  <span
+                    className="ds-arrow text-xl transition-transform duration-300 group-hover:translate-x-1"
+                    style={{ color: "var(--accent-deep)" }}
+                  >
+                    <GoArrow />
+                  </span>
+                </div>
               </GlassPanel>
             </Link>
           </Reveal>

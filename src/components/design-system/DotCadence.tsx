@@ -42,7 +42,7 @@ function Track({ days, tone }: { days: number[]; tone: "muted" | "accent" }) {
  */
 export function DotCadence({ before, after }: DotCadenceProps) {
   return (
-    <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-[1fr_auto_1fr]">
+    <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-[1fr_auto_1fr]">
       <GlassPanel variant="soft" className="rounded-2xl p-7">
         <p className="ds-eyebrow" style={{ color: "var(--muted)" }}>
           Before

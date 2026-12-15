@@ -217,7 +217,7 @@ export default function AboutPage() {
       {PARTS.map((part) => (
         <Fragment key={part.heading}>
         <section
-          className="mt-16 ds-section-boundary pt-12 md:mt-20 md:pt-14"
+          className="mt-16 ds-section-boundary pt-16 md:mt-24"
         >
           <GlyphSectionRow glyph={part.glyph} heading={part.heading}>
             {part.paragraphs.map((p) =>
@@ -261,7 +261,7 @@ export default function AboutPage() {
 
         {/* The qualifications sit just before the part about life outside work: a quiet note, not a turn in the story. */}
         {part.heading === "I think out loud." ? (
-          <section className="mt-16 ds-section-boundary pt-12 md:mt-20 md:pt-14">
+          <section className="mt-16 ds-section-boundary pt-16 md:mt-24">
             <GlyphSectionRow glyph="time" heading="Where I studied.">
               <SpecList facts={EDUCATION} valueFirst accentLabel />
             </GlyphSectionRow>

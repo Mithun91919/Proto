@@ -9,7 +9,7 @@ import { glyphForMetric, type MetricMarkName } from "@/components/design-system/
 import type { Project, ProjectMetric } from "@/content/projects";
 import { orgLogo } from "@/content/work-page";
 import { projectPlatforms } from "@/content/work-filters";
-import { Chevron } from "@/components/Chevron";
+import { GoArrow } from "@/components/Chevron";
 
 /**
  * Which of the five system shapes (see design-system C · Dot language) a
@@ -109,7 +109,7 @@ export function FeaturedWorkCard({ project }: { project: Project }) {
               className="ds-arrow text-xl transition-transform duration-300 group-hover:translate-x-1"
               style={{ color: "var(--accent-deep)" }}
             >
-              <Chevron />
+              <GoArrow />
             </span>
           </div>
         </div>

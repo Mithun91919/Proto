@@ -60,7 +60,7 @@ export const KIT_GROUPS: KitGroup[] = [
       { file: "PullStatement", purpose: "A dark full-width statement, for a constraint or what I believe now." },
       { file: "EditorialNumberedRow", purpose: "The What I learned cards, each led by a dot icon." },
       { file: "NoteCard", purpose: "A side note with its own label, such as where the work went next." },
-      { file: "Chevron", purpose: "The go-to mark on every link and button that takes you somewhere, and on the paging buttons." },
+      { file: "Chevron", purpose: "The go-to marks: the chevron on buttons and paging, the drawn arrow on link cards." },
       { file: "ConfidentialNote", purpose: "The last line of a confidential case study, under More work: what was left out, and a way to ask." },
       { file: "DecisionRecord", purpose: "A decision, the options weighed, and why one was chosen." },
       { file: "ReframeBlock", purpose: "The moment the project's argument changed, used once at most." },

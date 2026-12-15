@@ -763,11 +763,11 @@ a {
 /* Every section on the Work page opens the same way — one dotted rule, an
    eyebrow, a heading, an optional lede — so the page reads as one rhythm
    instead of six differently-dressed blocks. */
-/* Section breaks match About's: the content above, a gap, the boundary line,
-   a gap, the next eyebrow. */
+/* Section breaks match every page's: 160px on desktop, 128px on phones,
+   with the boundary line between the two gaps. */
 .work-section {
   margin-top: 4rem;
-  padding-top: 3rem;
+  padding-top: 4rem;
 }
 
 /* Work is an index, not a case study. Keep its type scale deliberately compact:
@@ -855,8 +855,8 @@ a {
 
 @media (min-width: 768px) {
   .work-section {
-    margin-top: 5rem;
-    padding-top: 3.5rem;
+    margin-top: 6rem;
+    padding-top: 4rem;
   }
 }
 
@@ -2575,7 +2575,16 @@ a.say-hi-card:hover .say-hi-card-go {
 }
 
 
-/* The go-to chevron sits on the text's line, at the text's size. */
+/* The go-to chevron (buttons) and arrow (cards) sit on the text's line, at
+   the text's size. */
+.go-arrow {
+  display: inline-block;
+  flex: none;
+  width: 1.05em;
+  height: 0.8em;
+  vertical-align: -0.06em;
+}
+
 .chevron {
   display: inline-block;
   flex: none;

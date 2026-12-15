@@ -5,7 +5,7 @@ import { setCaseStudyView } from "@/components/caseStudyView";
 import { Reveal } from "@/components/Reveal";
 import { CompactMetricGlyph } from "./MetricGlyph";
 import { GlassPanel } from "./primitives/GlassPanel";
-import { Chevron } from "@/components/Chevron";
+import { GoArrow } from "@/components/Chevron";
 
 /**
  * The way out of the summary: shown only while a case study is read as its
@@ -40,15 +40,18 @@ export function SummaryCta() {
                 >
                   Read the full case study
                 </h3>
-                <p className="body-sm mt-3 flex-1" style={{ color: "var(--ink-soft)" }}>
-                  The decisions, the screens and what changed along the way.
-                </p>
-                <span
-                  className="ds-arrow mt-6 self-end text-xl transition-transform duration-300 group-hover:translate-x-1"
-                  style={{ color: "var(--accent-deep)" }}
-                >
-                  <Chevron />
-                </span>
+                {/* The chevron shares the description's row, at its right end. */}
+                <div className="mt-3 flex flex-1 items-end justify-between gap-6">
+                  <p className="body-sm" style={{ color: "var(--ink-soft)" }}>
+                    The decisions, the screens and what changed along the way.
+                  </p>
+                  <span
+                    className="ds-arrow text-xl transition-transform duration-300 group-hover:translate-x-1"
+                    style={{ color: "var(--accent-deep)" }}
+                  >
+                    <GoArrow />
+                  </span>
+                </div>
               </GlassPanel>
             </button>
           </Reveal>
@@ -66,15 +69,18 @@ export function SummaryCta() {
                 >
                   All the case studies
                 </h3>
-                <p className="body-sm mt-3 flex-1" style={{ color: "var(--ink-soft)" }}>
-                  Every project, from consumer apps to enterprise platforms.
-                </p>
-                <span
-                  className="ds-arrow mt-6 self-end text-xl transition-transform duration-300 group-hover:translate-x-1"
-                  style={{ color: "var(--accent-deep)" }}
-                >
-                  <Chevron />
-                </span>
+                {/* The chevron shares the description's row, at its right end. */}
+                <div className="mt-3 flex flex-1 items-end justify-between gap-6">
+                  <p className="body-sm" style={{ color: "var(--ink-soft)" }}>
+                    Every project, from consumer apps to enterprise platforms.
+                  </p>
+                  <span
+                    className="ds-arrow text-xl transition-transform duration-300 group-hover:translate-x-1"
+                    style={{ color: "var(--accent-deep)" }}
+                  >
+                    <GoArrow />
+                  </span>
+                </div>
               </GlassPanel>
             </Link>
           </Reveal>

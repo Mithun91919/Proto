@@ -423,7 +423,7 @@ export function CaseStudySection({
     <section
       id={id}
       className={`scroll-mt-28 ${
-        boundary ? "ds-section-boundary mt-20 pt-16 md:mt-24" : "mt-16 md:mt-20"
+        boundary ? "ds-section-boundary mt-16 pt-16 md:mt-24" : "mt-16 md:mt-20"
       } ${className}`.trim()}
     >
       {boundary ? <DrawOnView /> : null}

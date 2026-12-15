@@ -20,7 +20,7 @@ export function EditorialNumberedRows({ rows }: EditorialNumberedRowsProps) {
   // One lesson takes the full width, with its text held to a readable measure.
   const cols = rows.length === 1 ? "" : rows.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3";
   return (
-    <div className={`grid grid-cols-1 gap-5 ${cols}`}>
+    <div className={`grid grid-cols-1 gap-6 ${cols}`}>
       {rows.map((row) => (
         <div
           key={row.title}

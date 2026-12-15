@@ -8,7 +8,7 @@ type DecisionRecordProps = {
 /** E3 · Decision record — shows judgment instead of a wall of explorations. */
 export function DecisionRecord({ optionA, chosen }: DecisionRecordProps) {
   return (
-    <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+    <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
       <GlassPanel variant="soft" className="rounded-2xl p-7">
         <p className="ds-eyebrow">Option A</p>
         <h3 className="display-title mt-3" style={{ fontSize: "1.3rem" }}>

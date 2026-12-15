@@ -26,3 +26,27 @@ export function Chevron({
     </svg>
   );
 }
+
+/**
+ * The go-to mark on a link card: a drawn arrow at the chevron's stroke weight,
+ * sized to the text around it. Buttons keep the chevron.
+ */
+export function GoArrow({ className, style }: { className?: string; style?: CSSProperties }) {
+  return (
+    <svg
+      viewBox="0 0 16 12"
+      fill="none"
+      aria-hidden
+      className={`go-arrow${className ? ` ${className}` : ""}`}
+      style={style}
+    >
+      <path
+        d="M1.5 6H14.5M10 1.5L14.5 6L10 10.5"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}

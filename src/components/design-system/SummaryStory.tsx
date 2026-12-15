@@ -28,7 +28,7 @@ export type SummaryCarousel = {
 /** The three marks, in the order the beats come: the problem, what was built, what I did. */
 const BEAT_GLYPHS: MetricMarkName[] = ["people", "modules", "workflow"];
 
-const SECTION = "mt-16 ds-section-boundary pt-12 md:mt-20 md:pt-14";
+const SECTION = "mt-16 ds-section-boundary pt-16 md:mt-24";
 
 /**
  * What a case study's summary shows under its opener: the problem, the

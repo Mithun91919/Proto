@@ -15,7 +15,7 @@ import { PullStatement } from "@/components/design-system/PullStatement";
 import { EditorialNumberedRows } from "@/components/design-system/EditorialNumberedRow";
 import { NoteCard } from "@/components/design-system/NoteCard";
 import { ConfidentialNote } from "@/components/design-system/ConfidentialNote";
-import { Chevron } from "@/components/Chevron";
+import { Chevron, GoArrow } from "@/components/Chevron";
 import { TypeSpecimen } from "./TypeSpecimen";
 import { DecisionRecord } from "@/components/design-system/DecisionRecord";
 import { ReframeBlock } from "@/components/design-system/ReframeBlock";
@@ -212,7 +212,7 @@ function examples(): Record<string, ReactNode> {
           See the work <Chevron className="ml-2" />
         </a>
         <span className="text-xl" style={{ color: "var(--accent-deep)" }}>
-          <Chevron />
+          <GoArrow />
         </span>
       </span>
     ),
@@ -711,8 +711,8 @@ export default function DesignSystemPage() {
             Buttons
           </h3>
           <p className="body-sm mt-3 max-w-[60ch]" style={{ color: "var(--ink-soft)" }}>
-            Every button is a fully rounded pill. A link or button that takes you somewhere ends in the chevron;
-            arrows (→) are kept for flow inside diagrams, such as Before → After.
+            Every button is a fully rounded pill. Buttons end in the chevron; link cards end in the drawn arrow;
+            text arrows (→) are kept for flow inside diagrams, such as Before → After.
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <a href="#top" className="button button-primary">
