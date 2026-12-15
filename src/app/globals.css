@@ -2329,6 +2329,19 @@ a.say-hi-card:hover .say-hi-card-go {
   .contact-wordmark-slot {
     display: none;
   }
+
+  /* The portrait's wrapper stays in the hero grid even with the portrait
+     hidden, and its row gap pushed Selected work further down than every
+     other section break. Drop the empty slot on phones. */
+  .hero-stage .ds-hint:has(> .hero-portrait) {
+    display: none;
+  }
+
+  /* On a phone "All work" waits until after the cards: browse first, then
+     the way on. The link under the grid takes its place (Home, see page.tsx). */
+  #work .section-head-action > .section-head-link {
+    display: none;
+  }
 }
 
 /* ── Phones: stacked metrics, the Résumé in one column, touch-sized links. ── */
@@ -2567,4 +2580,15 @@ a.say-hi-card:hover .say-hi-card-go {
   width: 0.45em;
   height: 0.7em;
   vertical-align: -0.04em;
+}
+
+/* "All work" under the featured grid, on phones only. */
+.section-foot-link {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .section-foot-link {
+    display: inline-flex;
+  }
 }

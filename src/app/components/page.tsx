@@ -16,6 +16,7 @@ import { EditorialNumberedRows } from "@/components/design-system/EditorialNumbe
 import { NoteCard } from "@/components/design-system/NoteCard";
 import { ConfidentialNote } from "@/components/design-system/ConfidentialNote";
 import { Chevron } from "@/components/Chevron";
+import { TypeSpecimen } from "./TypeSpecimen";
 import { DecisionRecord } from "@/components/design-system/DecisionRecord";
 import { ReframeBlock } from "@/components/design-system/ReframeBlock";
 import { FullWidthStatement } from "@/components/design-system/FullWidthStatement";
@@ -88,11 +89,6 @@ const SWATCHES = [
   { name: "Dark ground", token: "--ds-dark", hex: "#0C1F26" },
 ];
 
-const TYPE = [
-  { role: "Display", family: "Sora", variable: "var(--font-display)", sample: "A standing schedule, not a one-off basket", size: "1.9rem" },
-  { role: "Text", family: "Instrument Sans", variable: "var(--font-sans)", sample: "Each result shows the stages a service runs in and how widely it is used.", size: "1.05rem" },
-  { role: "Labels", family: "IBM Plex Mono", variable: "var(--font-mono)", sample: "WHAT CHANGED · 20K+ APIS ONBOARDED", size: "0.8rem" },
-];
 
 /** What the kit is, how it works, and the rule behind it. */
 const HOW_IT_WORKS: { glyph: MetricMarkName; title: string; detail: string }[] = [
@@ -709,16 +705,7 @@ export default function DesignSystemPage() {
           <h3 className="display-title mt-12" style={{ fontSize: "1.25rem" }}>
             Type
           </h3>
-          <div className="mt-2">
-            {TYPE.map((t) => (
-              <div key={t.role} className="grid grid-cols-1 gap-2 border-t py-5 md:grid-cols-[16rem_1fr] md:gap-10" style={{ borderColor: "var(--ds-solid-border)" }}>
-                <p className="font-mono text-[0.72rem] uppercase tracking-[0.1em]" style={{ color: "var(--muted)" }}>
-                  {t.role} · {t.family}
-                </p>
-                <p style={{ fontFamily: t.variable, fontSize: t.size, lineHeight: 1.3, color: "var(--ink)" }}>{t.sample}</p>
-              </div>
-            ))}
-          </div>
+          <TypeSpecimen />
 
           <h3 className="display-title mt-12" style={{ fontSize: "1.25rem" }}>
             Buttons

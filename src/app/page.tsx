@@ -32,7 +32,7 @@ export default function HomePage() {
       <ChapterBar chapters={CHAPTERS} />
 
       <section className="hero-stage">
-        <div className="relative z-[1] mx-auto grid w-full max-w-[80rem] gap-12 px-5 pb-12 pt-14 md:grid-cols-[1fr_20rem] md:items-center md:gap-12 md:px-8 md:pb-16 md:pt-20">
+        <div className="relative z-[1] mx-auto grid w-full max-w-[80rem] gap-12 px-5 pb-16 pt-14 md:grid-cols-[1fr_20rem] md:items-center md:gap-12 md:px-8 md:pb-16 md:pt-20">
           <div className="hero-in">
             <h1 className="display-title display-name mt-6 text-[var(--ink)]">
               Mithun Raju
@@ -83,6 +83,9 @@ export default function HomePage() {
             </Reveal>
           ))}
         </div>
+        <Link href="/work" className="section-foot-link button button-secondary mt-8 w-full">
+          All work <Chevron className="ml-2" />
+        </Link>
       </section>
 
       {/* Was a Supply Chain Operations spotlight — a single project singled
@@ -101,7 +104,7 @@ export default function HomePage() {
           title="Every project, and the career behind it."
         />
 
-        <div className="ds-scope mt-10 grid gap-6 sm:grid-cols-2">
+        <div className="ds-scope mt-12 grid gap-8 sm:grid-cols-2">
           <Reveal delay={60} className="h-full">
             <Link href="/work" className="group block h-full no-underline">
               <GlassPanel variant="lift" hoverLift className="ds-stagger flex h-full flex-col rounded-2xl p-8">
