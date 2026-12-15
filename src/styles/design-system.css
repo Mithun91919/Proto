@@ -5408,7 +5408,7 @@ html.cs-view-changing .site-dock {
 .ds-results-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 1.5rem;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -5578,10 +5578,18 @@ html.cs-view-changing .site-dock {
 }
 
 
+/* The results open and close on the site's section break: 160px on desktop,
+   128px on phones, to the story band above and the end cards below. */
 .ds-story-results {
   max-width: 85rem;
   margin: 0 auto;
-  padding: clamp(3rem, 8vh, 6rem) clamp(1.25rem, 2.5vw, 2rem) clamp(4rem, 10vh, 7rem);
+  padding: 8rem clamp(1.25rem, 2.5vw, 2rem);
+}
+
+@media (min-width: 768px) {
+  .ds-story-results {
+    padding-block: 10rem;
+  }
 }
 
 /* The summary's closing pair of cards: the same container as the results above it, so

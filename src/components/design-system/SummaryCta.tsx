@@ -19,7 +19,7 @@ export function SummaryCta() {
       {/* The results above sit in their own container, not the rail-padded one, so
           this does too: the same left edge as the results. */}
       <div className="ds-cs-summary-cta-inner">
-        <div className="ds-scope grid gap-6 sm:grid-cols-2">
+        <div className="ds-scope grid gap-6 sm:grid-cols-2 sm:gap-8">
           <Reveal delay={60} className="ds-cs-full-card h-full">
             <button
               type="button"
