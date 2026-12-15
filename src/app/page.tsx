@@ -188,7 +188,7 @@ export default function HomePage() {
                   Résumé <Chevron className="ml-2" />
                 </Link>
                 <a href="mailto:mithraj14@gmail.com" className="button button-secondary">
-                  Email
+                  Email <Chevron className="ml-2" />
                 </a>
               </div>
             </SectionAnchor>

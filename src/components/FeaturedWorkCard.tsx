@@ -79,7 +79,8 @@ export function FeaturedWorkCard({ project }: { project: Project }) {
                 </Chip>
               ))}
             </ul>
-            <Chip>{project.timeframe}</Chip>
+            {/* Phones keep the tags only, so the row stays one line on the artwork. */}
+            <Chip className="max-md:hidden!">{project.timeframe}</Chip>
           </div>
         </div>
         <div className="ds-stagger flex flex-1 flex-col p-7">
