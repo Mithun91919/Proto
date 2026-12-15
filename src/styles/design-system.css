@@ -6688,3 +6688,15 @@ button.ds-story-seg {
     display: none;
   }
 }
+
+/* Phones: the results' words sit 40px above the figures, and the figures
+   stack one to a row so each number fits on one line. */
+@media (max-width: 767px) {
+  .ds-story-results .ds-slide-grid {
+    gap: 2.5rem;
+  }
+
+  .ds-results-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
