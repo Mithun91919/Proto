@@ -157,7 +157,8 @@ export function WorkEntry({ project, reverse = false, emphasis = "full" }: WorkE
                 </Chip>
               ))}
             </ul>
-            <Chip>{project.timeframe}</Chip>
+            {/* Phones keep the tags only, so the row stays one line on the artwork. */}
+            <Chip className="max-md:hidden!">{project.timeframe}</Chip>
           </div>
         </div>
       </div>
