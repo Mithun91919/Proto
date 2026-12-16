@@ -40,6 +40,13 @@ export type Archetype = {
   /** The observed behaviour that separates this type from the others. */
   behaviour: string;
   /**
+   * The role's need as one user story: "As {as}, I want {want}, so that
+   * {soThat}." When set, the card opens on it in place of the behaviour line.
+   * Keep `want` a requirement, not the feature built for it, and take
+   * `soThat` from the friction the research recorded.
+   */
+  story?: { as: string; want: string; soThat: string };
+  /**
    * Sub-categories of a broad role, shown as chips under the behaviour — for
    * a role that is really a family ("Builder": designer, product manager…)
    * where naming the members is the point. Leave it off for a role that is
@@ -426,7 +433,15 @@ export function ArchetypeCards({
             </span>
             {a.side ? <Chip className="ds-arch-side">{a.side}</Chip> : null}
           </div>
-          <p className="ds-arch-behaviour">{a.behaviour}</p>
+          {a.story ? (
+            <p className="ds-arch-behaviour ds-arch-story">
+              <span className="ds-arch-story-lead">As</span> {a.story.as},{" "}
+              <span className="ds-arch-story-lead">I want</span> {a.story.want},{" "}
+              <span className="ds-arch-story-lead">so that</span> {a.story.soThat}.
+            </p>
+          ) : (
+            <p className="ds-arch-behaviour">{a.behaviour}</p>
+          )}
           {a.roles?.length ? (
             <ul className="ds-arch-roles" aria-label={`${a.name} includes`}>
               {a.roles.map((role) => (

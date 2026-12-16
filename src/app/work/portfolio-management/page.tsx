@@ -57,6 +57,11 @@ const ARCHETYPES: Archetype[] = [
     name: "Consumers",
     side: "Reads it",
     behaviour: "Engineers, engineering managers and executive leaders. They look things up and read across people, products and initiatives.",
+    story: {
+      as: "an engineer, engineering manager or leader",
+      want: "to find people, products and initiatives in one place",
+      soThat: "I’m not piecing an answer together across platforms",
+    },
     wants: [
       "Find the information in one place, and search that finds it.",
       "Create a product or an initiative through one standard workflow.",
@@ -72,6 +77,11 @@ const ARCHETYPES: Archetype[] = [
     name: "Contributors",
     side: "Keeps it right",
     behaviour: "Data quality champions and finance managers. They put information in, keep it accurate, and approve changes.",
+    story: {
+      as: "a data quality champion or finance manager",
+      want: "one process for approving changes",
+      soThat: "mistakes don’t need manual follow-ups",
+    },
     wants: [
       "One process for approvals, not email, Slack and in-person conversations.",
       "Make and correct changes to pillars and business structures, and see them land.",

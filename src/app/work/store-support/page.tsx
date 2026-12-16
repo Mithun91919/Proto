@@ -60,6 +60,11 @@ const ARCHETYPES: Archetype[] = [
     name: "Store associate",
     side: "Finds it",
     behaviour: "Finds the fault on the floor, mid-shift, and has to fix it or report it from where they stand.",
+    story: {
+      as: "a store associate on the floor, mid-shift",
+      want: "to keep the equipment working, and raise the right ticket when I can’t",
+      soThat: "I don’t have to find a manager and a desktop to report a fault",
+    },
     wants: [
       "Keep all the equipment in working order.",
       "Raise the right ticket, with enough information in it.",
@@ -74,6 +79,11 @@ const ARCHETYPES: Archetype[] = [
     name: "Support desk",
     side: "Receives it",
     behaviour: "Receives what associates raise, and sends a technician to deal with it.",
+    story: {
+      as: "someone on the support desk",
+      want: "reports that arrive with the detail, the location and what was already tried",
+      soThat: "technicians go only where a technician is needed",
+    },
     wants: [
       "Reports that arrive with the detail, the location and what was already tried.",
       "Technicians sent only where a technician is needed.",

@@ -59,6 +59,11 @@ const ARCHETYPES: Archetype[] = [
     name: "Engineer",
     side: "Consumer",
     behaviour: "Finds, evaluates and consumes existing APIs.",
+    story: {
+      as: "an engineer using other teams’ APIs",
+      want: "to judge whether a service fits before I write code against it",
+      soThat: "I’m not searching scattered, out-of-date documentation",
+    },
     wants: [
       "Judge whether a service fits before writing any code against it.",
       "Subscribe without leaving the path they’re on.",
@@ -73,6 +78,11 @@ const ARCHETYPES: Archetype[] = [
     name: "Architect",
     side: "Provider",
     behaviour: "Defines, publishes and evolves API contracts.",
+    story: {
+      as: "an architect who publishes API contracts",
+      want: "to change a published contract without breaking the teams on it",
+      soThat: "a change doesn’t have to go out as an org-wide email",
+    },
     wants: [
       "Work the spec directly, or have the schema drawn for them.",
       "Change a published contract without breaking the teams on it.",

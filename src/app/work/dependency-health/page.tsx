@@ -57,6 +57,11 @@ const ARCHETYPES: Archetype[] = [
     name: "Engineer",
     side: "Fixes it",
     behaviour: "Works in the repository: sees which libraries are outdated, and raises the pull requests that clear them.",
+    story: {
+      as: "an engineer who owns a repository",
+      want: "to see what my repository owes and how far behind it is",
+      soThat: "library problems surface early, not late",
+    },
     wants: [
       "See what their repository owes, and how far behind it is.",
       "Raise a pull request to fix it, and follow it through.",
@@ -70,6 +75,11 @@ const ARCHETYPES: Archetype[] = [
     name: "Engineering manager",
     side: "Answers for it",
     behaviour: "Reads across teams: where the outdated libraries are, and which teams are furthest behind.",
+    story: {
+      as: "an engineering manager",
+      want: "a view of outdated libraries across my teams",
+      soThat: "rework doesn’t surface close to a release",
+    },
     wants: [
       "A bird’s-eye view of outdated libraries across their teams.",
       "See which teams need attention, and how remediation is moving.",

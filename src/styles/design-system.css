@@ -4007,6 +4007,13 @@ a:hover .ds-compact-mark .ds-dot {
   margin-top: 0.85rem;
 }
 
+/* A role's need as one user story: the lead-ins carry the shape, so they sit
+   in ink and the rest stays in the card's softer body colour. */
+.ds-arch-story .ds-arch-story-lead {
+  color: var(--ink);
+  font-weight: 600;
+}
+
 /* Four-point sparkle, the AI marker, beside a role's name. */
 .ds-arch-sparkle {
   display: inline-block;

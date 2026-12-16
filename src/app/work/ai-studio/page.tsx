@@ -89,6 +89,11 @@ const WHO: Archetype[] = [
     name: "Builders",
     sparkle: true,
     behaviour: "With AI, anyone can build, with or without code. Engineers, designers and product managers all can.",
+    story: {
+      as: "an engineer, designer or product manager building with AI",
+      want: "to turn an idea into something that works",
+      soThat: "I’m not explaining my context again each time",
+    },
     roles: ["Engineer", "Designer", "Product manager"],
     wants: [
       "Turn an idea into something that works",

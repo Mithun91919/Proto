@@ -53,6 +53,11 @@ const ARCHETYPES: Archetype[] = [
     name: "Customer",
     side: "Subscribes",
     behaviour: "A household that has already decided what it needs each week, and wants it to arrive without rebuilding the basket.",
+    story: {
+      as: "a household with the same needs each week",
+      want: "to set a schedule once and change a single day",
+      soThat: "I’m not rebuilding the basket for every order",
+    },
     wants: [
       "Set a schedule once, then change one day rather than the whole subscription.",
       "Know before committing whether bb daily reaches their address.",
@@ -66,6 +71,11 @@ const ARCHETYPES: Archetype[] = [
     name: "Operations team",
     side: "Delivers it",
     behaviour: "Six roles coordinate stock arriving, packing, shipments and doorstep delivery inside a narrow morning window.",
+    story: {
+      as: "one of the six roles moving stock to the doorstep",
+      want: "an accurate picture of what has arrived, what is packed and what still has to move",
+      soThat: "the morning doesn’t run on paperwork and manual handoffs",
+    },
     wants: [
       "An app that opens on their own work, in the terms they already use.",
       "An accurate picture of what has arrived, what is packed and what still has to move.",

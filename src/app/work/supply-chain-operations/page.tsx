@@ -47,6 +47,11 @@ const ARCHETYPES: Archetype[] = [
   {
     name: "Operations user",
     behaviour: "Uses one or more of the 139 modules in their supply chain work, and opens the platform to reach a tool, not to spend time in it.",
+    story: {
+      as: "an operations user",
+      want: "to get back to the few modules I use, quickly",
+      soThat: "a tool I open twenty times a day doesn’t sit beside one I open twice a year",
+    },
     wants: [
       "Get back to the few modules they use, quickly.",
       "Find a module they only need now and then without remembering where it lives.",
