@@ -323,7 +323,9 @@ export function CaseStudyChapter({
         </div>
         {/* Real text columns rather than a two-cell grid, so the shape holds
             whatever number of paragraphs a chapter carries. */}
-        <div className={`mt-9${fullWidth ? "" : " md:columns-2 md:gap-16"}`}>
+        {/* Whole class names, so Tailwind finds them: a class glued to a
+            template expression ("mt-9${…}") is never generated. */}
+        <div className={fullWidth ? "mt-9" : "mt-9 md:columns-2 md:gap-16"}>
           {body.map((paragraph) => (
             <p
               key={paragraph}

@@ -238,7 +238,7 @@ export default function BbDailyPage() {
           <CaseStudyChapter
             layout="stacked"
             eyebrow="What customers said"
-            heading="Reviews of the existing app named where ordering broke down"
+            heading="Households wanted a standing order they could change, but the existing app made changes hard and lost their basket when an order failed."
             body={[
               "Modifying an order was hard. A low wallet balance changed an order with no notification. After a failed order there was no way back to the items already selected.",
             ]}

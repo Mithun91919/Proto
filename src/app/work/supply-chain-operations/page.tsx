@@ -193,7 +193,7 @@ export default function SupplyChainOperationsPage() {
           <CaseStudyChapter
             layout="stacked"
             eyebrow="A crowded front door"
-            heading="The homepage had become a bottleneck"
+            heading="Operations users needed to reach their tools fast, but 139 modules sat on one page that treated every role the same."
             body={[
               "The landing page was never meant to be a destination. It was the front door to operational tools people needed to do their jobs.",
               "Tools had been added over time without enough structure around them, and the whole cost of that landed on one screen — four problems at once, each of them a different reason someone could not reach their tool.",

@@ -219,7 +219,7 @@ export default function PortfolioManagementPage() {
           <CaseStudyChapter
             layout="stacked"
             eyebrow="In pieces"
-            heading="The work’s data was spread across many tools and resources"
+            heading="Everyone needed one view of what the organisation funds, but it lived in five tools that nothing joined."
             figure={{
               value: "3",
               label: "whiteboarding sessions",

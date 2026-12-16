@@ -17,7 +17,7 @@ I co-led the redesign of the platform's information architecture, navigation, an
 
 [MEDIA - HERO: RECONSTRUCTED REDESIGNED LANDING PAGE / NAVIGATION]
 
-## The homepage had become a bottleneck
+## Operations users needed to reach their tools fast, but 139 modules sat on one page that treated every role the same.
 
 The landing page was never meant to be a destination. It was the front door to operational tools people needed to do their jobs.
 
