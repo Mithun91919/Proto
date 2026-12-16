@@ -1714,8 +1714,11 @@ a {
     line-height: 1.34;
   }
 
+  /* A touch of word spacing, so the tight display type still reads as two
+     words ("Mithun Raju", not "MithunRaju") to a résumé parser. */
   .resume-name {
     font-size: 21pt;
+    word-spacing: 0.08em;
   }
 
   /* Printed (and so in the PDF an ATS reads), headings drop the wide

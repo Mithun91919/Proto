@@ -24,21 +24,20 @@ export const resume = {
     { label: "mithun-raju.vercel.app", href: "https://mithun-raju.vercel.app" },
   ],
   summary:
-    "Senior UX designer with 11 years across consumer apps, commerce and enterprise. I design platforms that replace several tools with one, from first idea to release, and I prototype in code with Cursor and Claude Code.",
+    "Senior UX designer with 11 years across consumer apps, commerce and enterprise. I lead design on platforms that replace several tools with one, from first idea to release, and I prototype in code with Cursor and Claude Code.",
   roles: [
     {
       org: "Walmart Global Tech",
       place: "Bengaluru",
       titles: [
-        { title: "UX Designer → Senior UX Designer", dates: "Aug 2020 – present" },
+        { title: "Senior UX Designer (promoted from UX Designer in 2022)", dates: "Aug 2020 – present (6 yrs)" },
       ],
-      scope:
-        "Design owner for enterprise platforms and developer tools, from first idea to release, across five products.",
       bullets: [
-        "Enterprise portfolio platform (2023–2026). Sole designer. Ran three whiteboarding sessions of 12 people each, then replaced four external tools with one platform that links goals, initiatives, products and people, and persuaded three product managers to plan for the whole product. Worked a sprint ahead of three engineering teams, with weekly reviews and a monthly all-hands. 800+ hours a week reclaimed, per the product managers, and about $100K a year in average licence cost saved.",
-        "API lifecycle platform (2022–2025). Owned the design direction for one platform to discover, design, test and govern APIs, built as one product, not three. 20K+ APIs onboarded and 60% less developer time spent defining API contracts.",
-        "Dependency health platform (2025–2026). Turned a requested dashboard into one that acts: it starts the upgrade and assigns a flag to a person. Team migration fell from 3 days to about 2 hours, with 40% fewer library issues in releases.",
-        "Earlier at Walmart. Designed the landing page, sign-in and navigation for the supply chain platform, testing navigation models with users (139 tools, 62% less time on the landing page), and designed the store associate support app (tickets closed in 1 day, from 3).",
+        "Enterprise portfolio platform (2023–2026), where Walmart’s product organisation plans what it funds and sees the work behind it. Sole designer. Ran three whiteboarding sessions with stakeholders, persuaded three product managers to plan one platform instead of fixing each tool, and designed a sprint ahead of three engineering teams. 6K+ monthly users, 800+ hours a week reclaimed (per the product managers) and about $100K a year saved in licence costs.",
+        "AI builder platform (2026–present), Walmart’s internal platform where engineers, designers and product managers build with AI. Co-designed it with a staff designer, owning workspaces, the API workbench and tester, and AIPDLC, which turns raw information into PRDs, specs and Jira tickets. Moved the approach from button-led flows to conversation design, so builders are guided to a usable output.",
+        "API lifecycle platform (2022–2025), where Walmart engineers find, design, test and govern APIs. Led its design direction and pushed to build one connected product instead of the three in the brief, so teams could leave Swagger, Postman and Confluence. 20K+ APIs onboarded, 10K+ monthly users and 60% less developer time spent defining API contracts.",
+        "Dependency health platform (2025–2026), which shows teams which of the libraries their code depends on are out of date, and helps them upgrade. Reframed a requested monitoring dashboard into one that acts: it raises the pull request to start an upgrade and lets a manager assign the fix. Team migration cut from 3 days to about 2 hours, 40% fewer library issues in releases and an 80% increase in product health score.",
+        "Also at Walmart. Argued against a quicker report form for the store associate support app and designed a fix-first flow instead: tickets closed in 1 day (from 3), 40% fewer raised. Tested navigation models with users for the supply chain platform (~985K monthly unique visitors), cutting time on the landing page by 62%. Led a study of how Walmart designers use AI (54 participants) that leadership used to decide what to build.",
       ],
     },
     {
@@ -46,9 +45,8 @@ export const resume = {
       place: "Bengaluru",
       titles: [{ title: "UX Designer", dates: "Aug 2018 – Aug 2020" }],
       bullets: [
-        "bb daily. Designed the customer and delivery apps end to end, from research and flows to prototypes, for a product in 10+ cities with 1.5M+ users and 120K daily deliveries on average.",
-        "Established and promoted design guidelines and standards for the team.",
-        "Ratings & Reviews. One feedback system across Android, iOS, web and mobile web, with a configurable questionnaire for each product category.",
+        "bb daily. Designed the customer and delivery apps end to end, for a product in 10+ cities with 1.5M+ users and 120K daily deliveries on average.",
+        "Ratings & Reviews. One feedback system across Android, iOS, web and mobile web. Set the team’s design guidelines and standards.",
       ],
     },
     {
@@ -56,9 +54,7 @@ export const resume = {
       place: "Bengaluru",
       titles: [{ title: "Product Designer", dates: "Aug 2017 – Jul 2018" }],
       bullets: [
-        "Movie ticket booking. An end-to-end booking app built on Hike Messenger, with Hike Wallet payment and ticketing through Just Tickets and INOX.",
-        "Job discovery and resume builder. An end-to-end jobs app built on Hike Messenger, with listings from Indeed’s API.",
-        "Total OS. A localisation process across 8 Indian languages, checked with 23+ participants.",
+        "Designed end-to-end movie ticket booking and job discovery apps on Hike Messenger, and a localisation process across 8 Indian languages, checked with 23+ participants.",
       ],
     },
     {
@@ -66,7 +62,7 @@ export const resume = {
       place: "Bengaluru",
       titles: [{ title: "UI Designer", dates: "Jan 2016 – Aug 2017" }],
       bullets: [
-        "Visual language for the Mark 1 smartphone across web, social, email and campaigns. Supported it for 12 months, with a new campaign around each monthly update.",
+        "Visual language for the Mark 1 smartphone across web, social, email and campaigns, with a new campaign for each monthly update over 12 months.",
       ],
     },
   ] as ResumeRole[],
