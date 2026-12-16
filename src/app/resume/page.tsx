@@ -78,7 +78,7 @@ export default function ResumePage() {
             <h2 className="resume-h">Education</h2>
             {resume.education.map((e) => (
               <p key={e.what} className="resume-line">
-                <strong>{e.what}</strong>, {e.where} <span className="resume-dates">{e.dates}</span>
+                <strong>{e.what}</strong>, {e.where} <span className="resume-dates resume-dates-inline">{e.dates}</span>
               </p>
             ))}
           </section>

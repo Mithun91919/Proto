@@ -1630,6 +1630,13 @@ a {
   color: var(--ink-soft);
 }
 
+/* Education dates take their own line, so a résumé parser never reads the
+   school and the years as one word ("Arts2014"). */
+.resume-dates-inline {
+  display: block;
+  margin-top: 0.1rem;
+}
+
 .resume-scope {
   margin: 0.35rem 0 0;
   font-style: italic;
@@ -1711,8 +1718,12 @@ a {
     font-size: 21pt;
   }
 
+  /* Printed (and so in the PDF an ATS reads), headings drop the wide
+     tracking: spaced capitals extract as "E X P E R I E N C E" and the
+     parser may not recognise the section. */
   .resume-h {
     margin: 0.9rem 0 0.3rem;
+    letter-spacing: 0;
   }
 
   .resume-role {
